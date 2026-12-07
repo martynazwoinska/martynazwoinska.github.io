@@ -285,6 +285,23 @@ At minimum, check:
 
 When browser automation is unavailable, state exactly which checks were performed and which remain manual.
 
+## Quarterly website maintenance review
+
+Every three months, review the published website at https://martynazwoinska.github.io/ and its current source. A recurring Codex task triggers this review; this file alone does not schedule it.
+
+The review is read-only. Do not edit website files, repair links, commit, push or deploy without a separate request. Preserve any pending local work and distinguish deployed behaviour from unpublished changes.
+
+Check:
+
+- Internal and external links, navigation anchors, images, fonts and downloads. Retry apparent failures and distinguish confirmed broken links from authentication, rate limiting, bot blocking and temporary server failures. Verify that redirected links still reach the intended content.
+- The homepage, Cabinet of Curiosities and Game of Worms, including dialogs, language controls, photo controls, flavour wheels, Cabinet hotspots and representative Game interactions, feeding and dragging.
+- Phone, tablet and desktop layouts at approximately 360, 768, 1024 and 1440 px, keyboard navigation, visible focus, reduced motion and horizontal overflow. Follow the full-page screenshot requirements above and report exact image dimensions.
+- English, Swedish and Polish where supported, both homepage themes and each subpage's intended theme behaviour. Do not treat the Game's fixed light palette or the Cabinet's intended dark palette as defects.
+- Browser console errors, missing resources, sitemap and robots.txt availability, canonical URLs and obvious metadata inconsistencies.
+- Contact details, affiliations, project descriptions and dated content. Flag possible outdated information with supporting evidence for Martyna to review; do not infer personal or professional changes.
+
+Return a concise dated report with checks completed, confirmed problems ranked by impact, affected URLs, reproduction steps and suggested repairs. List uncertain findings and checks that could not be completed separately. If no problems are found, say so without claiming coverage beyond the checks performed. Keep screenshots and temporary reports outside the repository.
+
 ## Completion report
 
 After implementation, report:
