@@ -1,8 +1,18 @@
 # PROJECT_STATUS.md
 
-Last updated: 2026-11-11
+Last updated: 2026-12-11
 
-This file records approved decisions and the verified implementation state. Always inspect the current repository before acting.
+## Current site
+
+The homepage uses `home-core.js` and `home-i18n.js` for the English, Swedish and Polish versions. The Contact section gives the Karolinska Institutet University Library address in each language. The KI profile is the sole institutional link there. Holger Ellgaard’s photograph of Aula Medica appears in front of Uppsala Cathedral.
+
+The homepage has light and dark themes. Beyond Research contains the Bristol N2 plate and the interactive flavour wheel, with a credit linking to the original PDF. The Cabinet is dark and includes maps of shops and makers. Worm Atlas is light. Both subpages are in English.
+
+For maintenance, use the [quarterly checklist](AGENTS.md#quarterly-website-maintenance-review). Confirm what is live by checking the deployed commit and the published files.
+
+## Historical decisions and previews through November 2026
+
+These notes preserve the design history. Earlier themes, links, addresses, preview ports and instructions about pending deployment may have been superseded. Use the current summary and source for the present implementation.
 
 ## Bristol N2 feeding sound, 2026-11-11
 

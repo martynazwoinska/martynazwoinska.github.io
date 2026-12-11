@@ -58,7 +58,7 @@ If the working tree contains unrelated changes:
 
 Follow [`docs/agent-workflow.md`](docs/agent-workflow.md) for branch, worktree and file ownership.
 
-- The integrator alone owns `index.html`, `home.js`, `home-i18n.js`, `shared/**`, root metadata, documentation, merges and deployment.
+- The integrator alone owns `index.html`, `home-core.js`, `home-i18n.js`, `shared/**`, root metadata, documentation, merges and deployment.
 - The Cabinet owner alone edits `cabinet-of-curiosities/**`.
 - The Game owner alone edits `game-of-worms/**`.
 - The QA agent is read-only and reports findings without applying fixes.
@@ -109,6 +109,7 @@ Avoid:
 
 ## Images and assets
 
+- For Cabinet changes to the background, lighting, board or surround, keep the approved object layers and their transparency byte-identical. Use a separate background derivative. Verify the SHA-256 hashes against [the Cabinet source record](cabinet-of-curiosities/UPPSALA-MAP-RESEARCH.md) before showing a preview. Change an object layer only on explicit request.
 - Treat approved images as immutable source assets unless the user explicitly asks to edit them.
 - Never regenerate, redraw, relabel, recolour, crop, or “improve” an approved image during a coding task.
 - Preserve original files and use separate optimized derivatives when needed.
@@ -174,10 +175,9 @@ It contains two equal Art Nouveau doorway cards.
 - Description: `A browser game inspired by nematode biology, with creative input from my children.`
 - Action: `Play →`
 - Destination: `game-of-worms/index.html`
-- The card remains one semantic link.
+- Keep the Game link and the Bristol N2 preview button as separate controls.
 - Do not place a subtitle between the title and description.
-- Use a subtle animated nematode circling an antique-gold crown-like sigil. The mood may suggest high-fantasy maps and heraldry, but must not reproduce protected title treatments, logos or symbols.
-- Keep the animation decorative, unobtrusive and static under `prefers-reduced-motion`.
+- Keep the two Bristol worms on the agar plate. Preserve keyboard access, the live status message and reduced-motion behaviour.
 
 ### Card 2
 
@@ -186,14 +186,14 @@ It contains two equal Art Nouveau doorway cards.
 - Action: `Explore →`
 - Destination: `cabinet-of-curiosities/index.html`
 - The Cabinet navigation link and flavour-wheel button are sibling controls. Never nest the button inside the link.
-- The Cacao of Excellence programme’s official 2021 `Cocoa of Excellence Flavour Wheel` may appear on the right side as the only preview graphic in the landing cards.
+- The Cacao of Excellence programme’s official 2021 `Cocoa of Excellence Flavour Wheel` appears on the right side of the Cabinet card.
 - The wheel image itself is the control. Keep its accessible name, but do not add a visible instruction such as `Spin the wheel` below it.
-- Keep the homepage preview free of written wheel instructions and full attribution copy. Use only a compact `CC BY-NC 4.0` source/licence link; the Cabinet wheel view carries the full attribution.
+- Keep the compact `CC BY-NC 4.0` link to the original wheel PDF on the homepage. Give the link an accessible name that identifies the source and licence in each language.
 
 Constraints:
 
 - no introductory sentence above the cards;
-- no preview images, emoji, screenshots or background illustrations except the approved official flavour wheel on the Cabinet card;
+- keep the existing N2 plate and the official flavour wheel as the only previews on the cards;
 - equal visual weight and dimensions;
 - two columns on desktop, one column on mobile;
 - thin emerald outer line;
@@ -206,7 +206,7 @@ Constraints:
 - honour `prefers-reduced-motion`;
 - keep every interactive target semantic, keyboard accessible and visually distinct.
 
-The flavour wheel must retain its official labels and colours. Include a concise source and licence path to the full attribution in the Cabinet experience.
+Retain the official labels and colours of the flavour wheel.
 
 ## Cabinet of Curiosities: current direction
 
@@ -245,7 +245,7 @@ On coarse-pointer phones in landscape orientation, the complete scene and its ho
 
 Chocolate metadata must be data-driven and separate from the markup. Unknown values and URLs remain empty; never fabricate them.
 
-The Cacao of Excellence programme’s 2021 `Cocoa of Excellence Flavour Wheel` is a separate interactive reference, not part of the photographed object board. Open it in an accessible dialog or equivalent overlay so it does not shrink or move the board. Let users spin it as a playful exploration aid, but do not claim that the pointer identifies an objectively measured flavour. Show the full source, copyright and licence attribution in the wheel view.
+The Cabinet uses its own dark theme and English text. Its drawer opens the chocolate maps. Test the flavour wheel on the homepage.
 
 ## Accessibility
 
@@ -294,10 +294,12 @@ The review is read-only. Do not edit website files, repair links, commit, push o
 Check:
 
 - Internal and external links, navigation anchors, images, fonts and downloads. Retry apparent failures and distinguish confirmed broken links from authentication, rate limiting, bot blocking and temporary server failures. Verify that redirected links still reach the intended content.
-- The homepage, Cabinet of Curiosities and Game of Worms, including dialogs, language controls, photo controls, flavour wheels, Cabinet hotspots and representative Game interactions, feeding and dragging.
-- Phone, tablet and desktop layouts at approximately 360, 768, 1024 and 1440 px, keyboard navigation, visible focus, reduced motion and horizontal overflow. Follow the full-page screenshot requirements above and report exact image dimensions.
+- The homepage, Cabinet of Curiosities and Game of Worms, including dialogs, language controls, photo controls, both homepage previews, Cabinet hotspots and maps and representative Game interactions, feeding and dragging. Check normal completion, deliberate tower movement and interruptions such as tab changes and scene resizing.
+- Phone, tablet and desktop layouts at approximately 360, 768, 1024 and 1440 px, keyboard navigation, visible focus, reduced motion and horizontal overflow. Scroll through lazy-loaded sections, return to the top and wait for visible assets to finish loading. Capture the full page as described above and report its measured pixel dimensions.
 - English, Swedish and Polish where supported, both homepage themes and each subpage's intended theme behaviour. Do not treat the Game's fixed light palette or the Cabinet's intended dark palette as defects.
 - Browser console errors, missing resources, sitemap and robots.txt availability, canonical URLs and obvious metadata inconsistencies.
+- Check preprint titles and author order against the latest versions. Match scientific photographs to the original figure, panel, authors and licence. Check the actual product behind each shop link.
+- Compare the published files with the deployed commit and inspect all local worktrees, including untracked and ignored material. Report unused files and merged branches separately from work that needs preservation.
 - Contact details, affiliations, project descriptions and dated content. Flag possible outdated information with supporting evidence for Martyna to review; do not infer personal or professional changes.
 
 Return a concise dated report with checks completed, confirmed problems ranked by impact, affected URLs, reproduction steps and suggested repairs. List uncertain findings and checks that could not be completed separately. If no problems are found, say so without claiming coverage beyond the checks performed. Keep screenshots and temporary reports outside the repository.

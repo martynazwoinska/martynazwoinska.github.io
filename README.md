@@ -9,7 +9,7 @@ manager, or installation step.
 ## Site structure
 
 - `index.html`: primary academic profile and the Beyond Research landing section
-- `home.js` and `home-i18n.js`: homepage behaviour and page-local EN/SV/PL dictionary
+- `home-core.js` and `home-i18n.js`: homepage behaviour and page-local EN/SV/PL dictionary
 - `shared/`: prefixed visual tokens plus language and theme preference storage
 - `game-of-worms/`: interactive browser game inspired by nematode biology
 - `cabinet-of-curiosities/`: interactive Cabinet of Curiosities, object data and assets
@@ -34,9 +34,10 @@ has completed.
 Most homepage content and styling live in `index.html`. The interactive game has
 its own HTML, CSS, and JavaScript under `game-of-worms/`. The Cabinet is a
 separate interactive collection under `cabinet-of-curiosities/`, with responsive
-hotspots, a collection index, object-detail dialogs and a flavour-wheel dialog.
-The homepage and Cabinet follow the saved light/dark preference; the Game uses a
-single independent light theme.
+hotspots, a collection index, object details and maps of shops and makers.
+The flavour wheel and the Bristol worm preview are on the homepage. Only the
+homepage follows the saved theme and language. The Cabinet is dark and the
+Game is light. Both are in English.
 
 Before making changes, read:
 
@@ -64,6 +65,12 @@ Do not overwrite, regenerate, or confuse these files.
 The live Cabinet uses separate derivatives for the authentic photographed board
 and its extended fantasy surround. Preserve the source assets above when revising
 those derivatives.
+
+## Maintenance
+
+Follow the [quarterly review checklist](AGENTS.md#quarterly-website-maintenance-review)
+for a read-only review of the published site, the deployed commit and local
+working copies. Keep screenshots, reports and experiment folders outside Git.
 
 ## Validation
 

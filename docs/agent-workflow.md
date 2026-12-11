@@ -7,7 +7,7 @@ The website remains one repository and one GitHub Pages deployment. Parallel wor
 | Branch | Role | Owned paths |
 | --- | --- | --- |
 | `main` | Deployable production state | Updated only after integration and QA |
-| `agent/site-architecture` | Integrator | `index.html`, `home.js`, `home-i18n.js`, `shared/**`, `docs/**`, root metadata and deployment |
+| `agent/site-architecture` | Integrator | `index.html`, `home-core.js`, `home-i18n.js`, `shared/**`, `docs/**`, root metadata and deployment |
 | `agent/cabinet` | Cabinet owner | `cabinet-of-curiosities/**` |
 | `agent/game-worms` | Game owner | `game-of-worms/**` |
 
@@ -23,6 +23,10 @@ The independent QA agent has no write branch and must not edit files. It reports
 - Binary visual assets always have one active writer.
 - QA remains read-only so the final review is independent.
 
+## Local working copies
+
+Check `git worktree list --porcelain` before cleanup. Keep development checkouts outside the repository. Never remove an output directory as a shortcut to retiring nested working copies. Check each working copy, including ignored files, and verify that its tip is in the reviewed main branch. Preserve any local work. For approved cleanup, record the paths and commit IDs before using `git worktree remove` and `git branch -d`.
+
 ## Shared layer
 
 The shared layer is deliberately small:
@@ -30,10 +34,10 @@ The shared layer is deliberately small:
 - `shared/site-tokens.css` owns prefixed `--site-*` colour and font primitives. Page geometry, scientific colour mappings, game state and Cabinet scene styling remain local.
 - `shared/site-preferences.js` is the only file that knows the storage keys `language` and `theme`. Pages opt into language or theme application through `data-site-preferences` on the root element.
 - Translation dictionaries remain page-local: `home-i18n.js`, `cabinet-of-curiosities/cabinet-i18n.js`, and `game-of-worms/game-i18n.js`.
-- The homepage contact address is page-local copy: Swedish uses Martyna’s supplied official Swedish form, English uses the existing English form, and Polish intentionally falls back to English until separate Polish wording is supplied or approved. The email-button label remains translated.
+- The homepage has approved English, Swedish and Polish versions of the Karolinska Institutet University Library address and profile link. Maintain each language in its own right.
 - English-only pages must keep `lang="en"` until their own complete translation exists. A stored homepage language must never relabel an English-only page as Swedish or Polish.
-- The Game keeps its playful scientific and habitat palette local and intentionally fixed in one light theme. It does not import or apply the shared theme preference; a stored homepage or Cabinet theme must never alter the Game shell or scenes.
-- The Cabinet keeps its board geometry, immersive surfaces, hotspot coordinates, object metadata and dialog behaviour local.
+- The Game keeps its playful scientific and habitat palette local and intentionally fixed in one light theme. It does not import or apply the shared theme preference; a stored homepage theme must never alter the Game shell or scenes.
+- The Cabinet has a fixed dark theme. It keeps its board geometry, immersive surfaces, hotspot coordinates, object metadata and dialog behaviour local.
 
 When a feature needs a new shared token or preference capability, its owner submits the interface request to the integrator. The integrator lands the shared change first; feature work then incorporates that commit before continuing.
 
