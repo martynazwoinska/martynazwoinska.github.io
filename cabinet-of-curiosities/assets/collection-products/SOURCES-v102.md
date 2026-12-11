@@ -6,6 +6,8 @@ All 34 chocolate entries now have web product photographs. The 10 already accept
 
 Packaging editions can differ from the collected wrappers. No identities or percentages were inferred from URL slugs. Storm & Bille's chili-72 URL shows the 70% wrapper selected by the user. Firetree's current source page is headed 82%, but the selected legacy image FTR02.jpg visibly says Solomon Islands, Guadalcanal, 69%; only that matching photograph is used, never the page's current variant metadata. Naive's bbq-spice URL supplies the matching Xocoatl wrapper. Pump Street uses current full-size 66%/72% packages rather than the older pouches. Full-size Friis-Holm photos remain list-only.
 
+Link review, 11 December 2026. The table preserves the original sources. Bonnat retired the Java product page, so the collection now links to its catalogue and credits the maker. The Firetree credit links directly to the original 69% photograph because the former Choco Dealer listing is gone.
+
 Source links are displayed below each collection list. Their proper-name labels are the only added visible copy; the Cabinet is intentionally English-only. Local production-file and responsive proofs precede approval/publication.
 
 | Item | File | Source credit and product page | Original photograph |

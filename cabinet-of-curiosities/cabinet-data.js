@@ -104,7 +104,7 @@
       maker: 'Zotter', link: 'https://www.zotter.at/en/online-shop/brands/hand-scooped-chocolates/date-cashew', linkLabel: 'View the official product page'
     }),
     chocolate('bonnat-java', 'Bonnat Java milk chocolate, 65%', 'confirmed', [46.22, 75.17, 15.23, 10.94], {
-      maker: 'Bonnat', origin: 'Java', cacao: '65%', link: 'https://bonnat-chocolatier.com/fr/e-shop/tablettes/tablettes-grands-crus-lait/tablette-chocolat-java', linkLabel: 'View the official product page'
+      maker: 'Bonnat', origin: 'Java', cacao: '65%', link: 'https://bonnat-chocolatier.com/fr/shop.html?cat_slug=tablettes', linkLabel: 'Browse Bonnat’s chocolate bars'
     }),
     {
       id: 'green-crocheted-eye', label: 'Green crocheted eye', kind: 'crochet', status: 'confirmed', box: [59.64, 34.64, 10.29, 14.24], shape: 'circle',

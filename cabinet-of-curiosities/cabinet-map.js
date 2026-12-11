@@ -61,8 +61,8 @@
     $('.map-caution').hidden = !current.publicNote; $('.map-caution').textContent = current.publicNote || '';
     $('.map-links').replaceChildren(); link('Website', current.url);
     if (group !== 'makers') {
-      if (current.shop) link('Shop online', current.shop);
-      if (current.catalogue && current.catalogue !== current.shop) link('Product details', current.catalogue);
+      if (current.shop && current.shop !== current.url) link('Shop online', current.shop);
+      if (current.catalogue && current.catalogue !== current.shop && current.catalogue !== current.url) link('Product details', current.catalogue);
       if (current.process) link('How it is made', current.process);
       if (current.terms) link('Delivery information', current.terms);
       if (current.addressSource) link('Address source', current.addressSource);
