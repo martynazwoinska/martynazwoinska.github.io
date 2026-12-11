@@ -5,6 +5,7 @@
     // intermittently omits binary identity assets from its published artifact.
     var navMonogramLight = document.getElementById('navMonogramLight');
     var navMonogramDark = document.getElementById('navMonogramDark');
+    var navMonogramDarkOptical = document.getElementById('navMonogramDarkOptical');
     var navMonogramLightData = [
       'iVBORw0KGgoAAAANSUhEUgAAAXwAAAFICAYAAABTDEVxAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAP+lSURB',
       'VHhe7F0HVBRn1167Ir33DtJ7772DWND03r586d3EBGPvih1L7JpgL8EuFqzBTixYUKwoAtLZMs9/7jszsKDJn6L51Oxzzj0Ly+zusDPzzH1vea5EooIKKqig',
@@ -1490,7 +1491,10 @@
       'GEIAAAAASUVORK5CYII='
     ].join('');
     if (navMonogramLight) navMonogramLight.src = 'data:image/png;base64,' + navMonogramLightData;
-    if (navMonogramDark) navMonogramDark.src = 'data:image/png;base64,' + navMonogramDarkData;
+    if (navMonogramDark) {
+      navMonogramDark.src = 'data:image/png;base64,' + navMonogramDarkData;
+      if (navMonogramDarkOptical) navMonogramDarkOptical.src = navMonogramDark.src;
+    }
 
 
     // Client-side English, Swedish, and Polish localization.
