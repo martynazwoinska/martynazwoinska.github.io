@@ -1179,7 +1179,7 @@ function drawACTQG2811Scene(target, palette) {
   }, { once: true });
 }
 
-function drawClaremontECA250Scene(target, palette) {
+function drawClaremontECA250Scene(target, profile, sceneComposition) {
   const background = append(target, "image", {
     class: "claremont-eca250-painted-background",
     href: "assets/claremont-eca250-painted-background.jpg",
@@ -1192,7 +1192,7 @@ function drawClaremontECA250Scene(target, palette) {
   });
   background.addEventListener("error", () => {
     target.replaceChildren();
-    drawAucklandGardenGrassScene(target, palette);
+    drawSceneComposition(target, profile, sceneComposition);
   }, { once: true });
 }
 
@@ -1707,72 +1707,6 @@ function drawCanberraOConnorScene(target, palette) {
   append(saggedFig, "path", { class: "canberra-fig-collapse", d: "M-43 8Q-22-5-4 12Q14-3 42 9Q29 27 7 24Q-16 31-43 8Z" });
   append(saggedFig, "path", { class: "canberra-fig-crease", d: "M-32-8Q-13 1-18 22M7-15Q22-2 17 22M34-7Q44 3 35 17" });
   [[-39,9],[-24,-10],[-7,16],[13,-8],[30,8],[43,0]].forEach(([cx, cy], index) => append(saggedFig, "circle", { class: index % 2 ? "canberra-fig-mottle deep" : "canberra-fig-mottle", cx, cy, r: index % 3 === 0 ? 3.5 : 2.5 }));
-}
-
-function drawAucklandGardenGrassScene(target, palette) {
-  append(target, "rect", { class: "environment-sky auckland-garden-sky", width: 600, height: 430, fill: palette[0] });
-
-  const clouds = append(target, "g", { class: "auckland-garden-clouds", "aria-hidden": "true" });
-  append(clouds, "path", { d: "M24 80Q52 49 87 69Q111 40 151 67Q181 62 199 88H24Z" });
-  append(clouds, "path", { d: "M355 71Q382 48 411 65Q438 36 474 63Q505 58 526 82H355Z" });
-
-  const shoulders = append(target, "g", { class: "auckland-volcanic-field-lock", "aria-hidden": "true" });
-  append(shoulders, "path", { class: "auckland-volcanic-shoulder left", d: "M0 240Q58 210 123 214Q176 216 225 244V286H0Z" });
-  append(shoulders, "path", { class: "auckland-volcanic-shoulder right", d: "M319 251Q376 224 435 229Q505 230 600 204V287H319Z" });
-  append(shoulders, "path", { class: "auckland-volcanic-contour", d: "M0 246Q61 220 124 223Q178 224 221 250M328 256Q379 234 437 237Q508 238 600 213" });
-
-  const tower = append(target, "g", { class: "auckland-sky-tower-cue", transform: "translate(483 177)", "aria-hidden": "true" });
-  append(tower, "path", { class: "auckland-sky-tower-mast", d: "M0 50L2-21L5 50M2-18L-2-7M4-9L9 2" });
-  append(tower, "ellipse", { class: "auckland-sky-tower-deck", cx: 3, cy: 8, rx: 8, ry: 3.2 });
-  append(tower, "path", { class: "auckland-sky-tower-spire", d: "M3-20V-33" });
-
-  const garden = append(target, "g", { class: "auckland-anonymised-garden", "aria-hidden": "true" });
-  append(garden, "path", { class: "auckland-garden-ground", d: "M0 260Q92 245 181 259Q279 275 369 253Q466 230 600 249V430H0Z" });
-  append(garden, "path", { class: "auckland-roof-fragment left", d: "M0 239L38 217L83 229L111 255H0Z" });
-  append(garden, "path", { class: "auckland-roof-fragment right", d: "M518 244L551 223L600 236V260H511Z" });
-  append(garden, "path", { class: "auckland-roof-seam", d: "M9 237L39 222L72 230M542 230L568 241" });
-  append(garden, "path", { class: "auckland-hedge", d: "M0 262Q21 240 45 256Q65 231 94 253Q119 239 142 265L144 300H0ZM451 260Q477 238 499 257Q522 232 550 255Q575 238 600 260V298H450Z" });
-  append(garden, "path", { class: "auckland-hedge-detail", d: "M14 267Q42 248 68 267M76 267Q106 247 133 272M465 269Q492 249 518 270M526 268Q556 246 588 269" });
-
-  const fence = append(garden, "g", { class: "auckland-broken-fence" });
-  append(fence, "path", { class: "auckland-fence-rail", d: "M101 270L231 260M107 292L173 280M185 279L239 276M374 265L463 252M382 292L423 281M437 274L476 267" });
-  [[108,252,308],[154,258,300],[215,249,296],[383,253,304],[425,247,292],[468,240,288]].forEach(([x, top, bottom], index) => {
-    append(fence, "path", { class: index % 2 ? "auckland-fence-post deep" : "auckland-fence-post", d: `M${x} ${top}L${x + (index % 2 ? 4 : -3)} ${bottom}` });
-  });
-
-  const edge = append(target, "g", { class: "auckland-garden-edge", "aria-hidden": "true" });
-  append(edge, "path", { class: "auckland-edge-earth", d: "M0 323Q72 304 144 321L216 306L286 323L357 304L427 318L500 301L600 318V348Q519 331 449 348L373 334L301 350L225 334L152 347L75 334L0 351Z" });
-  [[15,319,72,330],[84,315,140,326],[154,316,211,327],[296,316,350,327],[364,311,418,323],[443,310,499,320],[514,309,575,322]].forEach(([x1,y1,x2,y2], index) => {
-    append(edge, "path", { class: index % 2 ? "auckland-edge-stone deep" : "auckland-edge-stone", d: `M${x1} ${y1}Q${(x1+x2)/2} ${y1-8-index%3} ${x2} ${y2}L${x2-7} ${y2+10}Q${(x1+x2)/2} ${y2+5} ${x1+4} ${y1+10}Z` });
-  });
-
-  const pavers = append(target, "g", { class: "auckland-offset-pavers", "aria-hidden": "true" });
-  [[302,270,34,10,-6],[282,298,38,11,7],[309,329,43,12,-5],[276,364,49,14,8],[317,404,57,16,-7]].forEach(([cx, cy, rx, ry, angle], index) => {
-    append(pavers, "ellipse", { class: index % 2 ? "auckland-paver deep" : "auckland-paver", cx, cy, rx, ry, transform: `rotate(${angle} ${cx} ${cy})` });
-  });
-
-  const tangled = append(target, "g", { class: "auckland-grass-litter-patch tangled", transform: "translate(119 375) rotate(-4)", "aria-hidden": "true" });
-  append(tangled, "ellipse", { class: "auckland-grass-shadow", cx: 0, cy: 28, rx: 108, ry: 24 });
-  append(tangled, "path", { class: "auckland-grass-underside", d: "M-101 20Q-77-13-45 2Q-24-30 8-8Q32-31 58-7Q89-14 105 15Q77 39 43 31Q11 48-19 33Q-52 46-82 32Z" });
-  append(tangled, "path", { class: "auckland-grass-fold", d: "M-92 8Q-61-20-30-4Q-6-28 19-9Q44-27 73-5Q91 6 99 19Q67 12 45 27Q15 8-8 27Q-36 10-62 28Q-84 23-92 8Z" });
-  [[-81,17,-95,-37],[-66,20,-59,-42],[-49,18,-29,-33],[-31,20,-39,-49],[-12,18,4,-41],[8,19,23,-31],[25,19,17,-52],[43,20,61,-37],[61,19,78,-26],[76,21,87,-41]].forEach(([x1,y1,x2,y2], index) => {
-    append(tangled, "path", { class: index % 3 === 0 ? "auckland-grass-blade dry" : (index % 2 ? "auckland-grass-blade deep" : "auckland-grass-blade"), d: `M${x1} ${y1}Q${(x1+x2)/2 + (index%2 ? 7 : -6)} ${(y1+y2)/2} ${x2} ${y2}` });
-  });
-  [[-68,11,-47,-3],[-44,25,-20,8],[-9,12,12,-2],[23,26,49,8],[55,12,77,-1]].forEach(([x1,y1,x2,y2], index) => {
-    append(tangled, "path", { class: index % 2 ? "auckland-litter-leaf deep" : "auckland-litter-leaf", d: `M${x1} ${y1}Q${(x1+x2)/2} ${Math.min(y1,y2)-9} ${x2} ${y2}Q${(x1+x2)/2} ${Math.max(y1,y2)+7} ${x1} ${y1}Z` });
-    append(tangled, "path", { class: "auckland-litter-vein", d: `M${x1+3} ${y1-1}L${x2-3} ${y2+1}` });
-  });
-
-  const flattened = append(target, "g", { class: "auckland-grass-litter-patch flattened", transform: "translate(469 386) rotate(5)", "aria-hidden": "true" });
-  append(flattened, "ellipse", { class: "auckland-grass-shadow", cx: 0, cy: 19, rx: 85, ry: 19 });
-  append(flattened, "path", { class: "auckland-grass-mat", d: "M-82 7Q-55-12-30 0Q-5-16 18-2Q43-14 75 3Q90 13 75 24Q45 30 17 21Q-10 34-35 22Q-63 32-82 18Z" });
-  [[-72,10,-44,-15],[-56,13,-24,-8],[-37,14,-9,-20],[-18,15,14,-5],[1,13,33,-17],[19,14,51,-6],[38,13,68,-15],[55,14,81,-2]].forEach(([x1,y1,x2,y2], index) => {
-    append(flattened, "path", { class: index % 3 === 1 ? "auckland-grass-blade dry" : (index % 2 ? "auckland-grass-blade deep" : "auckland-grass-blade"), d: `M${x1} ${y1}Q${(x1+x2)/2} ${Math.min(y1,y2)-4} ${x2} ${y2}` });
-  });
-  [[-57,6,-35,-5],[-23,18,-1,4],[19,9,40,-3],[48,20,69,7]].forEach(([x1,y1,x2,y2], index) => {
-    append(flattened, "path", { class: index % 2 ? "auckland-litter-leaf deep" : "auckland-litter-leaf", d: `M${x1} ${y1}Q${(x1+x2)/2} ${Math.min(y1,y2)-7} ${x2} ${y2}Q${(x1+x2)/2} ${Math.max(y1,y2)+6} ${x1} ${y1}Z` });
-    append(flattened, "path", { class: "auckland-litter-vein", d: `M${x1+3} ${y1-1}L${x2-3} ${y2+1}` });
-  });
 }
 
 function drawAraucaniaCuncoScene(target, palette) {
@@ -2487,7 +2421,7 @@ export function renderEnvironmentScene(target, profile, habitatElement) {
     return;
   }
   if (profile.id === "claremont-eca250-rain-mushroom-courtyard") {
-    drawClaremontECA250Scene(target, palette);
+    drawClaremontECA250Scene(target, profile, sceneComposition);
     return;
   }
   if (profile.id === "cunco-ju4400-compost-garden") {
@@ -2519,6 +2453,11 @@ export function renderEnvironmentScene(target, profile, habitatElement) {
     return;
   }
 
+  drawSceneComposition(target, profile, sceneComposition);
+}
+
+function drawSceneComposition(target, profile, sceneComposition) {
+  const palette = profile.palette;
   append(target, "rect", { class: "environment-sky", width: 600, height: 430, fill: palette[0] });
   drawWeather(target, profile.weather, palette);
   append(target, "path", { class: "environment-far", d: ridgePath(profile.ridge), fill: palette[1] });

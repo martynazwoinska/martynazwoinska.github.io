@@ -65,13 +65,23 @@ global.DOMMatrix=Matrix;global.DOMPoint=Point;
 
  // The feeding owner must preserve visitor placement through reconstruction,
  // but refresh an automatic placement after cancellation and a width change.
- const plate={closest:()=>null,querySelectorAll:()=>[]},fakeRoot={},created=[];let nowWidth=1440;
+ const events={};
+ const plate={closest:()=>null,querySelectorAll:()=>[],focus(){context.document.activeElement=this;}},fakeRoot={},created=[];let nowWidth=1440;
  const context={console,Math,Map,Set,Number,Object,matchMedia:()=>({matches:false,addEventListener(){}}),window:{addEventListener(){}},document:{addEventListener(){}},recordedSound:()=>({stop(){}}),cancelAnimationFrame(){},defaultTowerPosition:()=>defaultTowerPosition(nowWidth),createDivingTower:(root,habitat,position,onMove)=>{const result={position,onMove,element:{isConnected:true,removeAttribute(){}},remove(){this.element.isConnected=false}};created.push(result);return result;},DIVE_PREPARE_MS:2233,DIVE_FLIGHT_MS:1820,DIVE_ENTRY_PHASE:.72};
  let code=fs.readFileSync(path.join(__dirname,'../game-of-worms/n2-feeding.js'),'utf8').replace(/^import .*\r?\n/gm,'').replace(/\bexport /g,'');
  code=code.replace('return {handles,start,cancel,clear,grab,drag,release,','return {reveal(){towerRevealed=true;syncTower(true);},hideTower,handles,start,cancel,clear,grab,drag,release,');
+ context.document.addEventListener=context.window.addEventListener=(type,fn)=>{events[type]=fn;};
  vm.createContext(context);vm.runInContext(code,context);const feeding=context.createN2Feeding({querySelector:s=>s==='#worm-species'?fakeRoot:plate,querySelectorAll:()=>[plate]});
- const coordinates=p=>({x:p.x,y:p.y});feeding.reveal();assert.deepEqual(coordinates(created.at(-1).position),{x:64,y:-16});feeding.cancel();nowWidth=360;feeding.reveal();assert.deepEqual(coordinates(created.at(-1).position),{x:40,y:-16},'Cancel, resize, and the next meal refresh an untouched tower');
- const manual=created.at(-1);manual.onMove();Object.assign(manual.position,{x:77,y:9});feeding.hideTower();nowWidth=1440;feeding.reveal();assert.deepEqual(coordinates(created.at(-1).position),{x:77,y:9},'Visitor movement survives hide/reveal and a wider viewport');
+ const coordinates=p=>({x:p.x,y:p.y});feeding.reveal();assert.deepEqual(coordinates(created.at(-1).position),{x:64,y:-16});feeding.cancel();
+ assert.equal(created.at(-1).element.isConnected,false,'Cancellation also removes the tower grab target');
+ nowWidth=360;feeding.reveal();assert.deepEqual(coordinates(created.at(-1).position),{x:40,y:-16},'Cancel, resize, and the next meal refresh an untouched tower');
+ const manual=created.at(-1);manual.onMove();Object.assign(manual.position,{x:77,y:9});
+ assert.equal(manual.element.isConnected,true,'Repositioning must preserve the tower for the next jump');
+ context.document.activeElement=manual.element;
+ context.document.hidden=true;events.visibilitychange();
+ assert.equal(manual.element.isConnected,false,'Hiding the tab clears the tower');
+ assert.equal(context.document.activeElement,plate,'Focus returns to the plate');
+ context.document.hidden=false;nowWidth=1440;feeding.reveal();assert.deepEqual(coordinates(created.at(-1).position),{x:77,y:9},'Visitor movement survives hide/reveal and a wider viewport');
  created.at(-1).onMove(true);feeding.hideTower();feeding.reveal();assert.deepEqual(coordinates(created.at(-1).position),{x:64,y:-16},'Home restores automatic placement for subsequent meals');
  console.log('N2 tower placement:',JSON.stringify(measured),`${cases} full-trajectory cases; footprint, pointer, Home, cancel/resize and manual-position preservation pass.`);
 })().catch(e=>{console.error(e);process.exitCode=1});

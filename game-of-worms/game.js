@@ -12,8 +12,8 @@ import { geoGraticule10, geoNaturalEarth1, geoPath } from "https://cdn.jsdelivr.
 import { feature } from "https://cdn.jsdelivr.net/npm/topojson-client@3/+esm";
 import world from "https://esm.sh/@d3-maps/atlas@1.0.0/world/countries/countries-110m";
 import { createGameTranslator } from "./game-i18n.js?v=20260802-6";
-import { auditEnvironmentCompositions, getEnvironmentProfile, renderEnvironmentScene } from "./environment-scenes.js?v=20260830-43";
-import { auditAccessoryCatalogue, auditAccessoryPairGeometry, renderLocationAccessories } from "./accessory-designs.js?v=20261111-timple-paths";
+import { auditEnvironmentCompositions, getEnvironmentProfile, renderEnvironmentScene } from "./environment-scenes.js?v=20261211";
+import { auditAccessoryCatalogue, auditAccessoryPairGeometry, renderLocationAccessories } from "./accessory-designs.js?v=20261211";
 import { createKauaiBath } from "./kauai-bath-play.js?v=20260921-motion-1";
 import { createReunionPlay } from "./reunion-play.js?v=20260923-four-scenes-1";
 import { createOahuChocolate } from "./oahu-chocolate-play.js?v=20260909-gift-3";
@@ -30,7 +30,7 @@ import { createIshigakiInteractions } from "./ishigaki-interactions.js?v=2026090
 import { createCanberraCafe, CAFE_FAMILIES } from "./canberra-cafe.js?v=20260909-cafe-audio-1";
 import { mountLiveLoupes } from "./live-loupes.js?v=20260922-glass-hit-1";
 import { createTrivandrumWatering } from "./trivandrum-watering.js?v=20260922-sample-hold-1";
-import { createN2Feeding, feedingSceneChanged } from "./n2-feeding.js?v=20261114-soft-takeoff";
+import { createN2Feeding, feedingSceneChanged } from "./n2-feeding.js?v=20261211";
 import { createN2CryoFlight } from "./n2-cryo-flight.js?v=20260908-cryo-return-1";
 import { createBaliGongs, GONG_FAMILY } from "./bali-gong-duet.js?v=20260920-gong-duet-2";
 import { createEdinburghPipes } from "./edinburgh-pipes.js?v=20260909-pipes-1";
@@ -38,7 +38,7 @@ import { createClaremontPlay } from "./claremont-play.js?v=20260920-books-7";
 import { createAraucaniaPlay } from "./araucania-play.js?v=20260923-four-scenes-1";
 import { createBaliCacao } from "./bali-cacao.js?v=20260921-motion-1";
 import { createAhmedabadFans, FAN_FAMILY } from "./ahmedabad-fans.js?v=20260906-fans-1";
-import { speciesGalleries } from "./species-gallery.js?v=20260822-11";
+import { speciesGalleries } from "./species-gallery.js?v=20261211";
 import { focusCaenorhabditisTreeLabels, renderCaenorhabditisTree } from "./phylogeny.js?v=20260824-3";
 
 import {createTreasureHunt} from './treasure-hunt.js?v=20261110-gem-discovery-65';

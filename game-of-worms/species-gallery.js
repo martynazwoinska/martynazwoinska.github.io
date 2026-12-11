@@ -77,13 +77,18 @@ const sources = Object.freeze({
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6086898/",
     licence: licences.ccBy4
   }),
-  adikes: Object.freeze({
-    label: "Adikes et al. (2023), Fig. 1B",
+  bobinskiPilgrim: Object.freeze({
+    label: "Bobinski & Pilgrim (2023), Fig. 1B",
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10656624/",
     licence: licences.ccBy4
   }),
-  ebert: Object.freeze({
-    label: "Ebert & Bargmann (2023), Fig. S1",
+  ebertNigoni: Object.freeze({
+    label: "Ebert & Bargmann (2023), Fig. 2A",
+    url: "https://doi.org/10.1101/2023.10.16.562407",
+    licence: licences.ccBy4
+  }),
+  ebertWallacei: Object.freeze({
+    label: "Ebert & Bargmann (2023), Fig. S1A",
     url: "https://doi.org/10.1101/2023.10.16.562407",
     licence: licences.ccBy4
   }),
@@ -232,7 +237,7 @@ export const speciesGalleries = Object.freeze({
   nigoni: Object.freeze({
     scientificName: "Caenorhabditis nigoni",
     description: "Complete adult females gathering around a male on a bacterial lawn.",
-    source: sources.ebert,
+    source: sources.ebertNigoni,
     images: Object.freeze([
       wholeAnimalImage({
         src: "assets/species-gallery/source-ebert-figure2.jpg",
@@ -248,7 +253,7 @@ export const speciesGalleries = Object.freeze({
   tropicalis: Object.freeze({
     scientificName: "Caenorhabditis tropicalis",
     description: "A complete wild-type adult hermaphrodite under light microscopy, visible from head to tail.",
-    source: sources.adikes,
+    source: sources.bobinskiPilgrim,
     images: Object.freeze([
       wholeAnimalImage({
         src: "assets/species-gallery/source-adikes-figure1.jpg",
@@ -264,7 +269,7 @@ export const speciesGalleries = Object.freeze({
   wallacei: Object.freeze({
     scientificName: "Caenorhabditis wallacei",
     description: "Complete adult females gathering around a male on a bacterial lawn.",
-    source: sources.ebert,
+    source: sources.ebertWallacei,
     images: Object.freeze([
       wholeAnimalImage({
         src: "assets/species-gallery/source-ebert-figure-s1.jpg",

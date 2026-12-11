@@ -406,14 +406,16 @@ export function createN2Feeding(habitat,onChange=()=>{}){
  const handles=p=>p?.dataset.accessoryFamily==='ngm-agar-plate'&&p.dataset.wormPart==='primary';
  function paint(piece){const n=eaten.get(piece)||0;piece.querySelectorAll('.op50-colony').forEach((c,i)=>c.setAttribute('opacity',i<n?'0':'1'));}
  function hideTower(){const focused=tower&&tower.element===document.activeElement;towerRevealed=false;tower?.remove();tower=null;if(focused)habitat.querySelector('[data-accessory-family="ngm-agar-plate"][data-worm-part="primary"]')?.focus({preventScroll:true});}
- function cancel(){cancelAnimationFrame(raf);raf=0;sound.stop();diveSound.stop();landingSound.stop();tower?.element?.removeAttribute('opacity');if(held){const old=held;held=null;old.restore();onChange();}if(!run)return;const old=run;run=null;old.restore();paint(old.piece);onChange();}
+ // Repositioning stops the meal but must keep the tower and its pointer capture.
+ function stopMeal(){cancelAnimationFrame(raf);raf=0;sound.stop();diveSound.stop();landingSound.stop();tower?.element?.removeAttribute('opacity');if(held){const old=held;held=null;old.restore();onChange();}if(!run)return;const old=run;run=null;old.restore();paint(old.piece);onChange();}
+ function cancel(){stopMeal();hideTower();}
  function grab(piece){
   if(held?.piece===piece){cancelAnimationFrame(raf);return true;}
   if(run?.piece!==piece)return false;
   cancelAnimationFrame(raf);sound.stop();diveSound.stop();landingSound.stop();run.pausedAt??=performance.now();return true;
  }
  function drag(piece){
-  if(run?.piece===piece&&run.pausedAt!=null){const old=run;run=null;old.detach();held={piece,art:old.art,scene:old.scene,restore:()=>old.restorePlate(true)};paint(piece);onChange();}
+  if(run?.piece===piece&&run.pausedAt!=null){const old=run;run=null;old.detach();hideTower();held={piece,art:old.art,scene:old.scene,restore:()=>old.restorePlate(true)};paint(piece);onChange();}
  }
  function requestExit(piece){
   if(run?.piece!==piece)return false;
@@ -439,15 +441,15 @@ export function createN2Feeding(habitat,onChange=()=>{}){
   function settle(now){if(held!==settling)return;const t=reduced.matches?1:ease((now-started)/260),m=new DOMMatrix();for(const k of['a','b','c','d','e','f'])m[k]=(k==='a'||k==='d'?1:0)*t+from[k]*(1-t);carrier.setAttribute('transform',matrix(m));if(t===1){held=null;restore();onChange();}else raf=requestAnimationFrame(settle);}
   raf=requestAnimationFrame(settle);return true;
  }
- function clear(){cancel();hideTower();eaten.clear();habitat.querySelectorAll('[data-accessory-family="ngm-agar-plate"]').forEach(paint);}
- function syncTower(resetDefault=false){const plate=habitat.querySelector('[data-accessory-family="ngm-agar-plate"][data-worm-part="primary"]'),root=habitat.querySelector('#worm-species'),available=plate&&!plate.closest('[hidden]')&&root;if(!available)towerRevealed=false;if(resetDefault===true&&!towerUserPlaced){tower?.remove();tower=null;}if(towerRevealed&&available){if(!tower?.element?.isConnected){tower?.remove();if(!towerUserPlaced)Object.assign(towerPosition,defaultTowerPosition());tower=createDivingTower(root,habitat,towerPosition,reset=>{towerUserPlaced=!reset;cancel();});}}else if(tower){tower.remove();tower=null;}}
+ function clear(){cancel();eaten.clear();habitat.querySelectorAll('[data-accessory-family="ngm-agar-plate"]').forEach(paint);}
+ function syncTower(resetDefault=false){const plate=habitat.querySelector('[data-accessory-family="ngm-agar-plate"][data-worm-part="primary"]'),root=habitat.querySelector('#worm-species'),available=plate&&!plate.closest('[hidden]')&&root;if(!available)towerRevealed=false;if(resetDefault===true&&!towerUserPlaced){tower?.remove();tower=null;}if(towerRevealed&&available){if(!tower?.element?.isConnected){tower?.remove();if(!towerUserPlaced)Object.assign(towerPosition,defaultTowerPosition());tower=createDivingTower(root,habitat,towerPosition,reset=>{towerUserPlaced=!reset;stopMeal();});}}else if(tower){tower.remove();tower=null;}}
  if(typeof MutationObserver!=='undefined'){const observer=new MutationObserver(syncTower);observer.observe(habitat,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});syncTower();}
  function start(piece){
   if(!handles(piece)||piece.closest('[hidden]'))return false;
   if(requestExit(piece))return true;
   cancel();const colonies=[...piece.querySelectorAll('.op50-colony')];let portion=eaten.get(piece)||0;
-  if(portion>=colonies.length){hideTower();eaten.set(piece,0);paint(piece);return true;}
-  if(reduced.matches){hideTower();eaten.set(piece,portion+1);paint(piece);return true;}
+  if(portion>=colonies.length){eaten.set(piece,0);paint(piece);return true;}
+  if(reduced.matches){eaten.set(piece,portion+1);paint(piece);return true;}
   towerRevealed=true;syncTower(true);
   const part=piece.dataset.wormPart,small=part==='companion',compact=innerWidth<520,root=habitat.querySelector('#worm-species');
   const body=habitat.querySelector(part==='companion'?'.companion-body':'.worm-body'),art=piece.querySelector('.location-accessory-art'),parent=art.parentNode;
@@ -508,7 +510,7 @@ export function createN2Feeding(habitat,onChange=()=>{}){
    if(f.consumed&&!run.committed){run.committed=true;eaten.set(piece,portion+1);}
    // Clear the scene only after the worm and plate have returned home.
    tower?.element?.setAttribute('opacity',String(1-ease((story-28400)/600)));
-   if(f.done){cancel();hideTower();return;}raf=requestAnimationFrame(tick);
+   if(f.done){cancel();return;}raf=requestAnimationFrame(tick);
   }
   raf=requestAnimationFrame(tick);return true;
  }
