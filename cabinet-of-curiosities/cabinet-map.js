@@ -51,9 +51,8 @@
       <p class="map-caution" hidden></p>
       <div class="map-links"></div>
       <p class="map-discovery" hidden></p>
-      <button type="button" class="map-shelf" aria-haspopup="dialog" aria-controls="map-photo-dialog" hidden>
+      <button type="button" class="map-shelf" aria-label="View photo" aria-haspopup="dialog" aria-controls="map-photo-dialog" hidden>
         <img alt="">
-        <span><span class="map-photo-link">View photo</span><time></time></span>
       </button>
     </section></div>`;
   document.querySelector('main').append(dialog);
@@ -83,9 +82,6 @@
     thumb.width = photo.width;
     thumb.height = photo.height;
     thumb.src = 'assets/shop-shelves/'+photo.file+'-small.webp';
-    const date = shelf.querySelector('time');
-    date.dateTime = photo.date;
-    date.textContent = photoDate.format(new Date(photo.date));
   }
   function setZoom(enlarged, x = .5, y = 0) {
     photoView.classList.toggle('is-enlarged', enlarged);
@@ -98,7 +94,7 @@
     viewer.querySelector('h2').textContent = current.name;
     const date = viewer.querySelector('time');
     date.dateTime = photo.date;
-    date.textContent = shelf.querySelector('time').textContent;
+    date.textContent = photoDate.format(new Date(photo.date));
     fullImage.alt = photo.alt;
     fullImage.width = photo.width;
     fullImage.height = photo.height;

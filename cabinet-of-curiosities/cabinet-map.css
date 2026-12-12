@@ -53,17 +53,16 @@
 .map-picker { display:flex; gap:16px; margin-bottom:16px; }
 .map-brand,.map-choice { flex:1 1 0; min-width:0; }
 .map-brand-controls { display:flex; gap:8px; }
-.map-clear { background:none; color:var(--emerald); font:inherit; font-size:14px; padding:0 4px; min-height:44px; border:none; cursor:pointer; }
-.map-clear,.map-shelf .map-photo-link { text-decoration:underline; text-underline-offset:3px; }
+.map-clear { background:none; color:var(--emerald); font:inherit; font-size:14px; padding:0 4px; min-height:44px; border:none; cursor:pointer;
+  text-decoration:underline; text-underline-offset:3px; }
 .map-count { float:right; color:var(--gold-pale); }
 .map-details { min-width:0; overflow-wrap:anywhere; }
 .map-selection strong { display:block; font-size:13px; color:var(--gold-pale); }
 .map-selection mark { background:var(--gold-pale); color:var(--bg); font-weight:600; }
 .map-discovery { font-size:15px; line-height:1.55; margin:2px 0 16px; }
-.map-shelf { padding:0; border:none; max-width:100%; display:flex; align-items:center; gap:16px; cursor:pointer;
-  background:none; text-align:left; color:var(--emerald); font:inherit; font-size:15px; }
-.map-shelf img { width:auto; height:auto; max-width:54%; max-height:172px; border-radius:9px 3px; outline:1px solid var(--line); }
-.map-shelf time,.map-photo-heading time { display:block; color:var(--soft); font-size:13px; margin-top:5px; }
+.map-shelf { display:block; width:fit-content; max-width:54%; padding:0; border:none; background:none; cursor:zoom-in; border-radius:9px 3px; }
+.map-shelf img { display:block; width:auto; height:auto; max-width:100%; max-height:172px; border-radius:inherit; outline:1px solid var(--line); }
+.map-photo-heading time { display:block; color:var(--soft); font-size:13px; margin-top:5px; }
 #map-photo-dialog { width:min(1120px,calc(100vw - 20px)); height:min(1160px,calc(100dvh - 20px));
   max-width:none; max-height:none; padding:16px; overflow:hidden; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:17px 6px; }
 #map-photo-dialog[open] { display:flex; flex-direction:column; gap:12px; }
