@@ -182,6 +182,11 @@
     .nav-monogram__mark {
       display: block; position: relative; width: 58px; height: 38px;
     }
+    /* Keep the tiny bell and gold stem distinct at header size in both themes. */
+    .nav-monogram__flower {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+      color: var(--accent-berry);
+    }
     .nav-monogram__asset { display: block; width: 100%; height: 100%; object-fit: fill; }
     .nav-monogram__asset--dark { display: none; }
     .nav-monogram__asset--dark-optical {
@@ -1240,6 +1245,12 @@
           <img id="navMonogramLight" class="nav-monogram__asset nav-monogram__asset--light" alt="" draggable="false" />
           <img id="navMonogramDark" class="nav-monogram__asset nav-monogram__asset--dark" alt="" draggable="false" />
           <img id="navMonogramDarkOptical" class="nav-monogram__asset nav-monogram__asset--dark nav-monogram__asset--dark-optical" alt="" draggable="false" />
+          <svg class="nav-monogram__flower" viewBox="0 0 58 38" fill="none" focusable="false">
+            <path stroke="var(--accent-gold)" stroke-width=".5" d="M11.5 1.95C7.2 1.95 3.95 4 3.95 6.95S6.2 11.25 8 11.25C10.9 11.25 10.75 7.6 9.1 8.25"/>
+            <path stroke="var(--accent-gold)" stroke-width="1.1" d="M6.5 11Q7.65 11.6 7.65 14.45M6.7 13.65H8.6"/>
+            <path fill="currentColor" fill-opacity=".56" d="M7.65 13.85C4.1 13.85 6.85 19.65 3 19.2Q4.95 21.65 6.65 18.9L7.65 21.45 8.65 18.9Q10.35 21.65 12.3 19.2C8.45 19.65 11.2 13.85 7.65 13.85Z"/>
+            <path fill="color-mix(in srgb, currentColor 76%, white)" d="M7.65 14.4C6.45 15.75 7.65 17.65 6.6 19.1Q6.8 20.4 7.65 21.15Q8.5 20.4 8.7 19.1C7.65 17.65 8.85 15.75 7.65 14.4Z"/>
+          </svg>
         </span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
