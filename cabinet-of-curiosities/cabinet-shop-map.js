@@ -14,6 +14,7 @@
       return [(p.lon + 180) / 360, .5 - Math.log((1+s)/(1-s))/(4*Math.PI)];
     };
     const points = places.map((p,i)=>({...p,number:p.number ?? i+1,point:project(p)}));
+    let shown = points;
     let center = [0,0], zoom = 12, active = false, fitted = false, selected = points[0]?.id, frame = 0;
     let fittedWidth=0,fittedHeight=0;
     const images = new Map();
@@ -91,13 +92,14 @@
     });
     function fit(keepCluster=false) {
       if(!keepCluster)closeCluster();
-      if(!points.length)return;
+      if(!shown.length)return;
       fittedWidth=host.clientWidth;fittedHeight=host.clientHeight;
-      const xs=points.map(p=>p.point[0]), ys=points.map(p=>p.point[1]);
+      const xs=shown.map(p=>p.point[0]), ys=shown.map(p=>p.point[1]);
       const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
       center=[(x0+x1)/2,(y0+y1)/2];
-      const padding = options.padding ?? {x:48,y:32};
+      const padding = options.padding ?? {x:48, y:shown === points ? 32 : 142};
       zoom=Math.max(minZoom,Math.min(Math.min(16,maxZoom),Math.floor(Math.log2(Math.min((host.clientWidth-padding.x)/((x1-x0)*256),(host.clientHeight-padding.y)/((y1-y0)*256))))));
+      if(shown.length === 1) zoom = Math.min(zoom, 14);
       fitted=true; render();
     }
     function render() {
@@ -118,19 +120,24 @@
       leaders.setAttribute('viewBox','0 0 '+w+' '+h);leaders.replaceChildren();
       const anchors=points.map((p,i)=>({p,i,x:p.point[0]*scale-left,y:p.point[1]*scale-top}));
       if(options.clusters){renderClusters(anchors,w,h);host.dataset.zoom=zoom;return;}
-      const visible=anchors.filter(a=>a.x>=0&&a.x<=w&&a.y>=0&&a.y<=h);
+      const visible=anchors.filter(a=>shown.includes(a.p)&&a.x>=0&&a.x<=w&&a.y>=0&&a.y<=h);
       const isolation=a=>Math.min(...visible.filter(b=>b!==a).map(b=>Math.hypot(a.x-b.x,a.y-b.y)));
       const placements=new Map();
       // Place the more isolated locations first, so a busy city-centre cluster
       // cannot push an outlying shop to the wrong side of town. Geographic dots
       // never move. Compact labels can move at most 40 CSS pixels from a dot.
       const ordered=[...visible].sort((a,b)=>isolation(b)-isolation(a)||a.i-b.i);
+      // Leave space for the zoom controls when filtering the map.
+      const controls = host.querySelector('.map-controls');
+      const controlRight = controls.offsetLeft + controls.offsetWidth + 16;
+      const controlBottom = controls.offsetTop + controls.offsetHeight + 16;
       const candidates=ordered.map(({x,y})=>{
         const options=[];
         for(let ring=0;ring<8;ring++)for(let n=0;n<(ring?24:1);n++){
           const a=n*Math.PI/12,cx=x+ring*8*Math.cos(a),cy=y-13+ring*8*Math.sin(a);
           const distance=Math.hypot(cx-x,cy-y);
           if(distance>40||cx<13||cx>w-13||cy<13||cy>h-25)continue;
+          if(cx<controlRight && cy<controlBottom)continue;
           options.push([cx,cy]);
         }
         return options.length?options:[[x,y-13]];
@@ -156,9 +163,10 @@
       ordered.forEach(({p},i)=>placements.set(p.id,chosen[i]));
       anchors.forEach(({p,i,x,y})=>{
         const b=buttons[i],position=placements.get(p.id);
-        b.hidden=!position;if(!position)return;
+        b.hidden=!position; b.setAttribute('aria-pressed',String(p.id===selected));
+        if(!position)return;
         const [bx,by]=position;
-        b.style.left=bx+'px';b.style.top=by+'px';b.setAttribute('aria-pressed',String(p.id===selected));
+        b.style.left=bx+'px';b.style.top=by+'px';
         const line=document.createElementNS('http://www.w3.org/2000/svg','path');
         line.setAttribute('d','M'+x+' '+y+'L'+bx+' '+by);line.setAttribute('class',p.id===selected?'is-selected':'');leaders.append(line);
         const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r','2.5');leaders.append(dot);
@@ -168,7 +176,10 @@
     function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(render);}
     function changeZoom(delta){closeCluster();zoom=Math.max(minZoom,Math.min(maxZoom,zoom+delta));render();}
     host.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>changeZoom(Number(b.dataset.zoom))));
-    host.querySelector('.map-fit').addEventListener('click',()=>fit());
+    host.querySelector('.map-fit').addEventListener('click',()=>{
+      if(shown !== points && options.onShowAll) options.onShowAll();
+      else fit();
+    });
     host.addEventListener('keydown',e=>{
       if(e.key==='Escape'&&!clusterList.hidden){e.preventDefault();e.stopPropagation();closeCluster(true);return;}
       if(e.target!==host)return;
@@ -188,6 +199,10 @@
       fittedWidth=width;fittedHeight=height;fit(true);
     }).observe(host);
     return {
+      filter(ids){
+        shown = ids ? points.filter(p=>ids.has(p.id)) : points;
+        fitted = false;
+      },
       show(){active=true;fitted?render():fit();},
       hide(){active=false;closeCluster();cancelAnimationFrame(frame);},
       select(id){
@@ -195,11 +210,12 @@
         selected=id;
         const point=points.find(p=>p.id===id);
         host.querySelector('.map-current').textContent=point?.name||'';
-        if (point && options.revealSelection && active) {
+        if (point && options.revealSelection && active && fitted) {
           const scale=256*2**zoom, x=(point.point[0]-center[0])*scale+host.clientWidth/2, y=(point.point[1]-center[1])*scale+host.clientHeight/2;
-          if(x<44||x>host.clientWidth-44||y<64||y>host.clientHeight-64)center=[...point.point];
+          const nearEdge = x<44 || x>host.clientWidth-44 || y<64 || y>host.clientHeight-64;
+          if (options.clusters ? nearEdge : buttons[points.indexOf(point)].hidden) center=[...point.point];
         }
-        render();
+        if (fitted) render();
       },
       fit
     };

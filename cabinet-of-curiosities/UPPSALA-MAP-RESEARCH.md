@@ -1,12 +1,20 @@
 # Uppsala chocolate map: v113 approved release
 
+## Shop gallery, 13 December 2026
+
+Martyna supplied the three shelf photographs. The Arrenius & Company photograph dates from 14 November 2026. The collages for ICA Supermarket Torgkassen and Tantens Gröna are dated 12 December 2026. The dates on the collages refer to the files and need not apply to every individual photograph. The WebP images and their thumbnails retain the full frames and omit camera and location metadata.
+
+The guide distinguishes shops where chocolate was seen in person or in a shelf photograph from those whose range is known only from the retailer’s catalogue. The latter carry the label “Shop catalogue”. The online selection can be specified separately. The story of Martyna’s first bar at Torgkassen is a personal recollection. Pralus is excluded from that shop’s brand filter.
+
 ## Uppsala shop update, 12 December 2026
 
 The twelfth pin is [Josefssons Lanthandel](https://www.instagram.com/josefssonslanthandel/). Its [advert on page 20](https://luthagsnytt.se/wp-content/uploads/2025/06/UMLN-2025-02-webb.pdf#page=20) gives Geijersgatan 15. [OpenStreetMap node 4340139359](https://www.openstreetmap.org/node/4340139359) places the shop at 59.8632424, 17.6216205. The shop's photograph shows [Standout Chocolate](https://www.standoutchocolate.com/en/), which makes chocolate from beans in small batches.
 
 The [Tantens Gröna catalogue](https://tantensgrona.se/skafferiet/godis/choklad/) and the shop photographs both show [Blanxart](https://blanxart.com/en/about-us/), Kalmar Chokladfabrik and Toppchoklad. [Kalmar](https://www.kalmarchokladfabrik.se/hallbarhet-halsa/) uses chocolate from [Lubeca](https://www.lubeca-marzipan.de/wp-content/uploads/2026/01/Product-Range-09_2024.pdf#page=9), which makes organic Peruvian couverture. [Toppchoklad](https://toppchoklad.se/) works with WermlandsChoklad on its bars. Its [founder describes the process from bean to bar](https://www.potentialvbg.se/aktuellt/toppchoklad).
 
-Tehörnan lists [Venchi](https://teshop.se/produkt/venchi-nocciole) and [Sambirano 70%](https://teshop.se/produkt-kategori/godsaker-kryddor/choklad/page/2) from [Malmö Chokladfabrik’s craft range](https://shop.malmochokladfabrik.se/sv/Produkter/Craft-serien). Tehörnan and Tantens Gröna share these selections with their online entries.
+Tehörnan lists [Venchi](https://teshop.se/produkt/venchi-nocciole) and [Sambirano 70%](https://teshop.se/produkt-kategori/godsaker-kryddor/choklad/page/2) from [Malmö Chokladfabrik’s craft range](https://shop.malmochokladfabrik.se/sv/Produkter/Craft-serien). Tehörnan shares this selection with its online entry.
+
+The photographs from 12 December cover the full range on the shelves at Tantens Gröna. Keep the shop and online selections separate. The photographs show [Höganäs Chocolate](https://www.hoganaschocolate.eu/en/chokladkakor), including the dark milk bar with Bourbon vanilla. Only the [online shop](https://tantensgrona.se/skafferiet/godis/choklad/) lists [Chocolate Tree](https://tantensgrona.se/skafferiet/godis/chocolate-tree-mork-choklad-sea-salt-caramel-eko/). Neither selection includes Original Beans or Chocolate Organiko. The [old Organiko listing](https://tantensgrona.se/skafferiet/chocolate-organiko-ingefara-apelsin/) says the product is outside the current range.
 
 A shelf photograph establishes what a shop carried. For new brands, also check for craft production from cocoa beans or the use of high-quality couverture. Leave uncertain brands out of the guide until their production method or supplier can be verified.
 
