@@ -136,7 +136,7 @@
         return options.length?options:[[x,y-13]];
       });
       // Reconsider nearby label choices instead of pushing the last shop far
-      // away. The bounded search stays small for this eleven-stop collection.
+      // away. Bound the search as the collection grows.
       const chosen=[];let visits=0;
       const collides=(a,b)=>Math.abs(a[0]-b[0])<26&&Math.abs(a[1]-b[1])<26;
       function arrange(i){

@@ -1,5 +1,15 @@
 # Uppsala chocolate map: v113 approved release
 
+## Uppsala shop update, 12 December 2026
+
+The twelfth pin is [Josefssons Lanthandel](https://www.instagram.com/josefssonslanthandel/). Its [advert on page 20](https://luthagsnytt.se/wp-content/uploads/2025/06/UMLN-2025-02-webb.pdf#page=20) gives Geijersgatan 15. [OpenStreetMap node 4340139359](https://www.openstreetmap.org/node/4340139359) places the shop at 59.8632424, 17.6216205. The shop's photograph shows [Standout Chocolate](https://www.standoutchocolate.com/en/), which makes chocolate from beans in small batches.
+
+The [Tantens Gröna catalogue](https://tantensgrona.se/skafferiet/godis/choklad/) and the shop photographs both show [Blanxart](https://blanxart.com/en/about-us/), Kalmar Chokladfabrik and Toppchoklad. [Kalmar](https://www.kalmarchokladfabrik.se/hallbarhet-halsa/) uses chocolate from [Lubeca](https://www.lubeca-marzipan.de/wp-content/uploads/2026/01/Product-Range-09_2024.pdf#page=9), which makes organic Peruvian couverture. [Toppchoklad](https://toppchoklad.se/) works with WermlandsChoklad on its bars. Its [founder describes the process from bean to bar](https://www.potentialvbg.se/aktuellt/toppchoklad).
+
+Tehörnan lists [Venchi](https://teshop.se/produkt/venchi-nocciole) and [Sambirano 70%](https://teshop.se/produkt-kategori/godsaker-kryddor/choklad/page/2) from [Malmö Chokladfabrik’s craft range](https://shop.malmochokladfabrik.se/sv/Produkter/Craft-serien). Tehörnan and Tantens Gröna share these selections with their online entries.
+
+A shelf photograph establishes what a shop carried. For new brands, also check for craft production from cocoa beans or the use of high-quality couverture. Leave uncertain brands out of the guide until their production method or supplier can be verified.
+
 ## Labys, Chokladshopen and Bars of Chocolate addition, 18 October 2026
 
 Labys Choklad was already present as a Swedish bean-to-bar maker in Hedemora, so no duplicate maker was created. Added Labys Choklad to Arrenius & Company's Uppsala selection. Arrenius & Company's [supplier-logo page](https://www.arreniuscompany.com/produktloggor) includes its `laby-praliner.png` logo, and the official [Labys shop and contact page](https://labys.se/butiken-kontakt) confirms its Hedemora shop and chocolate factory.

@@ -59,7 +59,7 @@
     $('.map-selection').textContent = current.brands?.length ? 'Brands sold: '+current.brands.join(', ')+'.' : (current.selection || '');
     $('.map-selection').hidden = !$('.map-selection').textContent;
     $('.map-caution').hidden = !current.publicNote; $('.map-caution').textContent = current.publicNote || '';
-    $('.map-links').replaceChildren(); link('Website', current.url);
+    $('.map-links').replaceChildren(); link(current.urlLabel || 'Website', current.url);
     if (group !== 'makers') {
       if (current.shop && current.shop !== current.url) link('Shop online', current.shop);
       if (current.catalogue && current.catalogue !== current.shop && current.catalogue !== current.url) link('Product details', current.catalogue);
