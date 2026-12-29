@@ -716,46 +716,29 @@
     /* ----------  Sections  ---------- */
     section { border-top: 0; position: relative; scroll-margin-top: 56px; }
     /* Soft Art Nouveau vines with bellflower curls and an open centre */
-    section::after {
-      content: ""; position: absolute; z-index: 0; top: -17px; left: 50%;
+    /* Endpoints move as a unit. Only the two lines between each bud and the gap shorten. */
+    section > .vine-ends {
+      --vine-span: clamp(.795, .978 - tan(atan2(100vw, 6300px)), .92);
+      position: absolute; z-index: 2; top: -17px; left: 50%;
       transform: translateX(-50%); width: min(calc(100% + 96px), calc(100vw - 32px)); height: 34px;
-      background: var(--section-divider-gold); pointer-events: none;
-      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 940 34'%3E%3Cpath d='M62 25 C155 12 260 14 345 23 C389 28 418 26 435 20 M878 25 C785 12 680 14 595 23 C551 28 522 26 505 20' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='28' cy='7' r='2.5'/%3E%3Ccircle cx='912' cy='7' r='2.5'/%3E%3C/svg%3E") center/100% 100% no-repeat;
-              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 940 34'%3E%3Cpath d='M62 25 C155 12 260 14 345 23 C389 28 418 26 435 20 M878 25 C785 12 680 14 595 23 C551 28 522 26 505 20' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='28' cy='7' r='2.5'/%3E%3Ccircle cx='912' cy='7' r='2.5'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+      color: var(--ornament-berry); pointer-events: none;
+      --bud-shade: color-mix(in srgb, currentColor 54%, #380e34);
+      --bud-light: color-mix(in srgb, currentColor 64%, #fff5ed);
+      --bud-leaf: color-mix(in srgb, var(--section-divider-emerald) 53%, #123736);
     }
-    section::before {
-      content: ""; position: absolute; z-index: 1; top: -17px; left: 50%;
-      transform: translateX(-50%); width: min(calc(100% + 96px), calc(100vw - 32px)); height: 34px;
-      background: var(--section-divider-emerald);
-      pointer-events: none;
-      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 940 34'%3E%3Cpath d='M56 20 C150 5 260 8 348 18 C390 23 421 23 445 14 M884 20 C790 5 680 8 592 18 C550 23 519 23 495 14' fill='none' stroke='black' stroke-width='2.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
-              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 940 34'%3E%3Cpath d='M56 20 C150 5 260 8 348 18 C390 23 421 23 445 14 M884 20 C790 5 680 8 592 18 C550 23 519 23 495 14' fill='none' stroke='black' stroke-width='2.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+    .vine-stems {
+      transform-origin: 445px 0;
+      transform: scaleX(var(--vine-span, .84));
     }
-    section > h2::before {
-      content: ""; position: absolute; z-index: 2; top: -17px; left: 50%;
-      transform: translateX(-50%); width: min(calc(100% + 96px), calc(100vw - 32px)); height: 34px;
-      background: var(--ornament-berry); pointer-events: none;
-      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 940 34'%3E%3Cpath d='M56 20 C40 20 28 14 28 7 C28 2 37 1 43 4 C49 8 48 14 42 17 C36 19 32 15 34 10 M42 17 C37 24 29 28 21 25 M884 20 C900 20 912 14 912 7 C912 2 903 1 897 4 C891 8 892 14 898 17 C904 19 908 15 906 10 M898 17 C903 24 911 28 919 25' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 21 C20 17 28 20 31 26 C27 34 18 34 13 21Z M927 21 C920 17 912 20 909 26 C913 34 922 34 927 21Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
-              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 940 34'%3E%3Cpath d='M56 20 C40 20 28 14 28 7 C28 2 37 1 43 4 C49 8 48 14 42 17 C36 19 32 15 34 10 M42 17 C37 24 29 28 21 25 M884 20 C900 20 912 14 912 7 C912 2 903 1 897 4 C891 8 892 14 898 17 C904 19 908 15 906 10 M898 17 C903 24 911 28 919 25' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 21 C20 17 28 20 31 26 C27 34 18 34 13 21Z M927 21 C920 17 912 20 909 26 C913 34 922 34 927 21Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
-    }
+    .vine-bud { transform: translateX(calc(389px * (1 - var(--vine-span, .84)))); }
     @media (max-width: 620px) {
-      section:not(.research-subsection)::after {
-        filter: drop-shadow(0 0 .65px var(--section-divider-gold));
-      }
-      section:not(.research-subsection)::before {
-        filter: drop-shadow(0 0 .65px var(--section-divider-emerald));
-      }
-      section:not(.research-subsection) > h2::before {
-        filter: drop-shadow(0 0 .58px var(--ornament-berry));
-      }
+      .vine-gold { filter: drop-shadow(0 0 1.45px var(--section-divider-gold)); }
+      .vine-green { filter: drop-shadow(0 0 1.45px var(--section-divider-emerald)); }
+      .vine-bud { filter: drop-shadow(0 0 1.35px var(--ornament-berry)); }
     }
     @media (min-width: 621px) {
-      section {
-        container-type: inline-size;
-        overflow-x: clip;
-      }
-      section::before, section::after, section > h2::before {
-        transform: translateX(-50%) scaleX(1);
+      section { container-type: inline-size; overflow-x: clip; }
+      section > .vine-ends {
         transform: translateX(-50%) scaleX(
           clamp(1, calc(1 + tan(atan2(100cqw - 893px, 993px))), 1.22)
         );
@@ -765,11 +748,13 @@
     section.wrap { padding-top: 52px; padding-bottom: 52px; }
     #about { padding-top: 44px; }
     #about > p:last-child { margin-bottom: 0; }
-    #about::before, #about::after, #about > h2::before { display: none; }
     #research { padding-bottom: 34px; }
     /* Research projects, publications and people form one continuous chapter. */
     .research-subsection { padding-top: 46px; }
     #project { padding-top: 34px; padding-bottom: 34px; }
+    .research-subsection::before, .research-subsection::after {
+      content: ""; position: absolute; pointer-events: none;
+    }
     .research-subsection::after {
       display: block; top: -2.5px; left: 50%;
       transform: translateX(-50%) rotate(45deg);
@@ -790,9 +775,6 @@
       );
       opacity: .72;
       -webkit-mask: none; mask: none;
-    }
-    .research-subsection > h2::before {
-      display: none;
     }
     @media (max-width: 620px) {
       section.wrap:where(:not(#contact)) { padding-top: 42px; padding-bottom: 42px; }
@@ -1223,6 +1205,57 @@
       .contact-place-pair:not(:focus-within) .contact-place-credit:hover { display: block; }
     </style>
   </noscript>
+<style>
+
+.avatar img{width:93%;height:93%;inset:3.5%}
+.hero-name{letter-spacing:-.018em;line-height:1.04}
+.hero-name-line{display:inline}
+.hero-role{color:var(--accent);line-height:1.35}
+.hero-role-title,.hero-role-organization{color:inherit}
+.hero-expertise{font-weight:400;color:var(--text-soft)}
+@media(min-width:760px){
+.hero{--d:clamp(162px,20.75vw,244px);padding-top:48px;padding-bottom:62px;min-height:0}
+.hero-grid{margin:auto;min-height:var(--d);width:100%;display:grid;grid-template-columns:minmax(0,1fr) calc(var(--d) * 1.28);align-items:center;gap:clamp(22px,3vw,45px);}
+.avatar{width:var(--d);height:var(--d);grid-column:2;justify-self:center;left:8px}
+.hero-copy{grid-column:1;grid-row:1;text-align:left;}
+.hero-name{font-size:clamp(2.2rem,5.64vw - .4rem,4rem)}
+.hero-role{font-size:clamp(1.13rem,1.94vw,1.375rem);margin-top:20px;letter-spacing:-.01em}
+.hero-expertise{font-size:clamp(1rem,1.45vw,1.125rem);margin:8px 0 0;max-width:none;line-height:1.45}
+.hero-expertise-line{display:inline}
+}
+@media(max-width:759.98px){
+.hero{min-height:0;padding:37px 13px 48px}
+.hero .hero-name{font-size:clamp(2rem,10.87vw,3.8rem);letter-spacing:-.02em}
+.hero-name-line:last-child{display:block}
+.hero-role{margin:18px auto 0;font-size:clamp(1rem,4.6vw,1.3rem)}
+.hero-expertise{margin-top:7px;line-height:1.4;letter-spacing:0;font-size:clamp(.97rem,4.25vw,1.1rem);max-width:100%}
+
+}
+
+.hero{
+ --gilt:var(--site-brand-gold);
+ --patina:color-mix(in srgb,var(--gilt) 67%,#4c3522);
+ --glint:color-mix(in srgb,var(--gilt) 60%,#fff5dc);
+ --stem:var(--section-divider-emerald);
+ --petal:var(--ornament-berry);
+ padding-bottom:70px;
+}
+.hero{
+  --leaf-deep:color-mix(in srgb,var(--stem) 30%,#042f36);
+  --leaf-mid:color-mix(in srgb,var(--stem) 47%,#123736);
+
+
+  --petal-mid:color-mix(in srgb,var(--petal) 54%,#380e34);
+  --petal-deep:color-mix(in srgb,var(--petal) 22%,#260c23);
+  --filament:color-mix(in srgb,var(--petal) 51%,#fff5ec);
+  --petal-light:color-mix(in srgb,var(--petal) 78%,#fff5ed);
+  --petalEdge:color-mix(in srgb,var(--petal) 40%,var(--site-brand-berry))}
+.hero .hero-lower{background:none;grid-column:auto;grid-row:auto;position:absolute;align-self:start;justify-self:start;inset:auto auto 0 50%;margin:0;transform:translateX(-50%);width:clamp(280px,29vw,350px);aspect-ratio:auto}
+.hero .hero-lower svg{display:block;width:100%;height:auto;overflow:visible}
+.hero::before,.hero::after{display:none}
+@media(max-width:759.98px){.hero .hero-lower{width:clamp(218px,65vw,286px)}.hero{padding-bottom:60px}}
+
+</style>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -1297,7 +1330,43 @@
           <circle class="avatar-frame-inner" cx="80" cy="80" r="76.5" />
         </svg>
       </div>
-      <div class="hero-art hero-lower" aria-hidden="true"></div>
+      <div class="hero-lower" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 48" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs>
+<linearGradient id="petal" x1=".13" y1=".12" x2=".89" y2=".86"><stop stop-color="var(--petal-deep)"/><stop offset=".21" stop-color="var(--petal-mid)"/><stop offset=".39" stop-color="var(--petal)"/><stop offset=".54" stop-color="var(--petal-light)"/><stop offset=".76" stop-color="var(--petal)"/><stop offset="1" stop-color="var(--petal-mid)"/></linearGradient>
+<linearGradient id="silk" x1=".23" y1=".05" x2=".82" y2=".95"><stop stop-color="var(--petal-deep)"/><stop offset=".25" stop-color="var(--petal-mid)"/><stop offset=".62" stop-color="var(--petal)"/><stop offset=".9" stop-color="var(--petal-mid)"/><stop offset="1" stop-color="var(--petal-deep)"/></linearGradient>
+<linearGradient id="pink" x1=".12" x2=".92" y1=".38" y2=".55"><stop stop-color="var(--petal-mid)"/><stop offset=".31" stop-color="var(--petal)"/><stop offset=".53" stop-color="var(--petal-light)"/><stop offset=".73" stop-color="var(--petal)"/><stop offset="1" stop-color="var(--petal-mid)"/></linearGradient>
+<linearGradient id="calyx" x1="0" y1=".5" x2="1" y2=".5"><stop stop-color="var(--leaf-deep)"/><stop offset=".54" stop-color="var(--stem)"/><stop offset="1" stop-color="var(--leaf-deep)"/></linearGradient>
+<g id="corolla" stroke="var(--petalEdge)" stroke-linejoin="round" stroke-linecap="round" stroke-width=".71">
+<path fill="var(--petal-deep)" d="M-15 17C-21 25-16 35-20 38C-11 38-9 30-7 33C-1 35-4 40 1 43C6 39 5 35 10 34C14 36 17 37 22 36C18 33 17 29 16 24C15 9-11 7-15 17Z"/>
+<path d="M-14 18Q-15 30-19 35Q-11 34-10 29M0 39Q-2 29-8 22M4 35Q5 29 11 25M9 29Q15 34 19 34" fill="none" stroke="var(--petal)" stroke-width=".75"/>
+<g stroke="var(--gilt)" fill="none" stroke-width="1.03">
+<path d="M-1 17Q-5 35-10 39M-2 20Q-2 36-4 43M1 22Q1 35 2 44M3 19Q4 33 8 40M4 18Q9 33 13 36"/>
+</g>
+<g fill="var(--glint)" stroke="var(--patina)" stroke-width=".45">
+<ellipse transform="translate(-10.7 39.8) rotate(37)" rx="1.45" ry="2.3"/><ellipse transform="translate(-4.7 43.4) rotate(14)" rx="1.55" ry="2.2"/>
+<ellipse cx="2.2" cy="44.6" rx="1.5" ry="2.25"/><ellipse transform="translate(8.7 40.3) rotate(-23)" rx="1.4" ry="2.1"/><ellipse transform="translate(13.45 36.9) rotate(-35)" rx="1.45" ry="2.2"/>
+</g>
+<path fill="url(#silk)" d="M-1 1C-11 2-17 8-18.5 18C-20 26-23 31-31 28C-25 37-16 36-9 30C-5 24-4 13-1 1Z"/>
+<path fill="url(#petal)" d="M0 1C12 1 17 10 18.5 19C20 25 21 29 30 25C27 34 16 37 8 31C2 25 3 12 0 1Z"/>
+<path fill="url(#pink)" d="M-.7 1C-11 4-10 16-14 25Q-16 31-21 30C-17 34-10 35-4 30Q-2 28 .5 25C4 32 12 36 18 31C14 30 13 26 12 20C10 10 7 3-.7 1Z"/>
+<path fill="url(#petal)" d="M-.8 1C-11 6-7 18-10 26Q-11 30-13 30C-4 33 6 31 8 25C10 18 6 6 1 2Z"/>
+<path d="M-4 4C-13 7-11 24-19 28M-8 4C-20 14-14 28-25 30M1 4C12 12 8 27 15 30M9 6C19 14 14 32 25 29M-3.5 7C-6 14-4 23-10 28M0 4Q4 15 1 27" stroke="var(--filament)" stroke-width=".7" fill="none" opacity=".72"/>
+<path d="M-15 28Q-8 22-11 12M-2 5Q-4 14-3 23M4 7Q9 18 6 24M17 29Q12 25 12 14" stroke="var(--petal-mid)" stroke-width=".78" fill="none" opacity=".73"/>
+<path fill="url(#calyx)" stroke="var(--gilt)" stroke-width=".83" d="M-.5-2C-3-2-5 1-10 3L-13 7Q-9 4-5 4Q-7 6-6 10L0 4L5 9Q6 6 4 3Q9 4 11 6C9 1 3-.4 2-2Z"/>
+<path stroke="var(--glint)" fill="none" d="M1 0Q-1 2-5 4M1 0L4 3"/>
+</g>
+<g id="closed" stroke="var(--petalEdge)" stroke-width=".84" stroke-linejoin="round">
+<path d="M0 1C-5-3-8-7-6-15C-5-20-2-25-.5-30C3-24 8-16 7-9Q6-2 0 1Z" fill="url(#silk)"/>
+<path d="M0-2Q-8-9-3-19Q-.7-24-.5-29C1-22 6-17 3-10Z" fill="url(#pink)"/>
+<path d="M-.8-26Q1-20 .2-11" fill="none" stroke="var(--filament)"/>
+<path d="M0 3Q-7-1-8-12Q-5-7-2-7L0-12L2-6Q6-8 8-12Q6-2 0 3Z" fill="url(#calyx)" stroke="var(--gilt)"/>
+<path d="M0-1Q-1-6-5-8M0-2Q4-5 4-7" fill="none" stroke="var(--gilt)" stroke-width=".62"/>
+</g>
+<g id="vine"><path stroke="var(--gilt)" stroke-width="1.08" d="M7 25C55 12 86 31 119 32Q149 34 166 25"/>
+<path stroke="var(--stem)" stroke-width="1.62" d="M4 23C47 8 89 27 119 28Q147 30 166 21"/>
+<path fill="var(--stem)" d="M84 23C66 20 68 10 45 12C62 6 69 18 84 23ZM94 29C74 25 74 34 54 34C71 38 79 29 94 29Z"/>
+<path stroke="var(--gilt)" stroke-width="1.18" d="M116 32C155 32 148 1 131 8.5M139.3 23.6Q144 16 153 15"/>
+<use href="#closed" transform="translate(153 15) rotate(71) scale(.38)"/>
+<use href="#corolla" transform="translate(131 8.5) rotate(56) scale(.38)"/></g></defs><use href="#vine"/><path d="M180 19.8 184.2 24 180 28.2 175.8 24Z" fill="var(--gilt)"/><use href="#vine" transform="translate(360) scale(-1 1)"/></svg></div>
     </div>
   </div>
 
@@ -1314,6 +1383,40 @@
 
   <!-- ============ RESEARCH ============ -->
   <section id="research" class="wrap about">
+    <svg class="vine-ends" viewBox="0 0 940 34" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="bud-tone" x1=".56" y1="0" x2=".35" y2="1">
+          <stop stop-color="var(--bud-shade)"/>
+          <stop offset=".32" stop-color="currentColor"/>
+          <stop offset=".58" stop-color="var(--bud-light)"/>
+          <stop offset=".87" stop-color="currentColor"/>
+          <stop offset="1" stop-color="var(--bud-shade)"/>
+        </linearGradient>
+        <g id="vine-tip" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M56 20 C40 20 28 14 28 7 C28 2 37 1 43 4 C49 8 48 14 42 17 C36 19 32 15 34 10 M42 17 C37 24 29 28 21 25" fill="none" stroke="currentColor" stroke-width="2.8"/>
+          <path d="M13 20.6 C18.3 20.7 24.9 17 30.1 25.9 C25.4 34.8 16.4 31.2 13 20.6Z" fill="var(--bud-shade)" stroke="currentColor" stroke-width=".55"/>
+          <path d="M13 20.6 C18.2 20.8 24.7 17.1 29.5 25.9 C23.5 24.6 21.3 27.1 13 20.6Z" fill="url(#bud-tone)"/>
+          <path d="M13.2 20.8 C19.9 21.4 20.2 25.2 29.4 25.9 C24.3 30.7 18.4 29.7 13.2 20.8Z" fill="url(#bud-tone)"/>
+          <path d="M14.4 22.9 Q19.3 30.7 26.1 28.1 Q20.2 33.6 14.4 22.9Z" fill="currentColor"/>
+          <path d="M30.9 25.6 Q29.2 22.4 24.1 21.4 Q27.1 23.2 27.6 25 Q25.6 25.5 23 24.9 Q24.9 27 27.4 27 Q26.1 29.2 24 30.3 Q29.7 29.4 30.9 25.6Z" fill="var(--bud-leaf)" stroke="var(--section-divider-gold)" stroke-width=".66"/>
+        </g>
+        <g id="vine-side">
+          <g class="vine-stems" stroke-linecap="round" fill="none">
+            <path class="vine-gold" stroke="var(--section-divider-gold)" stroke-width="1.6" d="M62 25 C155 12 260 14 345 23 C389 28 418 26 435 20"/>
+            <path class="vine-green" stroke="var(--section-divider-emerald)" stroke-width="2.9" d="M56 20 C150 5 260 8 348 18 C390 23 421 23 445 14"/>
+          </g>
+          <g class="vine-bud">
+            <circle cx="28" cy="7" r="2.5" fill="var(--section-divider-gold)"/>
+            <use href="#vine-tip"/>
+          </g>
+        </g>
+        <g id="vine-pair">
+          <use href="#vine-side"/>
+          <use href="#vine-side" transform="translate(940 0) scale(-1 1)"/>
+        </g>
+      </defs>
+      <use href="#vine-pair"/>
+    </svg>
     <h2>Research background</h2>
     <p>
       Over the years, I have worked on a wide range of topics in evolutionary biology.
@@ -1638,6 +1741,9 @@
 
   <!-- ============ BEYOND RESEARCH ============ -->
   <section id="beyond-research" class="wrap">
+    <svg class="vine-ends" viewBox="0 0 940 34" aria-hidden="true" focusable="false">
+      <use href="#vine-pair"/>
+    </svg>
     <h2>Beyond Research</h2>
     <div class="beyond-grid">
       <article class="beyond-card beyond-card--game">
@@ -1720,6 +1826,9 @@
 
   <!-- ============ CONTACT ============ -->
   <section id="contact" class="wrap">
+    <svg class="vine-ends" viewBox="0 0 940 34" aria-hidden="true" focusable="false">
+      <use href="#vine-pair"/>
+    </svg>
     <h2>Contact</h2>
     <div class="contact-box">
       <figure class="contact-place-pair">
