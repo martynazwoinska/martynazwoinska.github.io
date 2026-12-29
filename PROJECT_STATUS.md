@@ -4,7 +4,7 @@ Last updated: 2026-12-29
 
 ## Current site
 
-The homepage uses `home-core.js` and `home-i18n.js` for the English, Swedish and Polish versions. From 760 px, the name, role and areas of expertise sit to the left of the portrait. Smaller screens centre the text and hide the portrait. A pair of bellflowers sits below the header in both layouts. The three main section dividers have shaded buds and shorter stems that adjust to the screen width. The Contact section gives the Karolinska Institutet University Library address in each language. The KI profile is the sole institutional link there. Uppsala Cathedral appears in front of a close-up of the windows of Aula Medica.
+The homepage uses `home-core.js` and `home-i18n.js` for the English, Swedish and Polish versions. From 760 px, the name, role and areas of expertise sit to the left of the portrait. Smaller screens centre the text and hide the portrait. In both layouts, a pair of bellflowers sits below the header, each with a single leaf and bud. A thin gold line with a central diamond marks the start of Research background and Contact. The long floral divider appears only above Beyond Research. The Contact section gives the Karolinska Institutet University Library address in each language. The KI profile is the sole institutional link there. Uppsala Cathedral appears in front of a close-up of the windows of Aula Medica.
 
 The homepage has light and dark themes. Beyond Research contains the Bristol N2 plate and the interactive flavour wheel, with a credit linking to the original PDF. The Cabinet is dark and includes maps of shops and makers. Worm Atlas is light. Both subpages are in English.
 

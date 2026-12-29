@@ -752,16 +752,16 @@
     /* Research projects, publications and people form one continuous chapter. */
     .research-subsection { padding-top: 46px; }
     #project { padding-top: 34px; padding-bottom: 34px; }
-    .research-subsection::before, .research-subsection::after {
+    :is(#research, .research-subsection, #contact)::before, :is(#research, .research-subsection, #contact)::after {
       content: ""; position: absolute; pointer-events: none;
     }
-    .research-subsection::after {
+    :is(#research, .research-subsection, #contact)::after {
       display: block; top: -2.5px; left: 50%;
       transform: translateX(-50%) rotate(45deg);
       width: 6px; height: 6px; background: var(--accent-gold);
       -webkit-mask: none; mask: none;
     }
-    .research-subsection::before {
+    :is(#research, .research-subsection, #contact)::before {
       display: block; top: 0; left: 24px; transform: none;
       width: calc(100% - 48px); height: 1px;
       background: linear-gradient(
@@ -1361,12 +1361,20 @@
 <path d="M0 3Q-7-1-8-12Q-5-7-2-7L0-12L2-6Q6-8 8-12Q6-2 0 3Z" fill="url(#calyx)" stroke="var(--gilt)"/>
 <path d="M0-1Q-1-6-5-8M0-2Q4-5 4-7" fill="none" stroke="var(--gilt)" stroke-width=".62"/>
 </g>
-<g id="vine"><path fill="var(--gilt)" d="M14 25.68C24.8 20.2 37.5 19.25 50.85 20.32C76.36 22.28 97.24 30.78 119.02 31.44C139.8 32.8 152.8 30.28 164.18 25.68Q164.47 25.6 164.26 25.87C154.38 31.43 139.69 33.97 118.98 32.56C97.2 31.9 76.26 23.4 50.77 21.42C37.28 20.4 25.76 21.31 14.08 25.87Q13.73 25.93 14 25.68Z"/>
-<path fill="var(--stem)" d="M3.35 24.85C15.19 17.25 30.42 15.77 47.12 16.64C74.22 18.03 99.22 26.53 119.03 27.19C137.74 28.49 153.76 25.72 166.97 20.6Q167.37 20.48 167.09 20.85C154.54 27.41 137.62 30.09 118.97 28.81C99.18 28.15 74.12 19.65 47.04 18.26C30.4 17.4 15.95 18.79 3.48 25.1Q3.07 25.22 3.35 24.85Z"/>
-<path fill="var(--stem)" d="M84 23C66 20 68 10 45 12C62 6 69 18 84 23ZM94 29C74 25 74 34 54 34C71 38 79 29 94 29Z"/>
-<path stroke="var(--gilt)" stroke-width="1.18" d="M116 32C155 32 148 1 131 8.5M139.3 23.6Q144 16 153 15"/>
-<use href="#closed" transform="translate(153 15) rotate(71) scale(.38)"/>
-<use href="#corolla" transform="translate(131 8.5) rotate(56) scale(.38)"/></g></defs><use href="#vine"/><path d="M180 19.8 184.2 24 180 28.2 175.8 24Z" fill="var(--gilt)"/><use href="#vine" transform="translate(360) scale(-1 1)"/></svg></div>
+<g id="vine">
+<path fill="var(--gilt)" d="M115 31.7C138.8 38.2 154.1 2.5 130.3 8.8L130.9 10.4C150.3 4.8 138.9 34.1 115 31.7Z"/>
+<path fill="var(--gilt)" d="M132.6 28.7C138.5 23 141.3 17.6 152.9 16.05L153.1 17.55C142.9 19 140.6 24.9 132.6 28.7Z"/>
+<path fill="var(--stem)" d="M3 27C20 22.8 34 12.1 56 12.1C83 12.1 103.5 31.7 129 31.7C143.5 31.7 155.2 28.9 168 22.3C157.3 30 143.5 34 129 34C101 34 83 14.5 56 14.5C34 14.5 20 24.5 3 27Z"/>
+<path fill="var(--stem)" d="M92.5 23.8C72.2 16.5 57.8 40.1 32 32.6C56.2 34.3 70.7 11 92.5 23.8Z"/>
+</g>
+</defs>
+<use href="#vine"/>
+<use href="#vine" transform="translate(360) scale(-1 1)"/>
+<use href="#closed" transform="translate(153 16.8) rotate(65) scale(0.34)"/>
+<use href="#closed" transform="translate(207 16.8) rotate(-65) scale(0.34)"/>
+<use href="#corolla" transform="translate(130.6 9.6) rotate(55) scale(0.398)"/>
+<use href="#corolla" transform="translate(229.4 9.6) rotate(-48) scale(0.398)"/>
+<path d="M180 19.8 184.2 24 180 28.2 175.8 24Z" fill="var(--gilt)"/></svg></div>
     </div>
   </div>
 
@@ -1383,40 +1391,6 @@
 
   <!-- ============ RESEARCH ============ -->
   <section id="research" class="wrap about">
-    <svg class="vine-ends" viewBox="0 0 940 34" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="bud-tone" x1=".56" y1="0" x2=".35" y2="1">
-          <stop stop-color="var(--bud-shade)"/>
-          <stop offset=".32" stop-color="currentColor"/>
-          <stop offset=".58" stop-color="var(--bud-light)"/>
-          <stop offset=".87" stop-color="currentColor"/>
-          <stop offset="1" stop-color="var(--bud-shade)"/>
-        </linearGradient>
-        <g id="vine-tip" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M56 20 C40 20 28 14 28 7 C28 2 37 1 43 4 C49 8 48 14 42 17 C36 19 32 15 34 10 M42 17 C37 24 29 28 21 25" fill="none" stroke="currentColor" stroke-width="2.8"/>
-          <path d="M13 20.6 C18.3 20.7 24.9 17 30.1 25.9 C25.4 34.8 16.4 31.2 13 20.6Z" fill="var(--bud-shade)" stroke="currentColor" stroke-width=".55"/>
-          <path d="M13 20.6 C18.2 20.8 24.7 17.1 29.5 25.9 C23.5 24.6 21.3 27.1 13 20.6Z" fill="url(#bud-tone)"/>
-          <path d="M13.2 20.8 C19.9 21.4 20.2 25.2 29.4 25.9 C24.3 30.7 18.4 29.7 13.2 20.8Z" fill="url(#bud-tone)"/>
-          <path d="M14.4 22.9 Q19.3 30.7 26.1 28.1 Q20.2 33.6 14.4 22.9Z" fill="currentColor"/>
-          <path d="M30.9 25.6 Q29.2 22.4 24.1 21.4 Q27.1 23.2 27.6 25 Q25.6 25.5 23 24.9 Q24.9 27 27.4 27 Q26.1 29.2 24 30.3 Q29.7 29.4 30.9 25.6Z" fill="var(--bud-leaf)" stroke="var(--section-divider-gold)" stroke-width=".66"/>
-        </g>
-        <g id="vine-side">
-          <g class="vine-stems" stroke-linecap="round" fill="none">
-            <path class="vine-gold" stroke="var(--section-divider-gold)" stroke-width="1.6" d="M62 25 C155 12 260 14 345 23 C389 28 418 26 435 20"/>
-            <path class="vine-green" stroke="var(--section-divider-emerald)" stroke-width="2.9" d="M56 20 C150 5 260 8 348 18 C390 23 421 23 445 14"/>
-          </g>
-          <g class="vine-bud">
-            <circle cx="28" cy="7" r="2.5" fill="var(--section-divider-gold)"/>
-            <use href="#vine-tip"/>
-          </g>
-        </g>
-        <g id="vine-pair">
-          <use href="#vine-side"/>
-          <use href="#vine-side" transform="translate(940 0) scale(-1 1)"/>
-        </g>
-      </defs>
-      <use href="#vine-pair"/>
-    </svg>
     <h2>Research background</h2>
     <p>
       Over the years, I have worked on a wide range of topics in evolutionary biology.
@@ -1742,6 +1716,37 @@
   <!-- ============ BEYOND RESEARCH ============ -->
   <section id="beyond-research" class="wrap">
     <svg class="vine-ends" viewBox="0 0 940 34" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="bud-tone" x1=".56" y1="0" x2=".35" y2="1">
+          <stop stop-color="var(--bud-shade)"/>
+          <stop offset=".32" stop-color="currentColor"/>
+          <stop offset=".58" stop-color="var(--bud-light)"/>
+          <stop offset=".87" stop-color="currentColor"/>
+          <stop offset="1" stop-color="var(--bud-shade)"/>
+        </linearGradient>
+        <g id="vine-tip" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M56 20 C40 20 28 14 28 7 C28 2 37 1 43 4 C49 8 48 14 42 17 C36 19 32 15 34 10 M42 17 C37 24 29 28 21 25" fill="none" stroke="currentColor" stroke-width="2.8"/>
+          <path d="M13 20.6 C18.3 20.7 24.9 17 30.1 25.9 C25.4 34.8 16.4 31.2 13 20.6Z" fill="var(--bud-shade)" stroke="currentColor" stroke-width=".55"/>
+          <path d="M13 20.6 C18.2 20.8 24.7 17.1 29.5 25.9 C23.5 24.6 21.3 27.1 13 20.6Z" fill="url(#bud-tone)"/>
+          <path d="M13.2 20.8 C19.9 21.4 20.2 25.2 29.4 25.9 C24.3 30.7 18.4 29.7 13.2 20.8Z" fill="url(#bud-tone)"/>
+          <path d="M14.4 22.9 Q19.3 30.7 26.1 28.1 Q20.2 33.6 14.4 22.9Z" fill="currentColor"/>
+          <path d="M30.9 25.6 Q29.2 22.4 24.1 21.4 Q27.1 23.2 27.6 25 Q25.6 25.5 23 24.9 Q24.9 27 27.4 27 Q26.1 29.2 24 30.3 Q29.7 29.4 30.9 25.6Z" fill="var(--bud-leaf)" stroke="var(--section-divider-gold)" stroke-width=".66"/>
+        </g>
+        <g id="vine-side">
+          <g class="vine-stems" stroke-linecap="round" fill="none">
+            <path class="vine-gold" stroke="var(--section-divider-gold)" stroke-width="1.6" d="M62 25 C155 12 260 14 345 23 C389 28 418 26 435 20"/>
+            <path class="vine-green" stroke="var(--section-divider-emerald)" stroke-width="2.9" d="M56 20 C150 5 260 8 348 18 C390 23 421 23 445 14"/>
+          </g>
+          <g class="vine-bud">
+            <circle cx="28" cy="7" r="2.5" fill="var(--section-divider-gold)"/>
+            <use href="#vine-tip"/>
+          </g>
+        </g>
+        <g id="vine-pair">
+          <use href="#vine-side"/>
+          <use href="#vine-side" transform="translate(940 0) scale(-1 1)"/>
+        </g>
+      </defs>
       <use href="#vine-pair"/>
     </svg>
     <h2>Beyond Research</h2>
@@ -1826,9 +1831,6 @@
 
   <!-- ============ CONTACT ============ -->
   <section id="contact" class="wrap">
-    <svg class="vine-ends" viewBox="0 0 940 34" aria-hidden="true" focusable="false">
-      <use href="#vine-pair"/>
-    </svg>
     <h2>Contact</h2>
     <div class="contact-box">
       <figure class="contact-place-pair">
