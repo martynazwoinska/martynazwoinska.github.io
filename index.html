@@ -1252,6 +1252,8 @@
   --petalEdge:color-mix(in srgb,var(--petal) 40%,var(--site-brand-berry))}
 .hero .hero-lower{background:none;grid-column:auto;grid-row:auto;position:absolute;align-self:start;justify-self:start;inset:auto auto 0 50%;margin:0;transform:translateX(-50%);width:clamp(280px,29vw,350px);aspect-ratio:auto}
 .hero .hero-lower svg{display:block;width:100%;height:auto;overflow:visible}
+.leaf-underline{display:none}
+@media(min-width:760px){.leaf-underline{display:inline}.leaf-rim{display:none}}
 .hero::before,.hero::after{display:none}
 @media(max-width:759.98px){.hero .hero-lower{width:clamp(218px,65vw,286px)}.hero{padding-bottom:60px}}
 
@@ -1366,6 +1368,8 @@
 <path fill="var(--gilt)" d="M132.6 28.7C138.5 23 141.3 17.6 152.9 16.05L153.1 17.55C142.9 19 140.6 24.9 132.6 28.7Z"/>
 <path fill="var(--stem)" d="M3 27C20 22.8 34 12.1 56 12.1C83 12.1 103.5 31.7 129 31.7C143.5 31.7 155.2 28.9 168 22.3C157.3 30 143.5 34 129 34C101 34 83 14.5 56 14.5C34 14.5 20 24.5 3 27Z"/>
 <path fill="var(--stem)" d="M92.5 23.8C72.2 16.5 57.8 40.1 32 32.6C56.2 34.3 70.7 11 92.5 23.8Z"/>
+<path class="leaf-underline" fill="var(--gilt)" d="M35.79 34.85C53.08 39.53 65.21 28.99 78.11 24.5C65.21 27.29 53.08 37.83 35.79 34.85Z"/>
+<path class="leaf-rim" fill="var(--gilt)" d="M33.15 32.92C53.9 38.93 67.26 24.25 82.57 22.45C67.26 22.05 53.9 36.73 33.15 32.92Z"/>
 </g>
 </defs>
 <use href="#vine"/>
