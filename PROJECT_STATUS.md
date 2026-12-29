@@ -1,10 +1,10 @@
 # PROJECT_STATUS.md
 
-Last updated: 2026-12-11
+Last updated: 2026-12-29
 
 ## Current site
 
-The homepage uses `home-core.js` and `home-i18n.js` for the English, Swedish and Polish versions. The Contact section gives the Karolinska Institutet University Library address in each language. The KI profile is the sole institutional link there. Holger Ellgaard’s photograph of Aula Medica appears in front of Uppsala Cathedral.
+The homepage uses `home-core.js` and `home-i18n.js` for the English, Swedish and Polish versions. The header centres the name, role and areas of expertise between the portrait and the bellflower. On phones the portrait remains hidden. The Contact section gives the Karolinska Institutet University Library address in each language. The KI profile is the sole institutional link there. Uppsala Cathedral appears in front of a close-up of the windows of Aula Medica.
 
 The homepage has light and dark themes. Beyond Research contains the Bristol N2 plate and the interactive flavour wheel, with a credit linking to the original PDF. The Cabinet is dark and includes maps of shops and makers. Worm Atlas is light. Both subpages are in English.
 

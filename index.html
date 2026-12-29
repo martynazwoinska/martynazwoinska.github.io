@@ -554,14 +554,15 @@
       .hero { --hero-pause-line: clamp(30px, 2vw, 40px); }
     }
     .hero-grid {
-      position: relative; z-index: 2;
-      width: min(920px, calc(100% - 64px)); min-height: 286px; margin: 0 auto;
-      display: grid; grid-template-columns: 190px minmax(0, 1fr);
+      /* Equal side columns keep the text centred over the gold diamond. */
+      --art-width: 240px;
+      width: fit-content; max-width: 100%; min-height: 286px; margin: 0 auto;
+      display: grid; grid-template-columns: var(--art-width) minmax(0, auto) var(--art-width);
       gap: 40px; align-items: center;
-      transform: translateX(40px);
     }
     .hero-copy {
-      min-width: 0; grid-column: 2; grid-row: 1; text-align: left;
+      position: relative; z-index: 2;
+      min-width: 0; grid-column: 2; grid-row: 1; text-align: center;
     }
     .hero-expertise {
       margin: 12px 0 0; max-width: 50ch; color: var(--accent);
@@ -591,13 +592,11 @@
       html:not([data-theme]) .hero-art { background-image: var(--dark-flower); }
     }
     .hero-lower {
-      position: absolute; z-index: 1;
-      right: 166px; bottom: 42px;
-      width: 240px; height: auto;
-      transform: translate(12px, 8px);
+      grid-column: 3; grid-row: 1; width: 100%;
+      transform: translateY(5%);
     }
     .avatar {
-      position: relative; grid-column: 1; grid-row: 1;
+      position: relative; grid-column: 1; grid-row: 1; justify-self: center;
       width: 190px; height: 190px;
       display: grid; place-items: center; overflow: visible;
     }
@@ -625,39 +624,29 @@
       stroke-width: 1;
     }
     @media (max-width: 1100px) {
-      .hero-grid { transform: translateX(20px); }
-      .hero-lower { right: 104px; bottom: 38px; width: 220px; }
+      .hero-grid { --art-width: 220px; }
+      .hero-lower { transform: translateY(2%); }
     }
     @media (max-width: 1024px) {
       .hero { min-height: 326px; padding-top: 28px; padding-bottom: 24px; }
-      .hero-grid {
-        width: min(830px, calc(100% - 48px)); min-height: 260px;
-        grid-template-columns: 172px minmax(0, 1fr); gap: 36px;
-        transform: translateX(16px);
-      }
+      .hero-grid { --art-width: 200px; min-height: 260px; gap: 3vw; }
       .avatar { width: 172px; height: 172px; }
       .hero-name { font-size: clamp(2.4rem, 4.4vw, 3rem); }
       .hero-expertise { font-size: clamp(1rem, 1.68vw, 1.08rem); }
-      .hero-lower { right: 72px; bottom: 44px; width: 200px; }
     }
     @media (max-width: 840px) {
       .hero { min-height: 310px; padding-top: 26px; padding-bottom: 22px; }
-      .hero-grid {
-        width: calc(100% - 28px); min-height: 246px;
-        grid-template-columns: 146px minmax(0, 1fr); gap: 26px;
-        transform: translateX(4px);
-      }
+      .hero-grid { --art-width: 174px; min-height: 246px; gap: clamp(14px, 20vw - 138px, 24px); }
       .avatar { width: 146px; height: 146px; }
       .hero-name { margin-top: 0; font-size: clamp(2.2rem, 4.8vw, 2.65rem); }
       .hero-expertise { margin-top: 10px; font-size: clamp(.94rem, 1.9vw, 1rem); }
-      .hero-lower { right: 36px; bottom: 42px; width: 174px; }
     }
     @media (max-width: 759.98px) {
       .hero { min-height: 0; padding: 30px 16px 172px; }
-      .hero-grid { display: block; width: 100%; min-height: 0; transform: none; }
+      .hero-grid { display: block; width: 100%; min-height: 0; }
       .hero-copy {
         width: 100%; max-width: 650px; margin: 0 auto;
-        display: flex; flex-direction: column; align-items: center; text-align: center;
+        display: flex; flex-direction: column; align-items: center;
       }
       .avatar, .hero::before, .hero::after { display: none !important; }
       .hero-lower {
@@ -1080,9 +1069,9 @@
       border: 2px solid color-mix(in srgb, var(--accent-gold) 72%, var(--border));
       box-shadow: 0 8px 22px color-mix(in srgb, var(--text) 8%, transparent);
     }
-    .contact-place-frame--uppsala { left: 0; z-index: 1; }
+    .contact-place-frame--uppsala { left: 0; z-index: 2; }
     .contact-place-frame--karolinska {
-      top: var(--contact-place-stagger); right: 0; z-index: 2;
+      top: var(--contact-place-stagger); right: 0; z-index: 1;
     }
     .contact-place-frame:focus-visible { border-radius: 50%; }
     .contact-place-image {
@@ -1092,7 +1081,7 @@
     .contact-place-image--uppsala { object-position: left center; }
     .contact-place-image--karolinska {
       object-position: 72% center;
-      transform: scale(1.8); transform-origin: 76% 13%;
+      transform: scale(4.4875); transform-origin: 49.993% 18.638%;
     }
     .contact-place-credit {
       position: absolute; right: 0; bottom: 36px; z-index: 3;
@@ -1308,8 +1297,8 @@
           <circle class="avatar-frame-inner" cx="80" cy="80" r="76.5" />
         </svg>
       </div>
+      <div class="hero-art hero-lower" aria-hidden="true"></div>
     </div>
-    <div class="hero-art hero-lower" aria-hidden="true"></div>
   </div>
 
   <!-- ============ ABOUT ============ -->
@@ -1748,9 +1737,9 @@
         <button class="contact-place-frame contact-place-frame--karolinska" type="button" aria-labelledby="contactAulaName" aria-controls="contactPhotoCredit" aria-expanded="false">
           <img
             class="contact-place-image contact-place-image--karolinska"
-            src="assets/contact/aula-medica-holger-ellgaard-contact.jpg"
-            width="1000"
-            height="718"
+            src="assets/contact/source/aula-medica-holger-ellgaard-2019-original.jpg"
+            width="4730"
+            height="3395"
             loading="lazy"
             decoding="async"
             alt="The faceted glass exterior of Aula Medica at Karolinska Institutet"
