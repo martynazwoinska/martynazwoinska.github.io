@@ -195,8 +195,7 @@
     }
     .closing-loop { display: none; }
     @media (min-width: 975px) {
-      #beyond-research .single-loop, #beyond-research::after,
-      :is(#beyond-research, .research-subsection, #students, #contact)::before { display: none; }
+      #beyond-research .single-loop, #beyond-research::after { display: none; }
       .closing-loop { display: block; position: relative; z-index: 1; pointer-events: none; --loop-inset: 0px; }
       footer { border-top-color: transparent; }
     }
@@ -504,20 +503,29 @@
     /* Research projects, publications and people form one continuous chapter. */
     .research-subsection { padding-top: 46px; }
     #project { padding-top: 34px; padding-bottom: 34px; }
+    :is(.research-subsection, #students, #beyond-research, #contact) {
+      --section-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C237 8 310 2.4 478 6.4 S795 14.5 924 10.1 Q1017 8 1100 8' fill='none' stroke='black' stroke-width='1.1'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    }
     :is(.research-subsection, #students, #contact)::before {
       content: ""; position: absolute; pointer-events: none; top: -7.5px; inset-inline: 24px; height: 16px;
       opacity: .82; background: var(--accent-gold);
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C237 8 310 2.4 478 6.4 S795 14.5 924 10.1 Q1017 8 1100 8' fill='none' stroke='black' stroke-width='1.1'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+      mask: var(--section-wave);
     }
     #students::before { inset-inline: 0; }
     :is(#publications, #students, #contact)::before { transform: scaleX(-1); }
+    @media (min-width: 975px) {
+      #beyond-research::before { right: 24px; mask: var(--section-wave); }
+      :is(.research-subsection, #students, #beyond-research, #contact)::before {
+        height: 13px; top: -6px; opacity: .74;
+      }
+    }
     @media (max-width: 620px) {
       :is(.research-subsection, #students, #contact)::before { height: 13px; top: -6px; }
       section.wrap:where(:not(#contact)) { padding-top: 42px; padding-bottom: 42px; }
       #about { padding-top: 22px; }
     }
     section h2 { color: var(--text); font-size: 2.45rem; font-weight: 700; margin: 0 0 24px; }
-    @media (max-width: 620px) { section h2 { font-size: 2.2rem; } }
+    @media (max-width: 620px) { section h2 { font-size: min(2.2rem, 12.25vw); } }
     @media (max-width: 348px) { section h2 { font-size: min(2.2rem, 10.15vw); } }
     .about p { color: var(--text-soft); }
     #about > p, #about > blockquote, #research > p { max-width: none; }
@@ -559,8 +567,9 @@
     @media (max-width: 620px) {
       .publication-actions > .links { row-gap: 0; }
       .publication-actions { justify-content: center; row-gap: 12px; }
-      .pub-archive summary { display: flex; width: max-content; max-width: 100%; margin-inline: auto; }
-      .publication-actions > .pub-archive[open] { display: grid; }
+      .pub-archive { max-width: 100%; overflow-wrap: anywhere; }
+      .pub-archive summary { display: flex; width: max-content; max-width: 100%; margin-inline: auto; text-align: center; }
+      .publication-actions > .pub-archive[open] { display: grid; grid-template-columns: minmax(0, 1fr); }
       .publication-actions > .pub-archive[open] summary { justify-self: center; }
     }
     .pub { display: flex; gap: 22px; padding: 22px 0; border-bottom: 1px solid var(--border); }
@@ -864,34 +873,25 @@
     @media (max-width: 350px) { #contact .links { grid-template-columns: 1fr; } }
 
     footer {
-      --print-height: clamp(50px, 6vw, 88px);
-      position: relative; isolation: isolate; overflow: hidden;
-      padding-bottom: calc(var(--print-height) + 7px);
+      --print-height: clamp(54px, 5.75vw, 86px);
+      position: relative; isolation: isolate; overflow: hidden; container-type: inline-size;
+      padding: 18px 0 calc(18px + var(--print-height));
     }
     footer::after {
       content: ""; position: absolute; inset: auto 0 0; height: var(--print-height);
       pointer-events: none; z-index: -1;
-      background: url("assets/hero/inheritance-pattern.png") center 59% / 100% auto no-repeat;
+      background: url("assets/hero/inheritance-pattern.svg") center 59% / 100% auto no-repeat;
     }
-    /* The centre fades up behind the byline. Without masks the print stays below it. */
-    @supports (mask-composite: intersect) {
+    /* Leave a straight band below the name when enlarged text needs the full width. */
+    @container (min-width: 24em) {
       footer::after {
-        --veil: .17;
-        inset: 0; height: auto;
-        background-position: center calc(59% + (35px + 1lh) * .41);
-        mask-image:
-          radial-gradient(ellipse 43% 86px at 50% 87px,
-            rgb(0 0 0 / .54) 7%, rgb(0 0 0 / .39) 20%, rgb(0 0 0 / .125) 36%,
-            rgb(0 0 0 / .056) 45%, rgb(0 0 0 / .074) 67%, rgb(0 0 0 / .085) 86%, transparent),
-          linear-gradient(transparent, rgb(0 0 0 / .1) 10%, rgb(0 0 0 / .81) 50%, #000 88%),
-          radial-gradient(ellipse var(--fade-width, 52%) var(--fade-height, 97%) at 50% var(--fade-center, 14px),
-            rgb(0 0 0 / var(--veil)) 44%, rgb(0 0 0 / calc(var(--veil) + .09)) 54%, rgb(0 0 0 / .91) 75%, #000 91%);
-        mask-size: 100% 100%; mask-repeat: no-repeat; mask-composite: add, intersect;
+        height: min(100%, var(--print-height) + 58px);
+        background-position: center calc(59% + 24px + max(0px, 3.2vw - 20px));
+        clip-path: url(#footer-curve-narrow);
       }
-      @media (width < 1080px) { footer::after { --veil: .126; } }
-      @media (width < 560px) {
-        footer::after { --fade-width: 22em; --fade-height: 85%; --fade-center: 26px; }
-      }
+    }
+    @container (min-width: 60em) {
+      footer::after { clip-path: url(#footer-curve); }
     }
   </style>
   <noscript>
@@ -915,7 +915,14 @@
       <feBlend in="SourceGraphic" in2="base" mode="difference"/>
       <feColorMatrix result="shape" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  32 0 0 0 -.15"/>
       <feComposite in="ink" in2="shape" operator="in"/>
-    </filter></defs>
+    </filter>
+    <clipPath id="footer-curve" clipPathUnits="objectBoundingBox">
+      <path d="M0 .217 C.149 .086 .271 .512 .472 .485 C.646 .462 .795 .026 1 .162 V1 H0 Z" />
+    </clipPath>
+    <clipPath id="footer-curve-narrow" clipPathUnits="objectBoundingBox">
+      <path d="M0 .276 C.121 .476 .29 .577 .492 .557 C.73 .534 .872 .4 1 .236 V1 H0 Z" />
+    </clipPath>
+    </defs>
   </svg>
   <a class="skip-link" href="#main">Skip to main content</a>
   <!-- ============ NAV ============ -->
@@ -967,7 +974,7 @@
   <!-- ============ HERO ============ -->
   <div class="wrap hero">
     <div class="artwork" aria-hidden="true">
-      <img src="assets/hero/inheritance-pattern.png" alt="" width="1254" height="1254" fetchpriority="high" />
+      <img src="assets/hero/inheritance-pattern.svg" alt="" width="1254" height="1254" fetchpriority="high" />
       <svg preserveAspectRatio="none" focusable="false">
         <defs><clipPath id="guide" clipPathUnits="userSpaceOnUse"><path /></clipPath></defs>
         <path class="trace" />
@@ -1316,7 +1323,7 @@
       </div>
       <span class="feed-panel__action" id="feed-action">Open <span aria-hidden="true">→</span></span>
       <span class="feed-panel__art" aria-hidden="true">
-        <img src="assets/hero/inheritance-pattern.png" alt="" width="1254" height="1254" loading="lazy" decoding="async" />
+        <img src="assets/hero/inheritance-pattern.svg" alt="" width="1254" height="1254" loading="lazy" decoding="async" />
       </span>
     </a>
     <div class="beyond-grid">
