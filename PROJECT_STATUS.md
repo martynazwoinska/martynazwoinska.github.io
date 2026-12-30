@@ -4,13 +4,13 @@ Last updated: 2026-12-30
 
 ## Current site
 
-The profile and [The Feed](feed/index.html) share navigation, language controls and light and dark themes through `shared/profile.js` and `shared/profile.css`. The compact menu uses three 2 px bars without a filled button background. The homepage copy and interactions stay in `home-i18n.js` and `home-core.js`. From 760 px, the portrait sits to the left of the text and a gold curve follows its outline. On narrower screens, a shallow gold wave runs above the centred name and a small gold loop sits below the expertise line. The homepage has a fine gold line under the navigation, matching loop dividers above Research background and Beyond Research, and a curved band of the original pattern below the copyright.
+The profile and [The Feed](feed/index.html) share navigation, language controls and light and dark themes through `shared/profile.js` and `shared/profile.css`. The compact menu uses three 2 px bars without a filled button background. The homepage copy and interactions stay in `home-i18n.js` and `home-core.js`. From 760 px, the portrait sits to the left of the text and a gold curve follows its outline. On narrower screens, a shallow gold wave runs above the centred name and a small gold loop sits below the expertise line. The homepage has a fine gold line under the navigation. From 975 px, the two loop dividers sit above Research background and at the top of the footer. The lower line spans the viewport. The original pattern fades behind the copyright.
 
 The Feed has a full-width panel above the Game and Cabinet cards in Beyond Research. Its pattern follows the right and lower edges at all widths. The whole panel and the main menu link to the same page. It opens at `/feed/` with the title and byline only. Add the first approved article to `feed/index.html`, keeping its URL fragment stable, and update the feed entry in `sitemap.xml`. The N2 plate and the flavour wheel have independent controls. The wheel credit links to the original PDF.
 
 Each research figure opens in a dialog or in a separate tab. The learning diagram in `assets/research/caenorhabditis-learning.svg` keeps the English labels in each language. Captions, alternative text and controls follow the selected language.
 
-The Contact section gives the Karolinska Institutet University Library address and links to the KI profile. Uppsala Cathedral appears in front of Aula Medica. The Cabinet keeps its dark theme and Worm Atlas its light theme. Both remain in English.
+The Contact section gives the Karolinska Institutet University Library address and links to the KI profile. The photographs of Uppsala Cathedral and Aula Medica share a top edge, with the cathedral in front. The Cabinet keeps its dark theme and Worm Atlas its light theme. Both remain in English.
 
 For maintenance, use the [quarterly checklist](AGENTS.md#quarterly-website-maintenance-review). Confirm what is live by checking the deployed commit and the published files.
 

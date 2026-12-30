@@ -175,22 +175,31 @@
     @media (scripting: none) and (width >= 760px) { .artwork img { clip-path: inset(0 0 47% 0); } }
     @media (scripting: none) and (width < 760px) { .artwork img { clip-path: none; border-bottom: 1px solid var(--accent-gold); } }
 
-    /* Matching dividers at the beginning and end of the research sections. */
-    #research, #beyond-research {
-      --loop-half: 60px;
-      scroll-margin-top: 112px;
-    }
+    /* On wide screens the second loop spans the full width of the footer. */
+    #research, #beyond-research { scroll-margin-top: 112px; }
+    #research, #beyond-research, .closing-loop { --loop-half: 60px; }
     .single-loop {
       display: block; position: absolute; pointer-events: none; left: 50%; top: -15.5px;
       width: calc(2 * var(--loop-half)); height: 24px; transform: translateX(-50%); color: var(--accent-gold);
     }
-    :is(#research, #beyond-research)::before,
-    :is(#research, #beyond-research)::after {
+    :is(#research, #beyond-research, .closing-loop)::before,
+    :is(#research, #beyond-research, .closing-loop)::after {
       content: ""; position: absolute; pointer-events: none; top: 0; height: 1px;
       background: var(--accent-gold); opacity: .72;
     }
-    :is(#research, #beyond-research)::before { left: 24px; right: calc(50% + var(--loop-half)); }
-    :is(#research, #beyond-research)::after { left: calc(50% + var(--loop-half)); right: 24px; }
+    :is(#research, #beyond-research, .closing-loop)::before {
+      left: var(--loop-inset, 24px); right: calc(50% + var(--loop-half));
+    }
+    :is(#research, #beyond-research, .closing-loop)::after {
+      left: calc(50% + var(--loop-half)); right: var(--loop-inset, 24px);
+    }
+    .closing-loop { display: none; }
+    @media (min-width: 975px) {
+      #beyond-research .single-loop, #beyond-research::after,
+      :is(#beyond-research, .research-subsection, #students, #contact)::before { display: none; }
+      .closing-loop { display: block; position: relative; z-index: 1; pointer-events: none; --loop-inset: 0px; }
+      footer { border-top-color: transparent; }
+    }
 
     /* Beyond Research */
     .feed-panel {
@@ -724,20 +733,19 @@
     .contact-box {
       --contact-place-size: clamp(164px, 21vw, 248px);
       --contact-place-overlap: clamp(42px, 5.5vw, 64px);
-      --contact-place-stagger: 0px;
       --contact-place-width: calc(var(--contact-place-size) + var(--contact-place-size) - var(--contact-place-overlap));
       position: relative;
-      min-height: calc(var(--contact-place-size) + var(--contact-place-stagger) + 28px);
+      min-height: calc(var(--contact-place-size) + 28px);
       display: grid;
-      grid-template-columns: minmax(0, 1fr) var(--contact-place-width);
+      grid-template-columns: minmax(0, 1fr) clamp(var(--contact-place-width), 100% - 456px, 50% - 9px);
       grid-template-rows: auto auto;
-      column-gap: clamp(24px, 3vw, 36px); align-items: start;
+      column-gap: 18px; align-items: start;
       width: 100%; padding: 8px 0 10px;
     }
     .contact-place-pair {
       position: relative; grid-column: 2; grid-row: 1 / span 2;
       width: var(--contact-place-width);
-      height: calc(var(--contact-place-size) + var(--contact-place-stagger) + 28px);
+      height: calc(var(--contact-place-size) + 28px);
       margin: 0;
     }
     .contact-place-frame {
@@ -749,9 +757,7 @@
       box-shadow: 0 8px 22px color-mix(in srgb, var(--text) 8%, transparent);
     }
     .contact-place-frame--uppsala { left: 0; z-index: 2; }
-    .contact-place-frame--karolinska {
-      top: var(--contact-place-stagger); right: 0; z-index: 1;
-    }
+    .contact-place-frame--karolinska { right: 0; z-index: 1; }
     .contact-place-frame:focus-visible { border-radius: 50%; }
     .contact-place-image {
       display: block; width: 100%; height: 100%;
@@ -767,7 +773,7 @@
       width: 250px; max-width: 100%;
       color: var(--text-soft); font-size: .75rem; line-height: 1.5;
     }
-    .contact-place-credit--uppsala { left: 0; right: auto; bottom: calc(var(--contact-place-stagger) + 48px); width: max-content; }
+    .contact-place-credit--uppsala { left: 0; right: auto; bottom: 48px; width: max-content; }
     .contact-place-name { display: block; color: var(--text); font-weight: 600; }
     .contact-photo-attribution { display: block; margin-top: 3px; }
     .contact-credit-content {
@@ -827,11 +833,14 @@
       grid-row: 3; margin: 12px 0 0; font-size: .86rem; overflow-wrap: anywhere;
     }
     @media (min-width: 760px) {
-      .contact-place-pair { align-self: center; transform: translateY(12px); }
+      .contact-place-pair { place-self: center; transform: translateY(calc(4px - 1.372rem)); }
       #contact .links { grid-template-columns: minmax(104px, max-content) repeat(2, minmax(0, max-content)); justify-content: start; }
       #contact .pill { font-size: .96rem; padding-inline: 14px; }
       .contact-institution-links { grid-template-columns: subgrid; column-gap: inherit; }
       .contact-profile { grid-column: 1 / span 2; }
+    }
+    @media (width > 1120px) {
+      .contact-box { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; }
     }
     @media (min-width: 760px) and (max-width: 819px) {
       #contact .pill { font-size: .91rem; padding-inline: 8px; }
@@ -842,7 +851,7 @@
         --contact-place-size: min(154px, 45vw);
         --contact-place-overlap: 38px;
         display: block; min-height: 0; width: min(100%, 440px); margin-inline: auto;
-        padding: calc(var(--contact-place-size) + var(--contact-place-stagger) + 38px) 0 0;
+        padding: calc(var(--contact-place-size) + 26px) 0 0;
       }
       .contact-place-pair {
         position: absolute; top: 0; left: 50%; right: auto;
@@ -856,12 +865,33 @@
 
     footer {
       --print-height: clamp(50px, 6vw, 88px);
-      position: relative; overflow: hidden; padding-bottom: calc(var(--print-height) + 7px);
+      position: relative; isolation: isolate; overflow: hidden;
+      padding-bottom: calc(var(--print-height) + 7px);
     }
     footer::after {
       content: ""; position: absolute; inset: auto 0 0; height: var(--print-height);
-      pointer-events: none; clip-path: url(#footer-edge);
+      pointer-events: none; z-index: -1;
       background: url("assets/hero/inheritance-pattern.png") center 59% / 100% auto no-repeat;
+    }
+    /* The centre fades up behind the byline. Without masks the print stays below it. */
+    @supports (mask-composite: intersect) {
+      footer::after {
+        --veil: .17;
+        inset: 0; height: auto;
+        background-position: center calc(59% + (35px + 1lh) * .41);
+        mask-image:
+          radial-gradient(ellipse 43% 86px at 50% 87px,
+            rgb(0 0 0 / .54) 7%, rgb(0 0 0 / .39) 20%, rgb(0 0 0 / .125) 36%,
+            rgb(0 0 0 / .056) 45%, rgb(0 0 0 / .074) 67%, rgb(0 0 0 / .085) 86%, transparent),
+          linear-gradient(transparent, rgb(0 0 0 / .1) 10%, rgb(0 0 0 / .81) 50%, #000 88%),
+          radial-gradient(ellipse var(--fade-width, 52%) var(--fade-height, 97%) at 50% var(--fade-center, 14px),
+            rgb(0 0 0 / var(--veil)) 44%, rgb(0 0 0 / calc(var(--veil) + .09)) 54%, rgb(0 0 0 / .91) 75%, #000 91%);
+        mask-size: 100% 100%; mask-repeat: no-repeat; mask-composite: add, intersect;
+      }
+      @media (width < 1080px) { footer::after { --veil: .126; } }
+      @media (width < 560px) {
+        footer::after { --fade-width: 22em; --fade-height: 85%; --fade-center: 26px; }
+      }
     }
   </style>
   <noscript>
@@ -879,7 +909,13 @@
 </head>
 <body id="top">
   <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
-    <defs><filter id="light-mz" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feColorMatrix type="matrix" values="0.0247379 -1.5010602 0.0000000 0.0000000 1.3767367 -0.7494994 -0.0035929 0.0000000 0.0000000 0.9852155 -0.7798916 0.1262811 0.0000000 0.0000000 0.9212471 0.0000000 0.0000000 0.0000000 1.0000000 0.0000000"/></filter></defs>
+    <defs><filter id="light-mz" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+      <feColorMatrix result="ink" in="SourceGraphic" type="matrix" values="0.0247379 -1.5010602 0.0000000 0.0000000 1.3767367 -0.7494994 -0.0035929 0.0000000 0.0000000 0.9852155 -0.7798916 0.1262811 0.0000000 0.0000000 0.9212471 0.0000000 0.0000000 0.0000000 1.0000000 0.0000000"/>
+      <feFlood flood-color="#004047" result="base"/>
+      <feBlend in="SourceGraphic" in2="base" mode="difference"/>
+      <feColorMatrix result="shape" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  32 0 0 0 -.15"/>
+      <feComposite in="ink" in2="shape" operator="in"/>
+    </filter></defs>
   </svg>
   <a class="skip-link" href="#main">Skip to main content</a>
   <!-- ============ NAV ============ -->
@@ -1481,17 +1517,13 @@
     </div>
   </dialog>
 
+  <div class="closing-loop" aria-hidden="true">
+    <svg class="single-loop" focusable="false" viewBox="0 0 120 24"><use href="#section-loop" /></svg>
+  </div>
   <footer>
     <div class="wrap">
       © <span id="year"></span> <span id="footerAffiliation">Martyna Katarzyna Zwoińska</span>
     </div>
-    <svg aria-hidden="true" focusable="false" width="0" height="0" style="position: absolute">
-      <defs>
-        <clipPath id="footer-edge" clipPathUnits="objectBoundingBox">
-          <path d="M0 .045 C.24 .112 .38 .71 .64 .608 S.93 .275 1 .31 V1 H0 Z" />
-        </clipPath>
-      </defs>
-    </svg>
   </footer>
 
   <script src="shared/profile.js?v=20261230"></script>

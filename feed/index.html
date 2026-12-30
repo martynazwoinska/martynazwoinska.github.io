@@ -38,7 +38,13 @@
 </head>
 <body id="top">
   <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
-    <defs><filter id="light-mz" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feColorMatrix type="matrix" values="0.0247379 -1.5010602 0.0000000 0.0000000 1.3767367 -0.7494994 -0.0035929 0.0000000 0.0000000 0.9852155 -0.7798916 0.1262811 0.0000000 0.0000000 0.9212471 0.0000000 0.0000000 0.0000000 1.0000000 0.0000000"/></filter></defs>
+    <defs><filter id="light-mz" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+      <feColorMatrix result="ink" in="SourceGraphic" type="matrix" values="0.0247379 -1.5010602 0.0000000 0.0000000 1.3767367 -0.7494994 -0.0035929 0.0000000 0.0000000 0.9852155 -0.7798916 0.1262811 0.0000000 0.0000000 0.9212471 0.0000000 0.0000000 0.0000000 1.0000000 0.0000000"/>
+      <feFlood flood-color="#004047" result="base"/>
+      <feBlend in="SourceGraphic" in2="base" mode="difference"/>
+      <feColorMatrix result="shape" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  32 0 0 0 -.15"/>
+      <feComposite in="ink" in2="shape" operator="in"/>
+    </filter></defs>
   </svg>
   <a class="skip-link" href="#main">Skip to main content</a>
   <!-- ============ NAV ============ -->

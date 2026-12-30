@@ -57,7 +57,7 @@ The Game of Worms is an intentional scoped exception: it uses one fixed light, p
 
 The navigation background matches the page. A fine border separates it from the image. Keep the coral MZ artwork in a 58 × 44 px area, reduced to 54 × 40 px at widths up to 620 px. The monogram remains visible from 320 px. The compact menu has three 2 px strokes on the navigation background. Below 420 px it uses a 44 px icon-only control with an accessible, translated label. Keep the language controls together and use the same theme switch on both pages.
 
-Keep the homepage footer on the page background, with a fine gold rule above the copyright. Run the existing pattern along the bottom edge in a shallow curve, higher on the left. Keep the text clear of the pattern.
+Run a fine gold rule across the full width of the homepage footer. Let the existing pattern fade upwards behind the copyright, with enough contrast to keep the name legible in both themes.
 
 ### Categories and scientific figures
 
@@ -95,13 +95,13 @@ The Cacao of Excellence programme’s official 2021 `Cocoa of Excellence Flavour
 - Display headings use Cormorant Garamond 700 with a subtle optical stroke of .24 px in the light theme and .14 px in the dark theme. The name uses .36 px and .22 px respectively on wider screens, and .5 px and .32 px below 760 px. Keep body copy, navigation, expertise and metadata in the sans-serif stack.
 - Keep asymmetric rounded corners soft rather than exaggerated.
 - Use botanical curves, seed-pod forms and worm-like lines as small accents.
-- Use matching gold dividers with a single loop above Research background and Beyond Research. Use shallow gold curves between the other sections. Keep previous floral dividers and frames out of the layout.
+- At 975 px and above, keep just two long gold dividers with a single loop, one above Research background and one above the footer. On narrower screens, keep the second loop above Beyond Research and use shallow gold curves between the other sections. Keep previous floral dividers and frames out of the layout.
 - Keep ornament subordinate to information and interaction.
 - Avoid emoji as primary visual elements and avoid oversized decorative icons.
 
 The homepage uses `assets/hero/inheritance-pattern.png` at every width. Use a 1 px line under the navigation, mixing 58% of the theme gold with the navigation background. The edge of the pattern and the gold line share one path, positioned by `home-core.js`. From 760 px, the curve follows the portrait (`photo.jpg`) on the left. On narrower screens, hide the portrait and use a shallow wave above the centred name. Centre a small gold loop without a rule below the expertise line in this layout only. In Beyond Research, give The Feed a full-width panel above the two equal Game and Cabinet cards. Its pattern fades towards the text from the right and along the lower edge. At 620 px and below, leave space below the action and keep the upper right corner patterned. The whole panel links to the Feed page, where the same pattern accompanies the title.
 
-Contact uses the full width of the text column. Give the profile, email and social links individual buttons with the same surface colour as the Beyond Research panels. Keep 8 px between rows and 10 px between columns. The institutional profile spans the first two columns on larger screens. Keep the links beside the publication list underlined. Centre the overlapping photographs over the address on smaller screens. Uppsala Cathedral stays in front of Aula Medica.
+Contact uses the full width of the text column. Give the profile, email and social links individual buttons with the same surface colour as the Beyond Research panels. Keep 8 px between rows and 10 px between columns. The institutional profile spans the first two columns on larger screens. Keep the links beside the publication list underlined. Align the top edges of the overlapping photographs. On wide screens, centre them below the Cabinet card. On phones, centre them above the address. Uppsala Cathedral stays in front of Aula Medica.
 
 ## Accessibility
 
