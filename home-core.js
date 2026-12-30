@@ -124,6 +124,76 @@
     document.fonts.ready.then(positionArtwork);
     positionArtwork();
 
+    // Follow the same two cubic curves that clip the print. The loop stays
+    // 120 CSS pixels wide, even when the rest of the line stretches.
+    var footer = document.querySelector('footer');
+    var footerTrace = footer.querySelector('.footer-trace');
+    var footerLine = footerTrace && footerTrace.querySelector('path');
+
+    function positionFooter() {
+      var box = footerTrace.getBoundingClientRect();
+      var gap = narrow.matches ? 4 : 5.5;
+      if (!box.width || !box.height) return;
+      var clipUrl = getComputedStyle(footer, '::after').clipPath;
+      var id = clipUrl.match(/#footer-curve(?:-narrow)?/);
+      var edge = id && document.querySelector(id[0] + ' path');
+      // Only the two cubics precede the vertical segment closing the clip.
+      var coords = edge && edge.getAttribute('d').split('V')[0].match(/[\d.]+/g).map(Number);
+      var mid = box.width / 2;
+      var loop = window.matchMedia('(min-width: 975px)').matches;
+
+      // Both curves run from left to right, so each x has a single height.
+      function heightAt(x) {
+        if (!coords) return -gap;
+        var target = x / box.width;
+        var start = target > coords[6] ? 6 : 0;
+        function cubic(t, axis) {
+          var i = start + axis;
+          var u = 1 - t;
+          return u*u*u*coords[i] + 3*u*u*t*coords[i+2] + 3*u*t*t*coords[i+4] + t*t*t*coords[i+6];
+        }
+        var lo = 0, hi = 1;
+        for (var i = 0; i < 32; i++) {
+          var t = (lo + hi) / 2;
+          if (cubic(t, 0) < target) lo = t;
+          else hi = t;
+        }
+        return cubic((lo + hi) / 2, 1) * box.height - gap;
+      }
+
+      function linePoint(x, offset) {
+        return x.toFixed(3) + ' ' + (heightAt(x) + (offset || 0)).toFixed(3);
+      }
+      function span(from, to) {
+        var steps = Math.ceil((to - from) / 4);
+        var path = '';
+        for (var n = 1; n <= steps; n++) path += ' L' + linePoint(from + (to - from) * n / steps);
+        return path;
+      }
+      var d = 'M' + linePoint(0);
+      if (loop) {
+        d += span(0, mid - 60) +
+          ' C' + linePoint(mid - 33) + ' ' + linePoint(mid - 14, 3.35) + ' ' + linePoint(mid, -4) +
+          ' C' + linePoint(mid + 15, -13) + ' ' + linePoint(mid + 2, -19) + ' ' + linePoint(mid - 5, -7) +
+          ' C' + linePoint(mid - 10.25, 2) + ' ' + linePoint(mid + 16) + ' ' + linePoint(mid + 60) +
+          span(mid + 60, box.width);
+      } else {
+        d += span(0, box.width);
+      }
+      var signatureBottom = footer.getBoundingClientRect().bottom - parseFloat(getComputedStyle(footer).paddingBottom);
+      var space = box.top + heightAt(mid) - signatureBottom;
+      // The loop rises 12px above the curve. Allow room for it below the name.
+      var lift = Math.min(14, Math.max(0, (loop ? 14 + 12 : 15) - space));
+      footerLine.setAttribute('d', d);
+      footer.style.setProperty('--signature-top', -lift + 'px');
+    }
+    if (footerLine) {
+      var footerObserver = new ResizeObserver(positionFooter);
+      footerObserver.observe(footerTrace);
+      footerObserver.observe(footer);
+      positionFooter();
+    }
+
     // Copy-only email controls avoid relying on a configured desktop mail application.
     var contactCopyButtons = document.querySelectorAll('.contact-copy');
     var contactCopyStatus = document.getElementById('contactCopyStatus');
