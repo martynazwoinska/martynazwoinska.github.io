@@ -1,12 +1,16 @@
 # PROJECT_STATUS.md
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 ## Current site
 
-The homepage uses `home-core.js` and `home-i18n.js` for the English, Swedish and Polish versions. From 760 px, the name, role and areas of expertise sit to the left of the portrait. Smaller screens centre the text and hide the portrait. In both layouts, a pair of bellflowers sits below the header, each with a single leaf and bud. A thin gold line with a central diamond marks the start of Research background and Contact. The long floral divider appears only above Beyond Research. The Contact section gives the Karolinska Institutet University Library address in each language. The KI profile is the sole institutional link there. Uppsala Cathedral appears in front of a close-up of the windows of Aula Medica.
+The profile and [The Feed](feed/index.html) share navigation, language controls and light and dark themes through `shared/profile.js` and `shared/profile.css`. The compact menu uses three 2 px bars without a filled button background. The homepage copy and interactions stay in `home-i18n.js` and `home-core.js`. The portrait sits to the left of the text from 760 px and above it on smaller screens. A gold curve follows the portrait through the patterned header.
 
-The homepage has light and dark themes. Beyond Research contains the Bristol N2 plate and the interactive flavour wheel, with a credit linking to the original PDF. The Cabinet is dark and includes maps of shops and makers. Worm Atlas is light. Both subpages are in English.
+The Feed has a full-width patterned panel above the Game and Cabinet cards in Beyond Research. The whole panel and the main menu link to the same page. It opens at `/feed/` with the title and byline only. Add the first approved article to `feed/index.html`, keeping its URL fragment stable, and update the feed entry in `sitemap.xml`. The N2 plate and the flavour wheel have independent controls. The wheel credit links to the original PDF.
+
+Each research figure opens in a dialog or in a separate tab. The learning diagram in `assets/research/caenorhabditis-learning.svg` keeps the English labels in each language. Captions, alternative text and controls follow the selected language.
+
+The Contact section gives the Karolinska Institutet University Library address and links to the KI profile. Uppsala Cathedral appears in front of Aula Medica. The Cabinet keeps its dark theme and Worm Atlas its light theme. Both remain in English.
 
 For maintenance, use the [quarterly checklist](AGENTS.md#quarterly-website-maintenance-review). Confirm what is live by checking the deployed commit and the published files.
 

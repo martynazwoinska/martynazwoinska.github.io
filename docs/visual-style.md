@@ -1,13 +1,13 @@
 # Visual style and colour system
 
-This document formalises the visual language implemented through `shared/site-tokens.css` and page-local aliases. It is the reference for new interface components, illustrations, scientific figures and interactive objects.
+The base palette and fonts live in `shared/site-tokens.css`. The homepage and The Feed load `shared/profile.css` after it. This keeps the profile palette and navigation separate from the Cabinet and the Game.
 
 ## Design direction
 
 The website combines a restrained Art Nouveau and Pre-Raphaelite influence with a clear academic presentation. Its paired Ivory Ink light theme and Petrol Ink dark theme share one visual hierarchy. Their character comes from:
 
 - emerald as the principal accent;
-- antique gold, muted berry and muted violet as limited secondary accents;
+- fine gold accents and a small coral flower on the profile monogram, with muted berry and violet retained in existing illustrations
 - Cormorant Garamond for display typography and the existing sans-serif stack for body copy;
 - flowing botanical curves and soft asymmetric geometry;
 - generous whitespace, fine borders and restrained shadows;
@@ -17,7 +17,7 @@ Avoid generic dashboard styling, heavy gradients, glow, glass effects, excessive
 
 ## Semantic colour tokens
 
-Use the prefixed CSS custom properties rather than copying hex values into component rules. The values below are the canonical site palette. A page may alias them to shorter local names, but shared files must never introduce unprefixed tokens that could collide with Game or Cabinet variables.
+Use the prefixed properties in shared styles. A page may alias them locally. The following table lists the base tokens. For the homepage and The Feed, the first two rules in `shared/profile.css` give the current values in both themes.
 
 | Token | Light theme | Dark theme | Intended use |
 | --- | --- | --- | --- |
@@ -29,13 +29,13 @@ Use the prefixed CSS custom properties rather than copying hex values into compo
 | `--site-text-faint` | `#647178` | `#b6caca` | Tertiary metadata and small supporting text with WCAG AA contrast |
 | `--site-brand-emerald` | `#1f735f` | `#79dec2` | Emerald primary accent, links, active states and structural emphasis |
 | `--site-brand-emerald-soft` | `#dcebe5` | `#164b4d` | Quiet emerald backgrounds and selected-state fills |
-| `--site-ornament-emerald` | `#1f6c5c` | `#72cdb5` | Theme-specific subdued structural green for homepage divider vines only |
+| `--site-ornament-emerald` | `#1f6c5c` | `#72cdb5` | Green for legacy botanical artwork |
 | `--site-brand-berry` | `#8b3d5c` | `#e0a5ca` | Oxblood or plum-berry secondary accent |
-| `--site-ornament-berry` | `#a44057` | `#be50b4` | Theme-specific painted-flower echo for divider terminals only |
+| `--site-ornament-berry` | `#a44057` | `#be50b4` | Flower detail in legacy artwork |
 | `--site-brand-gold` | `#a88445` | `#d7b96f` | Antique-gold fine borders, markers and restrained highlights |
 | `--site-brand-violet` | `#6f5878` | `#c4b2dd` | Muted violet for limited botanical or categorical detail |
 | `--site-nav-bg` | `#faf8f2` | `#104a52` | Navigation merged into the page field rather than shown as a separate colour slab |
-| `--site-nav-border` | `#c8ad78` | `#987d49` | Fine antique-gold hairline below and within the sticky navigation |
+| `--site-nav-border` | `#c8ad78` | `#987d49` | Navigation hairline |
 | `--site-nav-accent` | `#1b6d59` | `#8be4c8` | Accessible emerald cue within the navigation |
 | `--site-border` | `#ddd9cf` | `#3a7477` | Neutral borders and dividers |
 | `--site-focus` | `#8b3d5c` | `#efa5c3` | Focus outline for controls on the paired site themes |
@@ -43,7 +43,7 @@ Use the prefixed CSS custom properties rather than copying hex values into compo
 | `--site-selection-text` | `#20313d` | `#f5f3ea` | Readable selected text in each theme |
 | `--site-shadow` | `0 1px 2px rgba(27,43,50,.06), 0 10px 28px rgba(27,43,50,.07)` | `0 1px 2px rgba(2,22,28,.34), 0 12px 32px rgba(2,19,25,.28)` | Standard restrained elevation |
 
-Petrol Ink is the first-visit default when no theme preference has been stored. A visitor’s explicit light or dark choice is retained for later visits. The explicit `data-theme="light"` theme restores the unchanged Ivory Ink values.
+The homepage and The Feed pair warm ivory (`#fffbf3`) with deep teal (`#004047`). Emerald remains the principal accent, with coral for focus and hover and fine gold lines for the portrait, header and dividers. Dark is the first-visit default. Both pages respect a saved theme and language.
 
 The Game of Worms is an intentional scoped exception: it uses one fixed light, playful scientific palette and does not consume the website theme preference. Navigating from either homepage theme must not alter the Game.
 
@@ -52,10 +52,10 @@ The Game of Worms is an intentional scoped exception: it uses one fixed light, p
 1. Use neutral backgrounds and text colours for most of the page.
 2. Use emerald for the main action, active language or navigation state, scientific emphasis and important structure.
 3. Use antique gold for fine ornament, secondary focus and small markers. It should not compete with emerald.
-4. Use berry or oxblood as the saturated secondary accent for hover states and small warm details. Divider terminals use the narrower `--site-ornament-berry` treatment so they echo the painted flowers without forcing the accessible interaction berry to do two different jobs. Keep violet muted and limited to meaningful categories.
+4. Reserve warm accents for interaction states and small details. The profile uses the berry token for the coral hover colour. Keep meaningful categories distinct.
 5. Prefer `color-mix()` with the semantic variables when a quieter tint is needed.
 
-The navigation background matches the page background in both themes so the header does not compete with the hero. Fine antique-gold borders separate the header rows and close the header consistently. The 58 × 38 px monogram remains visible in full navigation and in compact navigation from 320 px upward without a separate trailing rule. Below 420 px, the menu becomes a 44 px icon-only control while its translated label remains available to assistive technology. The 360–419 px header uses a slightly tighter six-pixel column gap, and at 320–359 px a four-pixel gap preserves the full-size monogram; only headers below 320 px omit the lockup. The theme toggle keeps a 34 px control area and clean 28 px antique-gold face at every viewport; in Petrol Ink, do not desaturate that face by blending it into the petrol field. The desktop glyph is 20 px; in the compact mobile header, only the half-filled `#14171a` glyph reduces to 17 px while the face keeps its size and half-pixel hairline.
+The navigation background matches the page. A fine border separates it from the image. Keep the coral MZ artwork in a 58 × 44 px area, reduced to 54 × 40 px at widths up to 620 px. The monogram remains visible from 320 px. The compact menu has three 2 px strokes on the navigation background. Below 420 px it uses a 44 px icon-only control with an accessible, translated label. Keep the language controls together and use the same theme switch on both pages.
 
 The homepage footer uses the exact page background in both themes rather than a separate panel colour. Its antique-gold top rule provides closure while the page field remains visually continuous from the final section to the bottom edge.
 
@@ -92,17 +92,16 @@ The Cacao of Excellence programme’s official 2021 `Cocoa of Excellence Flavour
 
 - Use `--display` for major headings and decorative plaques.
 - Use `--sans` for body copy, navigation, controls and metadata.
-- Display headings and identity text use the approved Cormorant Garamond 700 with a subtle theme-aware current-colour optical stroke (`.24px` in Ivory Ink and `.14px` in Petrol Ink). The homepage hero statement uses a stronger `.52px` light / `.34px` dark optical stroke. On narrow screens, the full name uses a dedicated `.5px` Ivory Ink / `.32px` Petrol Ink stroke so that the light version retains equal authority without making the dark version heavy. Keep expertise, navigation, body copy, controls and metadata in the sans-serif stack. Do not replace the real 700 files with a synthetic 800 weight.
+- Display headings use Cormorant Garamond 700 with a subtle optical stroke of .24 px in the light theme and .14 px in the dark theme. The name uses .36 px and .22 px respectively on wider screens, and .5 px and .32 px below 760 px. Keep body copy, navigation, expertise and metadata in the sans-serif stack.
 - Keep asymmetric rounded corners soft rather than exaggerated.
 - Use botanical curves, seed-pod forms and worm-like lines as small accents.
-- Full-section floral dividers use reinforced gold and emerald stems with theme-aware contrast, while their theme-specific berry terminals echo the wide painted flowers and keep the geometry delicate. On phones, preserve the approved footprint and dimensions; reinforce only the compressed edges with a subtle same-colour treatment rather than lengthening or enlarging the ornament. Internal subsection and list rules remain visibly quieter.
-- Do not display a viewport-fixed botanical frame at any width. Keep its approved transparent sources and derivatives archived but unused; the responsive hero-local ornament is the only active large botanical decoration.
+- Use shallow gold curves to separate sections and a single loop above Beyond Research. Keep previous floral dividers and frames out of the layout.
 - Keep ornament subordinate to information and interaction.
 - Avoid emoji as primary visual elements and avoid oversized decorative icons.
 
-The homepage hero uses `photo.jpg` and one responsive compact crescent at every width; no viewport-fixed botanical frame is displayed. The former `assets/hero/quiet-atelier-lower-right.png`, `assets/hero/quiet-atelier-lower-right-dark.png`, and fixed-frame derivatives remain preserved source material but are not displayed. From 760 px upward, the portrait, copy and compact crescent form one composition: the portrait-to-copy gap is restrained, the ornament is inset from the outer edge, and the reinforced Garamond name sits between the statement and sans-serif expertise. Below 760 px, use one consistent centred identity lockup without the portrait or statement: the reinforced name appears first on exactly three lines and the expertise forms a three-step inverted pyramid. Position the same compact crescent at the far right of that expertise band: one plant, exactly one open flower, one outward bud and a fine lower curl beneath `Applied AI`. It is absolutely positioned within the hero so it wraps the lockup rather than consuming a separate row. Keep the secondary curl and leaf contours lighter than the principal stem, and do not enlarge the footprint to create apparent weight. Do not introduce a separate mid-width expertise grid. At 350 px and below the longest expertise pair separates to prevent overflow. Hero typography must scale continuously within the compact and desktop compositions; the one deliberate structural transition is at 760 px. The hero pause and the full-width rule before the project subsection share one central detail: a six-pixel antique-gold diamond inside a 20-pixel break in the line. The project rule extends to both content edges, while the hero uses only two short hairlines; from 1280 px upward, those hairlines may lengthen gradually to retain their visual presence in the wider field without changing the diamond or centre gap. The upper-left ornament pair remains preserved as approved source material. Preserve all approved and newly generated transparent source assets instead of reconstructing them from screenshots.
+The homepage uses `photo.jpg` and `assets/hero/inheritance-pattern.png` at every width. The curve around the portrait and its gold outline share one path, positioned by `home-core.js`. Place the portrait on the left from 760 px and centre it above the name below that breakpoint. In Beyond Research, give The Feed a full-width panel above the two equal Game and Cabinet cards. Its pattern fades towards the text from the right and along the lower edge. At 620 px and below it sits beneath the action. The whole panel links to the Feed page, where the same pattern accompanies the title.
 
-The desktop Contact section remains a flat composition rather than an enclosing card. Treat its postal information and action matrix as one editorial column, with the restrained circular Uppsala photograph set immediately beside it as a secondary place-emblem. Use an explicit compact grid rather than absolutely anchoring the photograph to the section edge. On phones, retain the established centred photograph above the address and actions.
+Contact uses the full width of the text column. Give the profile, email and social links individual buttons with the same surface colour as the Beyond Research panels. Keep 8 px between rows and 10 px between columns. The institutional profile spans the first two columns on larger screens. Keep the links beside the publication list underlined. Centre the overlapping photographs over the address on smaller screens. Uppsala Cathedral stays in front of Aula Medica.
 
 ## Accessibility
 

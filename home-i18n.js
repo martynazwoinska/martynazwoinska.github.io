@@ -2,12 +2,6 @@
   'use strict';
 
   var localizedElementMap = {
-    "skip": ".skip-link",
-    "menu": "#navMenuToggle .nav-menu-label",
-    "nav_about": "#primaryNav a[href=\"#about\"]",
-    "nav_research": "#primaryNav a[href=\"#research\"]",
-    "nav_beyond": "#primaryNav a[href=\"#beyond-research\"]",
-    "nav_contact": "#primaryNav a[href=\"#contact\"]",
     "hero_role_title": ".hero .hero-role-title",
     "hero_role_organization": ".hero .hero-role-organization",
     "hero_expertise": ".hero .hero-expertise",
@@ -23,6 +17,7 @@
     "interest_6": "#research .interest-list li:nth-child(6)",
     "figure_enlarge": "#project .figure-enlarge-label",
     "figure_close": "#researchFigureClose .figure-close-label",
+    "figure_tab": "#figureNewTab .sr-only",
     "current_title": "#project > h2",
     "project_1_title": "#project > .project:nth-of-type(1) h3",
     "project_1_body": "#project > .project:nth-of-type(1) .project-text p",
@@ -49,6 +44,8 @@
     "student_1": "#students .student-list .folio-entry:nth-child(1) .cdesc",
     "student_2": "#students .student-list .folio-entry:nth-child(2) .cdesc",
     "beyond_title": "#beyond-research > h2",
+    "feed_description": "#feed-summary",
+    "feed_action": "#feed-action",
     "game_title": "#beyond-research .beyond-card--game h3",
     "game_description": "#beyond-research .beyond-card--game p",
     "game_action": "#beyond-research .beyond-card--game .beyond-action",
@@ -64,20 +61,8 @@
     "footer_affiliation": "#footerAffiliation"
   };
   var localizedAttributeMap = {
-    "primary_nav": [
-          "#primaryNav",
-          "aria-label"
-    ],
-    "beyond_nav": [
-          "#primaryNav a[href=\"#beyond-research\"]",
-          "aria-label"
-    ],
     "interests_label": [
           "#research .interest-list",
-          "aria-label"
-    ],
-    "language_label": [
-          ".language-switcher",
           "aria-label"
     ],
     "home_worms_label": [
@@ -131,12 +116,7 @@
     "contact_ki_href": "https://ki.se/en/people/martyna-zwoinska",
     "figure_enlarge": "Enlarge figure",
     "figure_close": "Close",
-    "theme_light": "Switch to light mode",
-    "theme_dark": "Switch to dark mode",
-    "primary_nav": "Primary navigation",
-    "beyond_nav": "Beyond Research",
     "interests_label": "Research background areas",
-    "language_label": "Choose language",
     "home_worms_label": "Make the Bristol N2 worms wriggle",
     "game_card_label": "Play The Game of Worms",
     "worms_wriggling": "The Bristol N2 worms are wriggling.",
@@ -162,12 +142,8 @@
           "contact_ki_href": "https://ki.se/personer/martyna-zwoinska",
           "figure_enlarge": "Förstora figur",
           "figure_close": "Stäng",
-          "theme_light": "Växla till ljust tema",
-          "theme_dark": "Växla till mörkt tema",
-          "primary_nav": "Huvudnavigering",
-          "beyond_nav": "Utanför forskningen",
+          "figure_tab": "Öppna figuren i en ny flik",
           "interests_label": "Områden i min forskningsbakgrund",
-          "language_label": "Välj språk",
           "project_1_alt": "Anpassningsstrategier beroende på hur väl miljösignaler förutsäger framtida förhållanden och på miljövariation mellan generationer: reversibel plasticitet, utvecklingsplasticitet, bet-hedging och kontinuerlig genetisk anpassning",
           "project_2_alt": "Olika former av inlärning som dokumenterats hos nematoder i släktet Caenorhabditis: habituering och sensitisering, inlärning kopplad till smak, lukt och temperatur, labyrintinlärning samt prägling och transgenerationell inlärning",
           "project_3_alt": "Riktningar för experimentellt urval på kroppsmassa hos hanar och honor av fröbaggar i släktet Callosobruchus: små hanar, stora hanar, stora honor och sexuellt antagonistiskt urval",
@@ -175,12 +151,6 @@
           "contact_ki_alt": "Aula Medicas fasetterade glasfasad vid Karolinska Institutet",
           "contact_uppsala_name": "Uppsala domkyrka",
           "contact_aula_name": "Aula Medica, Karolinska Institutet",
-          "skip": "Hoppa till huvudinnehållet",
-          "menu": "Meny",
-          "nav_about": "Om mig",
-          "nav_research": "Forskning",
-          "nav_beyond": "Utanför forskningen",
-          "nav_contact": "Kontakt",
           "hero_role_title": "Forskningsdatarådgivare",
           "hero_role_organization": "Karolinska Institutet",
           "hero_expertise": "<span class=\"hero-expertise-line\">Evolutionsbiologi, genomik,</span> <span class=\"hero-expertise-line\">dataanalys och tillämpad AI</span>",
@@ -220,6 +190,8 @@
           "student_1": "Uppsatsen försvarades i juni 2025",
           "student_2": "Uppsatsen försvarades i juni 2026",
           "beyond_title": "Utanför forskningen",
+          "feed_description": "Vad jag har haft för mig och vad som fångat mitt intresse.",
+          "feed_action": "Öppna <span aria-hidden=\"true\">→</span>",
           "game_title": "The Game of Worms",
           "game_description": "Ett webbläsarspel inspirerat av nematodernas biologi, med kreativa idéer från mina barn.",
           "game_action": "Spela <span aria-hidden=\"true\">→</span>",
@@ -245,15 +217,11 @@
     "pl": {
           "figure_enlarge": "Powiększ ilustrację",
           "figure_close": "Zamknij",
+          "figure_tab": "Otwórz ilustrację w nowej karcie",
           "page_title": "Martyna Zwoińska | Data Steward",
           "meta_description": "Data Steward w Instytucie Karolinska z doświadczeniem w biologii ewolucyjnej, badaniach eksperymentalnych, genomice i analizie danych.",
           "contact_ki_href": "https://ki.se/en/people/martyna-zwoinska",
-          "theme_light": "Włącz jasny motyw",
-          "theme_dark": "Włącz ciemny motyw",
-          "primary_nav": "Główna nawigacja",
-          "beyond_nav": "Poza nauką",
           "interests_label": "Obszary doświadczenia badawczego",
-          "language_label": "Wybierz język",
           "project_1_alt": "Schemat strategii adaptacyjnych przy różnej przewidywalności i zmienności środowiska między pokoleniami: plastyczność odwracalna, plastyczność rozwojowa, rozpraszanie ryzyka i ciągła adaptacja genetyczna",
           "project_2_alt": "Formy uczenia się opisane u nicieni z rodzaju Caenorhabditis: habituacja i sensytyzacja, uczenie się związane ze smakiem, zapachem i temperaturą, uczenie się w labiryncie oraz wdrukowanie i uczenie się transgeneracyjne",
           "project_3_alt": "Kierunki doboru eksperymentalnego pod względem masy ciała samców i samic strąkowców z rodzaju Callosobruchus: małe samce, duże samce, duże samice oraz dobór o przeciwnych skutkach dla samców i samic",
@@ -261,12 +229,6 @@
           "contact_ki_alt": "Fasetowana szklana elewacja Aula Medica w Instytucie Karolinska",
           "contact_uppsala_name": "Katedra w Uppsali",
           "contact_aula_name": "Aula Medica, Instytut Karolinska",
-          "skip": "Przejdź do głównej treści",
-          "menu": "Menu",
-          "nav_about": "O mnie",
-          "nav_research": "Badania",
-          "nav_beyond": "Poza nauką",
-          "nav_contact": "Kontakt",
           "hero_role_title": "Data Steward",
           "hero_role_organization": "Instytut Karolinska",
           "hero_expertise": "<span class=\"hero-expertise-line\">Biologia ewolucyjna, genomika,</span> <span class=\"hero-expertise-line\">analiza danych i AI</span>",
@@ -306,6 +268,8 @@
           "student_1": "Obrona pracy magisterskiej: czerwiec 2025",
           "student_2": "Obrona pracy magisterskiej: czerwiec 2026",
           "beyond_title": "Poza nauką",
+          "feed_description": "O tym, co u mnie i co mnie ostatnio zaciekawiło.",
+          "feed_action": "Otwórz <span aria-hidden=\"true\">→</span>",
           "game_title": "The Game of Worms",
           "game_description": "Gra przeglądarkowa inspirowana biologią nicieni, w której wykorzystałam także pomysły moich dzieci.",
           "game_action": "Zagraj <span aria-hidden=\"true\">→</span>",

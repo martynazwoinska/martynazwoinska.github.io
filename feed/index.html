@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-site-preferences="theme language">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Feed | Martyna Zwoińska</title>
+  <link rel="canonical" href="https://martynazwoinska.github.io/feed/" />
+  <meta property="og:url" content="https://martynazwoinska.github.io/feed/" />
+  <meta property="og:site_name" content="Martyna Zwoińska" />
+  <meta property="og:title" content="The Feed | Martyna Zwoińska" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://martynazwoinska.github.io/assets/hero/inheritance-pattern.png" />
+  <meta property="og:image:width" content="1254" />
+  <meta property="og:image:height" content="1254" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/identity/favicon-mz.png" />
+  <link rel="apple-touch-icon" href="../assets/identity/favicon-mz.png" />
+  <meta name="theme-color" content="#fffbf3" media="(prefers-color-scheme: light)" data-site-theme-color="light" />
+  <meta name="theme-color" content="#004047" media="(prefers-color-scheme: dark)" data-site-theme-color="dark" />
+  <link rel="stylesheet" href="../shared/site-tokens.css?v=20260822-1" />
+  <link rel="stylesheet" href="../shared/profile.css?v=20261230-2" />
+  <script src="../shared/site-preferences.js?v=20260728-1"></script>
+  <style>
+    body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+    main.wrap { display: grid; align-content: center; flex: 1; width: 100%; padding-block: clamp(36px, 8vh, 86px); }
+    .feed-heading { position: relative; isolation: isolate; display: grid; align-content: center; min-height: clamp(260px, 33vw, 400px); }
+    h1 { font-size: clamp(3.35rem, 7vw, 6.2rem); margin: 0 0 12px; line-height: 1; letter-spacing: -.035em; }
+    .byline { display: inline-flex; align-items: center; min-height: 44px; width: fit-content; font-size: clamp(1rem, 1.65vw, 1.29rem); font-weight: 500; }
+    .feed-print { left: 25%; }
+    @media (max-width: 870px) { .feed-print { left: 33%; } }
+    @media (max-width: 620px) {
+      .feed-heading { display: block; min-height: auto; }
+      h1 { font-size: clamp(3.6rem, 15vw, 5rem); margin-bottom: 5px; }
+      .byline { font-size: 1.125rem; }
+      .feed-print { inset: auto; height: clamp(150px, 53vw, 258px); margin-top: 20px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+    <defs><filter id="light-mz" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feColorMatrix type="matrix" values="0.0247379 -1.5010602 0.0000000 0.0000000 1.3767367 -0.7494994 -0.0035929 0.0000000 0.0000000 0.9852155 -0.7798916 0.1262811 0.0000000 0.0000000 0.9212471 0.0000000 0.0000000 0.0000000 1.0000000 0.0000000"/></filter></defs>
+  </svg>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="nav-monogram" href="../" aria-label="Martyna Katarzyna Zwoińska">
+        <span class="nav-monogram__mark" aria-hidden="true">
+          <img src="../assets/identity/nav-monogram-coral.png" width="2048" height="2048" alt="" draggable="false" />
+        </span>
+      </a>
+      <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
+        <a href="../#about">About</a>
+        <a href="../#research">Research</a>
+        <a href="../#beyond-research" class="nav-beyond" aria-label="Beyond Research">Beyond Research</a>
+        <a href="#top" aria-current="page" lang="en">The Feed</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="language-switcher" role="group" aria-label="Choose language">
+          <button class="lang-btn" type="button" data-language="en" aria-label="English" aria-pressed="true" title="English">
+            <svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <rect width="60" height="30" fill="#012169"/>
+              <path d="M0 0 60 30M60 0 0 30" stroke="#fff" stroke-width="6"/>
+              <path d="M0 0 60 30M60 0 0 30" stroke="#c8102e" stroke-width="3.5"/>
+              <path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/>
+              <path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/>
+            </svg>
+          </button>
+          <button class="lang-btn" type="button" data-language="sv" aria-label="Svenska" aria-pressed="false" title="Svenska">
+            <svg viewBox="0 0 16 10" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <rect width="16" height="10" fill="#006aa7"/>
+              <path d="M5 0v10M0 5h16" stroke="#fecc02" stroke-width="2"/>
+            </svg>
+          </button>
+          <button class="lang-btn" type="button" data-language="pl" aria-label="Polski" aria-pressed="false" title="Polski">
+            <svg viewBox="0 0 16 10" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <rect width="16" height="5" fill="#fff"/>
+              <rect y="5" width="16" height="5" fill="#dc143c"/>
+            </svg>
+          </button>
+        </span>
+        <span class="theme-wrap"><button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></button></span>
+        <button class="nav-menu-btn" id="navMenuToggle" type="button" aria-expanded="false" aria-controls="primaryNav"><span class="nav-menu-icon" aria-hidden="true"></span><span class="nav-menu-label">Menu</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <header class="feed-heading">
+      <h1 lang="en">The Feed</h1>
+      <a class="byline" href="../" rel="author">Martyna Katarzyna Zwoińska</a>
+      <span class="feed-print" aria-hidden="true"><img src="../assets/hero/inheritance-pattern.png" alt="" width="1254" height="1254" /></span>
+    </header>
+    <!-- Add the most recent article here, with a stable id and a publication date. -->
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © <span id="year"></span> <span id="footerAffiliation">Martyna Katarzyna Zwoińska</span>
+    </div>
+  </footer>
+
+  <script src="../shared/profile.js?v=20261230"></script>
+</body>
+</html>
