@@ -879,9 +879,8 @@
       }
     }
     @media (max-width: 374px) {
-      #contact .contact-social-row .pill { padding-inline: 7px; gap: 5px; }
+      #contact .contact-social-row .pill { padding-inline: clamp(4px, 10vw - 24px, 7px); gap: 5px; }
     }
-    @media (max-width: 350px) { #contact .links { grid-template-columns: 1fr; } }
 
     footer {
       --print-height: clamp(54px, 5.75vw, 86px);
