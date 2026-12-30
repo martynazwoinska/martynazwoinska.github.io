@@ -101,6 +101,10 @@
       --hero-mobile-name-stroke: .32px;
     }
 
+    header.nav {
+      border-bottom-color: color-mix(in srgb, var(--site-brand-gold) 58%, var(--site-nav-bg));
+    }
+
     /* The gold line follows the portrait on wide screens and a shallow wave on phones. */
     .hero {
       --portrait: clamp(162px, 20.75vw, 244px);
@@ -147,6 +151,7 @@
       position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
       fill: none; stroke: var(--accent-gold); stroke-width: 1;
     }
+    .hero-loop { display: none; }
     @media (width < 760px) {
       .hero {
         --band-height: clamp(100px, 26.5vw, 164px);
@@ -154,6 +159,10 @@
       }
       .hero-grid { display: block; min-height: 0; }
       .hero-copy { max-width: 650px; margin: 0 auto; padding: 0; text-align: center; }
+      .hero-loop {
+        display: block; position: absolute; inset: auto 0 1px; margin-inline: auto; overflow: visible;
+        pointer-events: none; color: var(--accent-gold);
+      }
       .avatar { display: none; }
       .artwork { height: var(--band-height); }
       .artwork img { object-position: center 38%; }
@@ -166,17 +175,24 @@
     @media (scripting: none) and (width >= 760px) { .artwork img { clip-path: inset(0 0 47% 0); } }
     @media (scripting: none) and (width < 760px) { .artwork img { clip-path: none; border-bottom: 1px solid var(--accent-gold); } }
 
-    /* Beyond Research */
-    #beyond-research .single-loop {
+    /* Matching dividers at the beginning and end of the research sections. */
+    #research, #beyond-research {
+      --loop-half: 60px;
+      scroll-margin-top: 112px;
+    }
+    .single-loop {
       display: block; position: absolute; pointer-events: none; left: 50%; top: -15.5px;
-      width: 120px; height: 24px; transform: translateX(-50%); color: var(--accent-gold);
+      width: calc(2 * var(--loop-half)); height: 24px; transform: translateX(-50%); color: var(--accent-gold);
     }
-    #beyond-research::before {
-      content: ""; position: absolute; top: 0; left: 24px; right: 24px; height: 1px; opacity: .72;
-      background: linear-gradient(to right, var(--accent-gold) calc(50% - 60px), transparent calc(50% - 60px),
-        transparent calc(50% + 60px), var(--accent-gold) calc(50% + 60px));
+    :is(#research, #beyond-research)::before,
+    :is(#research, #beyond-research)::after {
+      content: ""; position: absolute; pointer-events: none; top: 0; height: 1px;
+      background: var(--accent-gold); opacity: .72;
     }
-    .single-loop path { stroke: url(#gentle-gold); fill: none; }
+    :is(#research, #beyond-research)::before { left: 24px; right: calc(50% + var(--loop-half)); }
+    :is(#research, #beyond-research)::after { left: calc(50% + var(--loop-half)); right: 24px; }
+
+    /* Beyond Research */
     .feed-panel {
       position: relative; isolation: isolate; overflow: hidden;
       display: grid; grid-template-columns: min(52%, 442px) 1fr; grid-template-rows: 1fr auto;
@@ -479,7 +495,7 @@
     /* Research projects, publications and people form one continuous chapter. */
     .research-subsection { padding-top: 46px; }
     #project { padding-top: 34px; padding-bottom: 34px; }
-    :is(#research, .research-subsection, #students, #contact)::before {
+    :is(.research-subsection, #students, #contact)::before {
       content: ""; position: absolute; pointer-events: none; top: -7.5px; inset-inline: 24px; height: 16px;
       opacity: .82; background: var(--accent-gold);
       mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C237 8 310 2.4 478 6.4 S795 14.5 924 10.1 Q1017 8 1100 8' fill='none' stroke='black' stroke-width='1.1'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
@@ -487,7 +503,7 @@
     #students::before { inset-inline: 0; }
     :is(#publications, #students, #contact)::before { transform: scaleX(-1); }
     @media (max-width: 620px) {
-      :is(#research, .research-subsection, #students, #contact)::before { height: 13px; top: -6px; }
+      :is(.research-subsection, #students, #contact)::before { height: 13px; top: -6px; }
       section.wrap:where(:not(#contact)) { padding-top: 42px; padding-bottom: 42px; }
       #about { padding-top: 22px; }
     }
@@ -837,6 +853,16 @@
       #contact .contact-social-row .pill { padding-inline: 7px; gap: 5px; }
     }
     @media (max-width: 350px) { #contact .links { grid-template-columns: 1fr; } }
+
+    footer {
+      --print-height: clamp(50px, 6vw, 88px);
+      position: relative; overflow: hidden; padding-bottom: calc(var(--print-height) + 7px);
+    }
+    footer::after {
+      content: ""; position: absolute; inset: auto 0 0; height: var(--print-height);
+      pointer-events: none; clip-path: url(#footer-edge);
+      background: url("assets/hero/inheritance-pattern.png") center 59% / 100% auto no-repeat;
+    }
   </style>
   <noscript>
     <style>
@@ -925,6 +951,9 @@
         </svg>
       </div>
     </div>
+    <svg class="hero-loop" aria-hidden="true" focusable="false" width="38.64" height="20.24" viewBox="0 0 42 22">
+      <path d="M1 14.5 C9 16.3 16 15 22 11 C33 3.7 25 -.8 19 8.6 C13 19 32 15.6 41 13.3" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" />
+    </svg>
   </div>
 
   <!-- ============ ABOUT ============ -->
@@ -940,6 +969,7 @@
 
   <!-- ============ RESEARCH ============ -->
   <section id="research" class="wrap about">
+    <svg class="single-loop" aria-hidden="true" focusable="false" viewBox="0 0 120 24"><defs><linearGradient id="gentle-gold" x1="0%" x2="100%"><stop stop-color="currentColor" stop-opacity=".72"/><stop offset=".45" stop-color="currentColor"/><stop offset=".55" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity=".72"/></linearGradient></defs><path id="section-loop" fill="none" stroke="url(#gentle-gold)" stroke-width="1.15" d="M0 16 C27 16 46 20 60 12 C75 3 62 -3 55 9 C49.75 18 76 16 120 16"/></svg>
     <h2>Research background</h2>
     <p>
       Over the years, I have worked on a wide range of topics in evolutionary biology.
@@ -1241,7 +1271,7 @@
 
   <!-- ============ BEYOND RESEARCH ============ -->
   <section id="beyond-research" class="wrap">
-    <svg class="single-loop" aria-hidden="true" focusable="false" viewBox="0 0 120 24"><defs><linearGradient id="gentle-gold" x1="0%" x2="100%"><stop stop-color="currentColor" stop-opacity=".72"/><stop offset=".45" stop-color="currentColor"/><stop offset=".55" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity=".72"/></linearGradient></defs><path stroke-width="1.15" d="M0 16 C27 16 46 20 60 12 C75 3 62 -3 55 9 C49.75 18 76 16 120 16"/></svg>
+    <svg class="single-loop" aria-hidden="true" focusable="false" viewBox="0 0 120 24"><use href="#section-loop" /></svg>
     <h2>Beyond Research</h2>
     <a class="feed-panel" id="feedCardLink" href="feed/" aria-labelledby="feed-action feed-title" aria-describedby="feed-summary">
       <div class="feed-panel__copy">
@@ -1455,6 +1485,13 @@
     <div class="wrap">
       © <span id="year"></span> <span id="footerAffiliation">Martyna Katarzyna Zwoińska</span>
     </div>
+    <svg aria-hidden="true" focusable="false" width="0" height="0" style="position: absolute">
+      <defs>
+        <clipPath id="footer-edge" clipPathUnits="objectBoundingBox">
+          <path d="M0 .045 C.24 .112 .38 .71 .64 .608 S.93 .275 1 .31 V1 H0 Z" />
+        </clipPath>
+      </defs>
+    </svg>
   </footer>
 
   <script src="shared/profile.js?v=20261230"></script>
