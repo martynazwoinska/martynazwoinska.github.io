@@ -4,9 +4,9 @@ Last updated: 2026-12-30
 
 ## Current site
 
-The profile and [The Feed](feed/index.html) share navigation, language controls and light and dark themes through `shared/profile.js` and `shared/profile.css`. The compact menu uses three 2 px bars without a filled button background. The homepage copy and interactions stay in `home-i18n.js` and `home-core.js`. The portrait sits to the left of the text from 760 px and above it on smaller screens. A gold curve follows the portrait through the patterned header.
+The profile and [The Feed](feed/index.html) share navigation, language controls and light and dark themes through `shared/profile.js` and `shared/profile.css`. The compact menu uses three 2 px bars without a filled button background. The homepage copy and interactions stay in `home-i18n.js` and `home-core.js`. From 760 px, the portrait sits to the left of the text and a gold curve follows its outline. On narrower screens, a shallow gold wave runs below the pattern above the centred name.
 
-The Feed has a full-width patterned panel above the Game and Cabinet cards in Beyond Research. The whole panel and the main menu link to the same page. It opens at `/feed/` with the title and byline only. Add the first approved article to `feed/index.html`, keeping its URL fragment stable, and update the feed entry in `sitemap.xml`. The N2 plate and the flavour wheel have independent controls. The wheel credit links to the original PDF.
+The Feed has a full-width panel above the Game and Cabinet cards in Beyond Research. Its pattern follows the right and lower edges at all widths. The whole panel and the main menu link to the same page. It opens at `/feed/` with the title and byline only. Add the first approved article to `feed/index.html`, keeping its URL fragment stable, and update the feed entry in `sitemap.xml`. The N2 plate and the flavour wheel have independent controls. The wheel credit links to the original PDF.
 
 Each research figure opens in a dialog or in a separate tab. The learning diagram in `assets/research/caenorhabditis-learning.svg` keeps the English labels in each language. Captions, alternative text and controls follow the selected language.
 

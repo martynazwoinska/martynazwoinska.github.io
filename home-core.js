@@ -72,45 +72,47 @@
       return x.toFixed(2) + ' ' + y.toFixed(2);
     }
 
-    function positionArtwork() {
-      var box = art.getBoundingClientRect();
-      var photo = avatar.getBoundingClientRect();
-      if (!box.width || !box.height || !photo.width) return;
-      var mobile = narrow.matches;
+    function mobileCurve(width, height) {
+      return 'M' + point(-2, height * .78) +
+        ' C' + point(width * .32, height * 1.2) + ' ' + point(width * .59, height * .56) + ' ' + point(width + 2, height * .84);
+    }
+
+    function portraitCurve(box, photo, offset) {
       var x = photo.left + photo.width / 2 - box.left;
       var y = photo.top + photo.height / 2 - box.top;
       var r = photo.width / 2;
-      var offset = mobile ? 4 : 5.5;
-      var radius = r * 76.5 / 80 + (mobile ? 13 : Math.min(23, r * .19));
-      var sin = mobile ? .77 : .65;
+      var radius = r * 76.5 / 80 + Math.min(23, r * .19);
+      var sin = .65;
       var cos = Math.sqrt(1 - sin * sin);
       var slope = sin / cos;
       var left = x - radius * sin;
       var right = x + radius * sin;
       var base = y - radius * cos;
       var span = box.width - right;
-      var start = Math.min(box.height - 7, base + Math.min(radius * (mobile ? .55 : .335), left * .7));
+      var start = Math.min(box.height - 7, base + Math.min(radius * .335, left * .7));
       var entry = Math.min(left * .415, radius * .431, (start - base) * .96 / slope);
 
       var path = 'M' + point(-2, start) + ' C' + point(left * .39, start) + ' ' +
         point(left - entry, base + entry * slope) + ' ' + point(left, base) +
         ' A' + radius + ' ' + radius + ' 0 0 1 ' + point(right, base);
-      if (mobile) {
-        var end = start - 5;
-        var exit = Math.min(radius * .38, (end - base) * .93 / slope);
-        path += ' C' + point(right + exit, base + exit * slope) + ' ' +
-          point(box.width - span * .43, end) + ' ' + point(box.width + 2, end);
-      } else {
-        var low = Math.min(base + .236 * r, .385 * box.height + .055 * box.width + offset - 1);
-        var bend = Math.min(r * .43, span * .105, (low - base) * 1.24 / slope);
-        var high = base - .04 * r;
-        var trough = right + span * .246;
-        var crest = right + span * .74;
-        path += ' C' + point(right + bend, base + bend * slope) + ' ' +
-          point(trough - span * .132, low) + ' ' + point(trough, low) +
-          ' C' + point(trough + span * .171, low) + ' ' + point(crest - span * .16, high) + ' ' + point(crest, high) +
-          ' S' + point(box.width - span * .09, high + .15 * r * .31) + ' ' + point(box.width + 2, base + .16 * r);
-      }
+      var low = Math.min(base + .236 * r, .385 * box.height + .055 * box.width + offset - 1);
+      var bend = Math.min(r * .43, span * .105, (low - base) * 1.24 / slope);
+      var high = base - .04 * r;
+      var trough = right + span * .246;
+      var crest = right + span * .74;
+      path += ' C' + point(right + bend, base + bend * slope) + ' ' +
+        point(trough - span * .132, low) + ' ' + point(trough, low) +
+        ' C' + point(trough + span * .171, low) + ' ' + point(crest - span * .16, high) + ' ' + point(crest, high) +
+        ' S' + point(box.width - span * .09, high + .15 * r * .31) + ' ' + point(box.width + 2, base + .16 * r);
+      return path;
+    }
+
+    function positionArtwork() {
+      var box = art.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      var offset = narrow.matches ? 4 : 5.5;
+      var path = narrow.matches ? mobileCurve(box.width, box.height) :
+        portraitCurve(box, avatar.getBoundingClientRect(), offset);
       clip.setAttribute('d', path + ' L' + point(box.width + 2, -2) + 'H-2Z');
       clip.setAttribute('transform', 'translate(0 ' + -offset + ')');
       trace.setAttribute('d', path);
