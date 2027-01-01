@@ -8,6 +8,18 @@
   <meta name="description" content="Explore Martyna Zwoińska's Cabinet of Curiosities: an interactive collection of craft chocolate wrappers, tasting notes, crochet and cacao flavours.">
   <title>The Cabinet of Curiosities Martyna Zwoińska</title>
   <link rel="canonical" href="https://martynazwoinska.github.io/cabinet-of-curiosities/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "The Cabinet of Curiosities",
+    "description": "Explore Martyna Zwoińska's Cabinet of Curiosities: an interactive collection of craft chocolate wrappers, tasting notes, crochet and cacao flavours.",
+    "inLanguage": "en",
+    "url": "https://martynazwoinska.github.io/cabinet-of-curiosities/",
+    "image": "https://martynazwoinska.github.io/cabinet-of-curiosities/assets/cabinet-of-curiosities.png",
+    "author": { "@id": "https://martynazwoinska.github.io/#person", "@type": "Person", "name": "Martyna Zwoińska" }
+  }
+  </script>
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/identity/favicon-mz.png?v=b78dd04d">
   <link rel="apple-touch-icon" href="../assets/identity/favicon-mz.png?v=b78dd04d">
   <meta property="og:title" content="The Cabinet of Curiosities">
@@ -35,14 +47,15 @@
   </script>
   <script src="../shared/site-preferences.js?v=20260718-1"></script>
   <link rel="stylesheet" href="../shared/site-tokens.css?v=20260802-1">
-  <link rel="stylesheet" href="cabinet.css?v=20261119-dark-only">
+  <link rel="stylesheet" href="cabinet.css?v=20270101-heading">
   <link rel="stylesheet" href="cabinet-desk.css?v=20261107-6">
   <link rel="stylesheet" href="cabinet-map.css?v=gallery-20261213">
 </head>
 <body>
   <main class="cabinet-page">
     <header class="cabinet-header">
-      <a class="home-link" href="../index.html#beyond-research">← Martyna's site</a>
+      <a class="home-link" href="../#beyond-research">← Martyna's site</a>
+      <h1 class="sr-only">The Cabinet of Curiosities</h1>
       <div class="header-actions">
         <button class="collection-toggle" id="collection-toggle" type="button" aria-expanded="false" aria-controls="collection-panel">Browse collection</button>
       </div>
@@ -196,9 +209,9 @@
     </section>
 
     <section class="portrait-collection" id="portrait-collection" aria-labelledby="portrait-collection-heading">
-      <h1 id="portrait-collection-heading">Browse the collection</h1>
+      <h2 id="portrait-collection-heading">Browse the collection</h2>
       <section class="collection-map-entry" aria-labelledby="portrait-map-heading">
-        <h2 id="portrait-map-heading">Chocolate maps</h2>
+        <h3 id="portrait-map-heading">Chocolate maps</h3>
         <div class="collection-map-cards">
           <button class="collection-item has-thumbnail" type="button" data-open-chocolate-map="uppsala" aria-haspopup="dialog" aria-controls="chocolate-map-dialog">
             <img class="collection-thumbnail" src="assets/uppsala-map-thumbnail-v133.svg" width="64" height="64" alt="" aria-hidden="true">
@@ -259,5 +272,8 @@
   <script src="cabinet-maker-locations.js?v=20260913-3"></script>
   <script src="cabinet-shop-map.js?v=gallery-20261212"></script>
   <script src="cabinet-map.js?v=gallery-20261213"></script>
+  <script>
+    if (location.protocol === 'file:') document.querySelector('.home-link').href = '../index.html#beyond-research';
+  </script>
 </body>
 </html>

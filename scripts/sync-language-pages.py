@@ -1,4 +1,4 @@
-"""Sync the static Polish and Swedish pages. No dependencies or deploy step."""
+"""Sync the static language pages, film pages and sitemap without dependencies."""
 from argparse import ArgumentParser
 from html import escape
 from html.parser import HTMLParser
@@ -6,8 +6,9 @@ import json
 from pathlib import Path
 import re
 
+from feed_pages import FILMS, LANGUAGES, SITE, film_page, video_sitemap
+
 ROOT = Path(__file__).resolve().parents[1]
-SITE = 'https://martynazwoinska.github.io/'
 LOCALES = {'sv': 'sv_SE', 'pl': 'pl_PL'}
 
 
@@ -77,8 +78,7 @@ def pin_first(source):
     return pattern.sub(lambda _: next(ordered)[0], source)
 
 
-def render(page, lang, copy):
-    source = (ROOT / page / 'index.html').read_text(encoding='utf-8')
+def render(source, page, lang, copy):
     html = Localize(source, copy).result.replace('<html lang="en"', f'<html lang="{lang}"', 1)
     html = html.replace('content="en_GB"', f'content="{LOCALES[lang]}"')
     html = html.replace(' aria-current="true" title="English"', ' title="English"')
@@ -91,7 +91,7 @@ def render(page, lang, copy):
     def local_path(match):
         attr, path = match.groups()
         if page:
-            if path == '../' or path.startswith('../#'):
+            if path == '../' or path.startswith(('../#', './')):
                 return match.group()
             return attr + ('../' if path.startswith('../') else '../../feed/') + path
         return attr + ('' if path == 'feed/' else '../') + path
@@ -127,27 +127,32 @@ def main():
     labels = dictionary('shared/profile.js', 'labels')
     stale = []
     feed = ROOT / 'feed/index.html'
-    original = feed.read_text(encoding='utf-8')
-    ordered = pin_first(original)
-    if ordered != original:
-        if args.check:
-            stale.append(str(feed.relative_to(ROOT)))
-        else:
-            feed.write_bytes(ordered.encode('utf-8'))
-            print('Updated', feed.relative_to(ROOT))
+    ordered = pin_first(feed.read_text(encoding='utf-8'))
+    outputs = {feed: ordered}
+    home = (ROOT / 'index.html').read_text(encoding='utf-8')
     for lang in LOCALES:
         copy = dict(pages[lang], **{'nav_' + k: v for k, v in labels[lang].items()})
         for page in ('', 'feed/'):
             dest = ROOT / lang / page / 'index.html'
-            text = render(page, lang, copy)
-            if dest.exists() and dest.read_text(encoding='utf-8') == text:
-                continue
-            if args.check:
-                stale.append(str(dest.relative_to(ROOT)))
-            else:
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_bytes(text.encode('utf-8'))
-                print('Updated', dest.relative_to(ROOT))
+            outputs[dest] = render(ordered if page else home, page, lang, copy)
+    videos = []
+    for lang, prefix in LANGUAGES.items():
+        folder = ROOT / prefix / 'feed'
+        for slug in FILMS:
+            page, data = film_page(outputs[folder / 'index.html'], slug, lang)
+            outputs[folder / slug / 'index.html'] = page
+            videos.append(data)
+    sitemap = ROOT / 'sitemap.xml'
+    outputs[sitemap] = video_sitemap(sitemap.read_text(encoding='utf-8'), videos)
+    for dest, text in outputs.items():
+        if dest.exists() and dest.read_text(encoding='utf-8') == text:
+            continue
+        if args.check:
+            stale.append(str(dest.relative_to(ROOT)))
+        else:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(text.encode('utf-8'))
+            print('Updated', dest.relative_to(ROOT))
     if stale:
         raise SystemExit('Out of date: ' + ', '.join(stale))
 

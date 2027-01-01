@@ -8,6 +8,19 @@
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/identity/favicon-mz.png?v=b78dd04d" />
   <link rel="apple-touch-icon" href="../assets/identity/favicon-mz.png?v=b78dd04d" />
   <link rel="canonical" href="https://martynazwoinska.github.io/game-of-worms/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Worm Atlas",
+    "alternateName": "The Game of Worms",
+    "description": "Explore a world map of Caenorhabditis worms, meet species from Hawaii to Japan, dress them up, and discover how they reproduce and live.",
+    "inLanguage": "en",
+    "url": "https://martynazwoinska.github.io/game-of-worms/",
+    "image": "https://martynazwoinska.github.io/game-of-worms/assets/n2-bristol-painted-background.webp",
+    "author": { "@id": "https://martynazwoinska.github.io/#person", "@type": "Person", "name": "Martyna Zwoińska" }
+  }
+  </script>
   <meta property="og:title" content="Worm Atlas: Meet the Caenorhabditis" />
   <meta property="og:description" content="Pick a place, meet a worm, dress it up, and learn one surprising fact." />
   <meta property="og:type" content="website" />
@@ -69,7 +82,7 @@
   </svg>
 
   <header class="topbar">
-    <a class="back-link" href="../index.html#beyond-research">← Martyna's site</a>
+    <a class="back-link" href="../#beyond-research">← Martyna's site</a>
     <div class="brand">
       <h1>Worm Atlas</h1>
     </div>
@@ -518,5 +531,8 @@
   </dialog>
 
 <script type="module" src="game.js?v=20261211"></script>
+  <script>
+    if (location.protocol === 'file:') document.querySelector('.back-link').href = '../index.html#beyond-research';
+  </script>
 </body>
 </html>

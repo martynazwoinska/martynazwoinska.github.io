@@ -46,10 +46,17 @@ uses `data-copy` keys from `home-i18n.js`. Shared navigation labels are in
 `shared/profile.js`. Keep the three versions of each Feed post together,
 including its title, date and body. Preserve the post ID across languages.
 
-After editing these sources, run `python scripts/sync-language-pages.py` and
-commit the updated HTML under `pl/` and `sv/` with the originals. Check with
-`python scripts/sync-language-pages.py --check`. The helper uses only the
-Python standard library. GitHub Pages serves the files directly.
+Each film has a page under `feed/<post-id>/` in all three languages. The Feed
+still plays both films and retains the original fragment links. Edit the
+summaries and durations in `scripts/feed_pages.py`. The generator takes the
+title, publication date, article and player from the Feed. Use `data-feed-only`
+on any invitation that refers to a player below the text on the listing.
+
+Run `python -B scripts/sync-language-pages.py` after editing these sources and
+commit the generated HTML under `feed/`, `pl/` and `sv/` and `sitemap.xml` with
+the originals. Maintain the dates of significant changes in the sitemap.
+Check with `python -B scripts/sync-language-pages.py --check`. The helper uses
+only the Python standard library. GitHub Pages serves the files directly.
 
 Before making changes, read:
 

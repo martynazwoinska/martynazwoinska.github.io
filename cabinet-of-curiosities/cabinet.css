@@ -901,14 +901,14 @@ html:not(.is-portrait-browsing) .cabinet-page:not(.is-scene-interactive) .cabine
     top: 0;
     transform: translateX(-50%);
   }
-  .is-wide-browsing .portrait-collection h1 { font-size: 1.8rem; }
+  .is-wide-browsing .portrait-collection > h2 { font-size: 1.8rem; }
   .is-wide-browsing .portrait-collection .collection-list-items { grid-template-columns: minmax(0, 1fr); }
   .is-wide-browsing .collection-item.has-thumbnail { gap: 12px; }
   .is-wide-browsing .collection-item strong { min-width: 0; overflow-wrap: anywhere; }
 }
 @media (min-width: 1024px) and (max-width: 1199px) {
   .is-wide-browsing .portrait-collection { padding-left: 12px; padding-right: 8px; }
-  .is-wide-browsing .portrait-collection h1 { font-size: 1.6rem; }
+  .is-wide-browsing .portrait-collection > h2 { font-size: 1.6rem; }
   .is-wide-browsing .portrait-collection .collection-item { padding: 8px; font-size: .9rem; }
   .is-wide-browsing .collection-item.has-thumbnail { gap: 10px; }
 }
@@ -957,7 +957,7 @@ html:not(.is-portrait-browsing) .cabinet-page:not(.is-scene-interactive) .cabine
   margin: 0 auto;
   padding: 12px 18px 36px;
 }
-.portrait-collection h1 {
+.portrait-collection > h2 {
   margin: 0 0 24px;
   font-family: var(--display);
   font-size: 2rem;

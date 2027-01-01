@@ -39,7 +39,7 @@
         if (path && path.startsWith('/')) item.setAttribute(attr, new URL(path.slice(1), siteRoot).href);
       });
     });
-    document.querySelectorAll('a[href^="../"], a[href^="./"], a[href="feed/"]').forEach(function (link) {
+    document.querySelectorAll('a[href^="../"], a[href^="./"], a[href="feed/"], a.beyond-card__link').forEach(function (link) {
       if (link.pathname.endsWith('/')) link.pathname += 'index.html';
     });
   }
@@ -99,9 +99,9 @@
   syncLanguageLinks();
   window.addEventListener('hashchange', syncLanguageLinks);
 
-  // The Feed already holds all three texts. Keep both players mounted when
-  // switching languages and keep media URLs stable across directory depths.
-  if (document.querySelector('.feed-heading') && window.location.protocol !== 'file:') {
+  // Keep the players mounted when switching languages on the list or a post.
+  var filmData = document.getElementById('film-data');
+  if ((filmData || document.querySelector('.feed-heading')) && window.location.protocol !== 'file:') {
     function selectFeedLanguage(language) {
       if (language === root.lang) return;
       document.querySelectorAll('template[data-feed-copy="' + language + '"]').forEach(function (template) {
@@ -117,6 +117,16 @@
         meta.content = alternate.title;
       });
       document.querySelector('meta[property="og:locale"]').content = { en: 'en_GB', pl: 'pl_PL', sv: 'sv_SE' }[language];
+      if (filmData) {
+        var title = document.querySelector('article h1 .local').textContent;
+        var film = JSON.parse(filmData.textContent);
+        document.title = title + ' – Martyna Zwoińska';
+        document.querySelector('meta[property="og:title"]').content = title;
+        film.name = title;
+        film.url = alternate.href;
+        film.description = alternate.title;
+        filmData.textContent = JSON.stringify(film);
+      }
       preferences.setLanguage(language);
       renderHeader();
     }
@@ -127,7 +137,7 @@
             event.shiftKey || event.altKey) return;
         event.preventDefault();
         if (link.dataset.language === root.lang) return;
-        var anchor = Array.from(document.querySelectorAll('article h2, article video')).find(function (node) {
+        var anchor = Array.from(document.querySelectorAll('article h1, article h2, article video')).find(function (node) {
           var rect = node.getBoundingClientRect();
           return rect.bottom > 0 && rect.top < window.innerHeight;
         });

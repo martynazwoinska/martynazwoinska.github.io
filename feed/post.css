@@ -1,0 +1,27 @@
+/* A single film opens above the post. The profile supplies the masthead,
+   typography, colours and focus styles in both themes. */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; padding-bottom: clamp(44px, 6vw, 84px); }
+article.wrap { max-width: 1032px; overflow-wrap: anywhere; scroll-margin-top: 100px; }
+.post-heading { margin-top: clamp(12px, 2.2vw, 30px); }
+.post-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.post-meta a, .byline { display: inline-flex; min-height: 44px; align-items: center; }
+time { color: var(--site-text-soft); font-size: .94rem; }
+h1 { margin: 8px 0 14px; font-size: clamp(2.35rem, 5.3vw, 4.3rem); letter-spacing: -.03em; text-wrap: balance; }
+p { margin: 0 0 .85em; text-wrap: pretty; }
+.summary { font-size: clamp(1.02rem, 1.65vw, 1.2rem); line-height: 1.5; max-width: 75ch; }
+video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 24px auto; background: #000; }
+video:focus-visible { outline: 2px solid var(--site-focus); outline-offset: 3px; }
+.post-body { max-width: 76ch; margin-inline: auto; }
+.byline { margin-bottom: 10px; font-size: 1.12rem; }
+.post-body p a { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+article a:hover { color: var(--site-brand-berry); }
+blockquote { margin: 1.1em 0; padding-inline-start: clamp(16px, 2vw, 28px); border-inline-start: 2px solid var(--site-brand-gold); }
+@media (min-width: 760px) {
+  .aside { display: inline-block; max-width: 100%; }
+}
+@media (max-width: 500px) {
+  article.wrap { padding-inline: 16px; }
+  video { margin-block: 18px 12px; }
+  video:not(:fullscreen)::cue { font-size: 12px; }
+}
