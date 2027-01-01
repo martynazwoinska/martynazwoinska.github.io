@@ -1,12 +1,12 @@
 # PROJECT_STATUS.md
 
-Last updated: 2026-12-30
+Last updated: 2027-01-01
 
 ## Current site
 
 The profile and [The Feed](feed/index.html) share navigation, language controls and light and dark themes through `shared/profile.js` and `shared/profile.css`. The compact menu uses three 2 px bars without a filled button background. The homepage copy and interactions stay in `home-i18n.js` and `home-core.js`. From 760 px, the portrait sits to the left of the text and a gold curve follows its outline. On narrower screens, a shallow gold wave runs above the centred name and a small gold loop sits below the expertise line. The homepage has a fine gold line under the navigation. The first gold loop sits above Research background. The second sits above Beyond Research on narrow screens and in the footer from 975 px. A shallow gold wave separates the other sections. In the footer, a fine gold line follows the edge of the pattern below the copyright. The homepage and The Feed use the same SVG with a fine grain texture. The link preview for The Feed retains the original PNG.
 
-The Feed has a full-width panel above the Game and Cabinet cards in Beyond Research. Its pattern fades gradually towards the text from the right and bottom edges. The whole panel and the main menu link to the same page. The first post, [The brightest crayon](feed/index.html#the-brightest-crayon), has an introduction in English, Swedish and Polish. The April video and its transcript are in English. Keep the link to each post stable and update the Feed entry in `sitemap.xml` when adding a post. The N2 plate and the flavour wheel have independent controls. The wheel credit links to the original PDF.
+The Feed has a full-width panel above the Game and Cabinet cards in Beyond Research. Its pattern fades gradually towards the text from the right and bottom edges. The whole panel and the main menu link to the same page. [Warning: a vibe-coded website](feed/index.html#a-vibe-coded-website) opens the Feed, followed by [The brightest crayon](feed/index.html#the-brightest-crayon) at its original address. Both posts have English, Swedish and Polish introductions. The films and transcripts are in English. The website film also has an English WebVTT track. Keep the link to each post stable and update the Feed entry in `sitemap.xml` when adding a post. The N2 plate and the flavour wheel have independent controls. The wheel credit links to the original PDF.
 
 Each research figure opens in a dialog or in a separate tab. The learning diagram in `assets/research/caenorhabditis-learning.svg` keeps the English labels in each language. Captions, alternative text and controls follow the selected language. Below the publications, a chevron indicates whether the earlier papers are visible. Google Scholar and ORCID have separate links with outward arrows.
 
