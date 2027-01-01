@@ -1,5 +1,6 @@
 """Static watch pages and video sitemap entries for The Feed."""
 
+from datetime import datetime
 from html import escape, unescape
 import json
 import re
@@ -58,6 +59,8 @@ def film_page(feed, slug, lang):
     title_id = extract(article, r'<h2 id="([^"]+)"')
     dated = extract(article, r'(<time .*?</time>)')
     date = extract(dated, r'datetime="([^"]+)"')
+    if datetime.fromisoformat(date.replace('Z', '+00:00')).tzinfo is None:
+        raise ValueError(f'Provide a first publication time and time zone for {slug}')
     video = extract(article, r'(<video .*?</video>)')
     width = extract(video, r'width="([0-9]+)"')
     height = extract(video, r'height="([0-9]+)"')
@@ -78,7 +81,7 @@ def film_page(feed, slug, lang):
              'inLanguage': code, 'contentUrl': urljoin(SITE, unescape(track))}
             for code, track in re.findall(r'<track [^>]*srclang="(\w+)"[^>]*src="([^"]+)"', video)
         ],
-        'creator': {'@type': 'Person', '@id': SITE + '#person', 'name': 'Martyna Zwoińska'},
+        'creator': {'@type': 'Person', '@id': SITE + '#person', 'name': 'Martyna Zwoińska', 'url': SITE},
     }
     structured = json.dumps(data, ensure_ascii=False, indent=2).replace('<', r'\u003c')
     alternates = '\n  '.join(
