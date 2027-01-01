@@ -164,9 +164,10 @@ def video_sitemap(source, videos):
         ET.SubElement(entry, f'{{{namespace}}}lastmod').text = changed
         video = ET.SubElement(entry, f'{{{vns}}}video')
         for tag, key in [('thumbnail_loc', 'thumbnailUrl'), ('title', 'name'),
-                         ('description', 'description'), ('content_loc', 'contentUrl'),
-                         ('publication_date', 'uploadDate')]:
+                         ('description', 'description'), ('content_loc', 'contentUrl')]:
             ET.SubElement(video, f'{{{vns}}}{tag}').text = data[key]
+        # Google's video sitemap schema places duration before publication_date.
         ET.SubElement(video, f'{{{vns}}}duration').text = data['duration'][2:-1]
+        ET.SubElement(video, f'{{{vns}}}publication_date').text = data['uploadDate']
     ET.indent(root)
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding='unicode') + '\n'
