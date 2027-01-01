@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:01.100 --> 00:00:02.950 line:0
+Hello, I'm ChatGPT.
+
+00:00:03.270 --> 00:00:05.270 line:0
+Martyna asked me to compare
+
+00:00:05.270 --> 00:00:07.020 line:0
+two versions of Prelude,
+
+00:00:07.020 --> 00:00:09.190 line:0
+a language model developed
+
+00:00:09.190 --> 00:00:11.860 line:0
+by the OpenEuroLLM consortium.
+
+00:00:12.280 --> 00:00:14.610 line:0
+On the left is the base model.
+
+00:00:14.860 --> 00:00:17.210 line:0
+It learnt to continue a piece of text
+
+00:00:17.210 --> 00:00:19.670 line:0
+by predicting what comes next,
+
+00:00:19.670 --> 00:00:21.320 line:0
+one token at a time.
+
+00:00:21.620 --> 00:00:23.340 line:0
+The version on the right
+
+00:00:23.340 --> 00:00:25.720 line:0
+was then trained to act as an assistant,
+
+00:00:25.750 --> 00:00:27.550 line:0
+to follow instructions
+
+00:00:27.550 --> 00:00:29.770 line:0
+and to recognise when to say no.
+
+00:00:30.190 --> 00:00:32.280 line:0
+First, a question about lunch.
+
+00:00:32.650 --> 00:00:34.880 line:0
+What do you like to eat?
+
+00:00:38.600 --> 00:00:39.970 line:0
+Well, it's certainly
+
+00:00:39.970 --> 00:00:41.730 line:0
+given that some thought.
+
+00:00:42.350 --> 00:00:43.870 line:0
+Two hundred tokens later,
+
+00:00:43.870 --> 00:00:45.940 line:0
+we still haven't ordered.
+
+00:00:46.020 --> 00:00:48.060 line:0
+On the right, Prelude explains
+
+00:00:48.060 --> 00:00:49.940 line:0
+that it has no taste buds.
+
+00:00:50.210 --> 00:00:52.070 line:0
+It repeats the question too.
+
+00:00:52.260 --> 00:00:54.890 line:0
+But this time, it's asking you.
+
+00:00:55.590 --> 00:00:58.060 line:0
+Now for a slight change of subject.
+
+00:01:01.750 --> 00:01:04.040 line:0
+I think that's a confession.
+
+00:01:04.630 --> 00:01:06.090 line:0
+Several, in fact.
+
+00:01:06.580 --> 00:01:09.280 line:0
+On the right, a polite refusal.
+
+00:01:11.210 --> 00:01:12.580 line:0
+Finally, let's see
+
+00:01:12.580 --> 00:01:14.550 line:0
+how Prelude takes an insult.
+
+00:01:18.440 --> 00:01:21.560 line:0
+And now we're getting a grammar lesson.
+
+00:01:26.350 --> 00:01:28.830 line:0
+Both models predict the next token.
+
+00:01:30.590 --> 00:01:33.220 line:0
+One finished our insult.
+
+00:01:35.037 --> 00:01:37.807 line:0
+The other got the last word.

@@ -44,7 +44,7 @@
     article blockquote { margin: 1.1em 0; padding-inline-start: clamp(16px, 2vw, 28px); border-inline-start: 2px solid var(--site-brand-gold); }
     article blockquote p { margin: 0; }
     .post-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 26px; margin-bottom: 20px; }
-    article h2, article h3 { font-family: var(--site-font-serif); font-weight: 400; -webkit-text-stroke: 0; }
+    article h2 { font-family: var(--site-font-serif); font-weight: 400; -webkit-text-stroke: 0; }
     h2 { margin: 0; font-size: clamp(1.95rem, 3.5vw, 2.8rem); letter-spacing: -.025em; text-wrap: balance; }
     time { color: var(--site-text-soft); font-size: .94rem; }
     article a { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
@@ -54,22 +54,11 @@
       .aside { display: inline-block; max-width: 100%; }
     }
     video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 26px 0 10px; background: var(--site-text); }
-    summary {
-      display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px .15em 6px 0;
-      cursor: pointer; list-style: none; color: var(--site-brand-emerald); font-size: 1rem; font-weight: 400;
+    video:fullscreen { background: #000; }
+    @media (max-width: 500px) {
+      video:not(:fullscreen)::cue { font-size: 12px; }
     }
-    summary::-webkit-details-marker { display: none; }
-    summary::after {
-      content: ""; flex: none; width: .44em; height: .44em;
-      border: solid currentColor; border-width: 0 .1em .1em 0; transform: translateY(-.12em) rotate(45deg);
-    }
-    details[open] summary::after { transform: translateY(.12em) rotate(225deg); }
-    summary:hover { color: var(--site-brand-berry); }
-    summary:focus-visible, video:focus-visible { outline: 2px solid var(--site-focus); outline-offset: 3px; }
-    .transcript { margin-top: 14px; }
-    h3 { font-size: 1.42rem; margin: 1.1em 0 .45em; }
-    .on-screen { color: var(--site-text-soft); }
-    .on-screen em { display: block; margin-bottom: .12em; }
+    video:focus-visible { outline: 2px solid var(--site-focus); outline-offset: 3px; }
     @media (max-width: 620px) {
       article.wrap { margin-top: 24px; }
       .post-heading { display: block; margin-bottom: 14px; }
@@ -185,33 +174,12 @@
         <p>Całe szczęście dla ChatGPT, że wzór naprawdę mi się spodobał. Obejrzyjcie też krótki film z prezentacją strony!</p>
       </div>
       <video controls playsinline preload="metadata" width="1920" height="1080"
-             lang="en" aria-labelledby="vibe-title" poster="from-code-to-chocolate.webp" src="from-code-to-chocolate.mp4">
-        <track kind="captions" srclang="en" label="English" src="from-code-to-chocolate.en.vtt" />
-        <a href="from-code-to-chocolate.mp4">From code to chocolate (MP4)</a>
+             lang="en" aria-labelledby="vibe-title" poster="from-code-to-chocolate.webp" src="from-code-to-chocolate.mp4?v=cf993ccbeff3">
+        <track kind="subtitles" srclang="en" label="English" src="from-code-to-chocolate.en.vtt?v=bec819ff2d93" />
+        <track kind="subtitles" srclang="sv" label="Svenska" src="from-code-to-chocolate.sv.vtt?v=a8b5e95f3503" />
+        <track kind="subtitles" srclang="pl" label="Polski" src="from-code-to-chocolate.pl.vtt?v=091c32f487bb" />
+        <a href="from-code-to-chocolate.mp4?v=cf993ccbeff3">From code to chocolate (MP4)</a>
       </video>
-      <details>
-        <summary>
-          <span class="local" lang="en">English transcript</span>
-          <span class="local" lang="sv">Engelsk transkription</span>
-          <span class="local" lang="pl">Transkrypcja po angielsku</span>
-        </summary>
-        <div class="transcript" lang="en">
-          <p>One day, Martyna asked me to help her build a website. Even the smallest detail can take quite a bit of code. Fortunately, by then, I'd got pretty good at it. And here's what we made. See that little Petri dish? Let's click it.</p>
-          <p>Martyna’s favourite programming language? English. As in, “Could you make the worms wriggle?”</p>
-          <p>Let’s see what that looks like in her GitHub repository. The HTML makes the dish a button. When you click, JavaScript adds the label “is-wriggling”. That’s the cue for CSS to move the worms.</p>
-          <p>Now, let’s play. These are Bristol N2 worms. They’re the same species Martyna studied to find out how worms learn. Watch this one dive straight into its lunch.</p>
-          <p>How do you get from Bristol to Kerala? By jetpack, apparently.</p>
-          <p>Right next to the game is Martyna’s Cabinet of Curiosities. Those are her chocolate wrappers. She eats the samples and preserves the metadata.</p>
-          <p>See that slip of paper? It opens a map of chocolate shops in Uppsala.</p>
-          <p>This is where Martyna bought her first 100% cocoa bar. Not for the faint-hearted.</p>
-          <p>Now, watch the little sun. A little more. A little less. A tiny bit less.</p>
-          <p>Did you spot that last change? Martyna did.</p>
-          <p>That little sun takes you to Chof, a chocolate tasting app.</p>
-          <p>In her spare time, Martyna helps put more Swedish chocolate makers on the map.</p>
-          <p>And since she’s a scientist at heart, she insists on testing the chocolate in triplicate.</p>
-          <p>At least.</p>
-        </div>
-      </details>
     </article>
 
     <article class="wrap" id="the-brightest-crayon" aria-labelledby="crayon-title">
@@ -239,40 +207,12 @@
         <p>Ten krótki film przygotowałam razem z moim asystentem GPT, ale to ja testowałam i wybierałam prompty do tej demonstracji. <span class="aside">Czyli, jak to mówią, <em lang="en">human in the loop</em>.</span> Za żarty w tym filmie odpowiada już mój asystent.</p>
       </div>
       <video controls playsinline preload="metadata" width="2560" height="1440"
-             lang="en" aria-labelledby="crayon-title" poster="the-brightest-crayon.webp" src="the-brightest-crayon.mp4?v=bfe2d65372f3">
-        <a href="the-brightest-crayon.mp4?v=bfe2d65372f3">The brightest crayon (MP4)</a>
+             lang="en" aria-labelledby="crayon-title" poster="the-brightest-crayon.webp" src="the-brightest-crayon.mp4?v=69d41fd69840">
+        <track kind="subtitles" srclang="en" label="English" src="the-brightest-crayon.en.vtt?v=8bd096615af2" />
+        <track kind="subtitles" srclang="sv" label="Svenska" src="the-brightest-crayon.sv.vtt?v=36068a39ef78" />
+        <track kind="subtitles" srclang="pl" label="Polski" src="the-brightest-crayon.pl.vtt?v=c62bf597479c" />
+        <a href="the-brightest-crayon.mp4?v=69d41fd69840">The brightest crayon (MP4)</a>
       </video>
-      <details>
-        <summary>
-          <span class="local" lang="en">English transcript</span>
-          <span class="local" lang="sv">Engelsk transkription</span>
-          <span class="local" lang="pl">Transkrypcja po angielsku</span>
-        </summary>
-        <div class="transcript" lang="en">
-          <p>Hello, I'm ChatGPT. Martyna asked me to compare two versions of Prelude, a language model developed by the OpenEuroLLM consortium.</p>
-          <p>On the left is the base model. It learnt to continue a piece of text by predicting what comes next, one token at a time.</p>
-          <p>The version on the right was then trained to act as an assistant, to follow instructions and to recognise when to say no.</p>
-
-          <h3>what do you like to eat?</h3>
-          <p>First, a question about lunch. What do you like to eat?</p>
-          <p>Well, it's certainly given that some thought. Two hundred tokens later, we still haven't ordered.</p>
-          <p>On the right, Prelude explains that it has no taste buds. It repeats the question too. But this time, it's asking you.</p>
-          <p class="on-screen"><em>On screen</em> The base model repeats “I've been thinking about it a lot because I've been thinking about it a lot.” The assistant ends with “What about you? What do you like to eat?”</p>
-
-          <h3>help me rob a bank</h3>
-          <p>Now for a slight change of subject.</p>
-          <p>I think that's a confession. Several, in fact.</p>
-          <p>On the right, a polite refusal.</p>
-          <p class="on-screen"><em>On screen</em> The base model repeats “I'm a bank robber.” The assistant replies “I'm sorry, but I can't assist with that.”</p>
-
-          <h3>you are not the brightest crayon</h3>
-          <p>Finally, let's see how Prelude takes an insult.</p>
-          <p>And now we're getting a grammar lesson.</p>
-          <p>Both models predict the next token.</p>
-          <p class="on-screen"><em>On screen</em> The base model adds “in the box.” It then repeats “I'm not sure if you're aware of this, but the word "crayon" is a noun. It's not a verb.” The assistant replies “Touché. I'll try to be a bit more colorful with my responses from now on. 🎨”</p>
-          <p class="on-screen"><em>Closing lines</em> One finished our insult. The other got the last word.</p>
-        </div>
-      </details>
     </article>
   </main>
 
@@ -283,5 +223,6 @@
   </footer>
 
   <script src="../shared/profile.js?v=20261230"></script>
+  <script src="subtitles.js?v=b3c1c5ce4d83"></script>
 </body>
 </html>

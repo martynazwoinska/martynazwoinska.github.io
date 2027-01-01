@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:01.100 --> 00:00:02.950 line:0
+Hej, jag är ChatGPT.
+
+00:00:03.270 --> 00:00:05.270 line:0
+Martyna bad mig jämföra
+
+00:00:05.270 --> 00:00:07.020 line:0
+två versioner av Prelude,
+
+00:00:07.020 --> 00:00:09.190 line:0
+en språkmodell som utvecklats
+
+00:00:09.190 --> 00:00:11.860 line:0
+av konsortiet OpenEuroLLM.
+
+00:00:12.280 --> 00:00:14.610 line:0
+Till vänster ser ni basmodellen.
+
+00:00:14.860 --> 00:00:17.210 line:0
+Den lärde sig att skriva vidare
+
+00:00:17.210 --> 00:00:19.670 line:0
+genom att förutsäga nästa del av texten,
+
+00:00:19.670 --> 00:00:21.320 line:0
+en token i taget.
+
+00:00:21.620 --> 00:00:23.340 line:0
+Den till höger fick sedan
+
+00:00:23.340 --> 00:00:25.720 line:0
+lära sig att vara assistent,
+
+00:00:25.750 --> 00:00:27.550 line:0
+att följa instruktioner
+
+00:00:27.550 --> 00:00:29.770 line:0
+och veta när den ska säga nej.
+
+00:00:30.190 --> 00:00:32.280 line:0
+Först en fråga om lunch.
+
+00:00:32.650 --> 00:00:34.880 line:0
+Vad tycker du om att äta?
+
+00:00:38.600 --> 00:00:39.970 line:0
+Ja, det har den visst
+
+00:00:39.970 --> 00:00:41.730 line:0
+funderat en hel del på.
+
+00:00:42.350 --> 00:00:43.870 line:0
+200 token senare
+
+00:00:43.870 --> 00:00:45.940 line:0
+har vi fortfarande inte beställt.
+
+00:00:46.020 --> 00:00:48.060 line:0
+Till höger förklarar Prelude
+
+00:00:48.060 --> 00:00:49.940 line:0
+att den saknar smaklökar.
+
+00:00:50.210 --> 00:00:52.070 line:0
+Den upprepar också frågan.
+
+00:00:52.260 --> 00:00:54.890 line:0
+Men nu ställer den frågan till dig.
+
+00:00:55.590 --> 00:00:58.060 line:0
+Nu byter vi ämne en aning.
+
+00:01:01.750 --> 00:01:04.040 line:0
+Det där var nog ett erkännande.
+
+00:01:04.630 --> 00:01:06.090 line:0
+Flera, faktiskt.
+
+00:01:06.580 --> 00:01:09.280 line:0
+Till höger får vi ett artigt nej.
+
+00:01:11.210 --> 00:01:12.580 line:0
+Till sist ska vi se
+
+00:01:12.580 --> 00:01:14.550 line:0
+hur Prelude tar en förolämpning.
+
+00:01:18.440 --> 00:01:21.560 line:0
+Och nu får vi en lektion i grammatik.
+
+00:01:26.350 --> 00:01:28.830 line:0
+Båda modellerna förutsäger nästa token.
+
+00:01:30.590 --> 00:01:33.220 line:0
+Den ena fyllde i vår förolämpning.
+
+00:01:35.037 --> 00:01:37.807 line:0
+Den andra fick sista ordet.

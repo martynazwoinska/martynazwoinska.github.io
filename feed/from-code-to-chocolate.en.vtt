@@ -1,128 +1,159 @@
 WEBVTT
 
-00:00.500 --> 00:04.590
+00:00:00.500 --> 00:00:04.590
 One day, Martyna asked me
 to help her build a website.
 
-00:04.940 --> 00:08.940
-Even the smallest detail can take
-quite a bit of code.
+00:00:04.940 --> 00:00:08.940
+Even the smallest detail
+can take quite a bit of code.
 
-00:09.760 --> 00:13.710
+00:00:09.760 --> 00:00:13.710
 Fortunately, by then,
 I'd got pretty good at it.
 
-00:14.660 --> 00:16.060
+00:00:14.660 --> 00:00:16.230
 And here's what we made.
 
-00:16.490 --> 00:19.650
+00:00:16.490 --> 00:00:19.650 line:0
 See that little Petri dish?
 Let's click it.
 
-00:20.350 --> 00:23.410
+00:00:20.350 --> 00:00:23.410
 Martyna’s favourite programming language?
 
-00:23.580 --> 00:24.530
+00:00:23.580 --> 00:00:24.530
 English.
 
-00:25.050 --> 00:28.170
+00:00:25.050 --> 00:00:28.500
 As in, “Could you make the worms wriggle?”
 
-00:29.210 --> 00:33.480
+00:00:29.210 --> 00:00:33.480 line:0
 Let’s see what that looks like
 in her GitHub repository.
 
-00:37.050 --> 00:40.660
+00:00:37.050 --> 00:00:40.660
 The HTML makes the dish a button.
 
-00:41.300 --> 00:45.570
-When you click, JavaScript adds
-the label “is-wriggling”.
+00:00:41.300 --> 00:00:45.570
+When you click, JavaScript
+adds the label “is-wriggling”.
 
-00:46.030 --> 00:50.410
-That’s the cue for CSS to move the worms.
+00:00:46.030 --> 00:00:50.410
+That’s the cue for CSS
+to move the worms.
 
-00:51.690 --> 00:53.200
+00:00:51.690 --> 00:00:53.200 line:0 position:34%,center size:66%
 Now, let’s play.
 
-00:53.470 --> 00:56.280
+00:00:53.470 --> 00:00:56.280 line:0 position:34%,center size:66%
 These are Bristol N2 worms.
 
-00:56.420 --> 01:00.920
+00:00:56.420 --> 00:01:01.060 line:0 position:34%,center size:66%
 They’re the same species Martyna studied
 to find out how worms learn.
 
-01:01.260 --> 01:04.090
+00:01:01.260 --> 00:01:04.090 line:0
 Watch this one dive
 straight into its lunch.
 
-01:05.890 --> 01:07.980
-How do you get from Bristol to Kerala?
+00:01:07.470 --> 00:01:12.540 line:0 position:34%,center size:66%
+In 1980, scientists revived
+some N2 worms
 
-01:09.130 --> 01:10.880
-By jetpack, apparently.
+00:01:12.540 --> 00:01:15.720 line:0 position:34%,center size:66%
+that had been frozen
+for about twelve years.
 
-01:23.130 --> 01:27.390
-Right next to the game
-is Martyna’s Cabinet of Curiosities.
+00:01:16.000 --> 00:01:18.730 line:0 position:34%,center size:66%
+Hence the little vials on their backs.
 
-01:28.140 --> 01:30.630
+00:01:19.150 --> 00:01:22.280
+Turning them into jetpacks was our idea.
+
+00:01:23.840 --> 00:01:26.350 line:0 position:34%,center size:66%
+And that’s how we got to Kerala.
+
+00:01:26.940 --> 00:01:29.310 line:0 position:34%,center size:66%
+Here we meet a different species.
+
+00:01:29.400 --> 00:01:32.710 line:0 position:34%,center size:66%
+These worms were found
+among rotting flowers and leaves
+
+00:01:32.710 --> 00:01:35.080
+in the botanical garden in Trivandrum.
+
+00:01:35.670 --> 00:01:37.520 line:0
+Did you catch that blink?
+
+00:01:38.270 --> 00:01:40.480 line:0 position:31%,center size:60%
+Now, what’s that sparkling
+
+00:01:40.480 --> 00:01:42.230 line:0 position:61%,center size:72%
+inside the sample tube?
+
+00:01:44.880 --> 00:01:49.140
+Right next to the game is
+Martyna’s Cabinet of Curiosities.
+
+00:01:49.890 --> 00:01:52.380
 Those are her chocolate wrappers.
 
-01:31.230 --> 01:34.420
+00:01:52.980 --> 00:01:56.170
 She eats the samples
 and preserves the metadata.
 
-01:35.100 --> 01:36.600
+00:01:56.850 --> 00:01:58.350
 See that slip of paper?
 
-01:36.970 --> 01:40.430
-It opens a map of chocolate shops
-in Uppsala.
+00:01:58.720 --> 00:02:02.180 line:0
+It opens a map
+of chocolate shops in Uppsala.
 
-01:41.380 --> 01:45.870
+00:02:03.130 --> 00:02:07.620 line:0
 This is where Martyna bought
 her first 100% cocoa bar.
 
-01:46.960 --> 01:49.120
+00:02:08.710 --> 00:02:10.870 line:0
 Not for the faint-hearted.
 
-01:52.310 --> 01:54.270
+00:02:14.060 --> 00:02:16.020
 Now, watch the little sun.
 
-01:55.810 --> 01:57.250
+00:02:17.560 --> 00:02:19.000
 A little more.
 
-01:58.420 --> 01:59.850
+00:02:20.170 --> 00:02:21.600
 A little less.
 
-02:00.990 --> 02:02.730
+00:02:22.740 --> 00:02:24.480
 A tiny bit less.
 
-02:04.060 --> 02:05.990
+00:02:25.810 --> 00:02:27.850
 Did you spot that last change?
 
-02:07.000 --> 02:08.320
+00:02:28.750 --> 00:02:30.070
 Martyna did.
 
-02:10.170 --> 02:12.790
+00:02:31.920 --> 00:02:34.440
 That little sun takes you to Chof,
 
-02:12.810 --> 02:14.790
+00:02:34.440 --> 00:02:36.760
 a chocolate tasting app.
 
-02:16.290 --> 02:18.540
+00:02:38.040 --> 00:02:40.310 line:0
 In her spare time, Martyna helps put
 
-02:18.550 --> 02:21.530
+00:02:40.310 --> 00:02:43.560 line:0
 more Swedish chocolate makers on the map.
 
-02:22.220 --> 02:24.390
+00:02:43.960 --> 00:02:46.160 line:0
 And since she’s a scientist at heart,
 
-02:24.400 --> 02:27.470
-she insists on testing the chocolate
-in triplicate.
+00:02:46.160 --> 00:02:49.500 line:0
+she insists on testing
+the chocolate in triplicate.
 
-02:28.950 --> 02:30.300
+00:02:50.700 --> 00:02:52.050 line:0
 At least.
