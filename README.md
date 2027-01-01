@@ -35,9 +35,21 @@ Most homepage content and styling live in `index.html`. The interactive game has
 its own HTML, CSS, and JavaScript under `game-of-worms/`. The Cabinet is a
 separate interactive collection under `cabinet-of-curiosities/`, with responsive
 hotspots, a collection index, object details and maps of shops and makers.
-The flavour wheel and the Bristol worm preview are on the homepage. Only the
-homepage follows the saved theme and language. The Cabinet is dark and the
-Game is light. Both are in English.
+The flavour wheel and the Bristol worm preview are on the homepage. The profile
+and The Feed share a saved theme. The URL determines the language. The Cabinet
+is dark and the Game is light. Both are in English.
+
+### Language pages
+
+Edit the English originals in `index.html` and `feed/index.html`. The homepage
+uses `data-copy` keys from `home-i18n.js`. Shared navigation labels are in
+`shared/profile.js`. Keep the three versions of each Feed post together,
+including its title, date and body. Preserve the post ID across languages.
+
+After editing these sources, run `python scripts/sync-language-pages.py` and
+commit the updated HTML under `pl/` and `sv/` with the originals. Check with
+`python scripts/sync-language-pages.py --check`. The helper uses only the
+Python standard library. GitHub Pages serves the files directly.
 
 Before making changes, read:
 

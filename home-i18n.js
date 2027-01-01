@@ -1,115 +1,6 @@
 (function (window) {
   'use strict';
 
-  var localizedElementMap = {
-    "hero_role_title": ".hero .hero-role-title",
-    "hero_role_organization": ".hero .hero-role-organization",
-    "hero_expertise": ".hero .hero-expertise",
-    "about_title": "#about h2",
-    "about_intro": "#about > p:nth-of-type(1)",
-    "research_title": "#research h2",
-    "research_intro": "#research > p",
-    "interest_1": "#research .interest-list li:nth-child(1)",
-    "interest_2": "#research .interest-list li:nth-child(2)",
-    "interest_3": "#research .interest-list li:nth-child(3)",
-    "interest_4": "#research .interest-list li:nth-child(4)",
-    "interest_5": "#research .interest-list li:nth-child(5)",
-    "interest_6": "#research .interest-list li:nth-child(6)",
-    "figure_enlarge": "#project .figure-enlarge-label",
-    "figure_close": "#researchFigureClose .figure-close-label",
-    "figure_tab": "#figureNewTab .sr-only",
-    "current_title": "#project > h2",
-    "project_1_title": "#project > .project:nth-of-type(1) h3",
-    "project_1_body": "#project > .project:nth-of-type(1) .project-text p",
-    "project_1_caption": "#project > .project:nth-of-type(1) figcaption",
-    "project_2_title": "#project > .project:nth-of-type(2) h3",
-    "project_2_body": "#project > .project:nth-of-type(2) .project-text p",
-    "project_2_caption": "#project > .project:nth-of-type(2) figcaption",
-    "project_3_title": "#project > .project:nth-of-type(3) h3",
-    "project_3_body": "#project > .project:nth-of-type(3) .project-text p",
-    "project_3_caption": "#project > .project:nth-of-type(3) figcaption",
-    "publications_title": "#publications > h2",
-    "preprint": "#publications .status",
-    "parental_leave": "#publications .pub.leave .label",
-    "publications_show_earlier": "#publications .pub-toggle__show",
-    "publications_show_fewer": "#publications .pub-toggle__hide",
-    "all_publications": "#publications .pill[href*=\"scholar.google.com\"] .publication-action-label",
-    "orcid_record": "#publications .pill[href*=\"orcid.org\"] .publication-action-label",
-    "collaborators_title": "#collaborators > h2",
-    "collaborator_1": "#collaborators .collaborator-list .folio-entry:nth-child(1) .cdesc",
-    "collaborator_2": "#collaborators .collaborator-list .folio-entry:nth-child(2) .cdesc",
-    "collaborator_3": "#collaborators .collaborator-list .folio-entry:nth-child(3) .cdesc",
-    "collaborator_4": "#collaborators .collaborator-list .folio-entry:nth-child(4) .cdesc",
-    "students_title": "#students > h3",
-    "student_1": "#students .student-list .folio-entry:nth-child(1) .cdesc",
-    "student_2": "#students .student-list .folio-entry:nth-child(2) .cdesc",
-    "beyond_title": "#beyond-research > h2",
-    "feed_description": "#feed-summary",
-    "feed_action": "#feed-action",
-    "game_title": "#beyond-research .beyond-card--game h3",
-    "game_description": "#beyond-research .beyond-card--game p",
-    "game_action": "#beyond-research .beyond-card--game .beyond-action",
-    "cabinet_title": "#beyond-research .beyond-card--cabinet h3",
-    "cabinet_description": "#beyond-research .beyond-card--cabinet p",
-    "cabinet_action": "#beyond-research .beyond-card--cabinet .beyond-action",
-    "contact_title": "#contact > h2",
-    "contact_address": "#contact .contact-address",
-    "contact_uppsala_name": "#contactUppsalaName",
-    "contact_aula_name": "#contactAulaName",
-    "contact_email": "#contact .contact-copy .contact-copy-label",
-    "contact_ki_profile": "#contact .contact-ki-profile-label",
-    "footer_affiliation": "#footerAffiliation"
-  };
-  var localizedAttributeMap = {
-    "interests_label": [
-          "#research .interest-list",
-          "aria-label"
-    ],
-    "home_worms_label": [
-          "#homeWorms",
-          "aria-label"
-    ],
-    "game_card_label": [
-          "#gameCardLink",
-          "aria-label"
-    ],
-    "home_wheel_label": [
-          "#homeWheel",
-          "aria-label"
-    ],
-    "home_wheel_source_label": [
-          "#homeWheelCredit",
-          "aria-label"
-    ],
-    "cabinet_card_label": [
-          "#cabinetCardLink",
-          "aria-label"
-    ],
-    "project_1_alt": [
-          "#project > .project:nth-of-type(1) img",
-          "alt"
-    ],
-    "project_2_alt": [
-          "#project > .project:nth-of-type(2) img",
-          "alt"
-    ],
-    "project_3_alt": [
-          "#project > .project:nth-of-type(3) img",
-          "alt"
-    ],
-    "contact_alt": [
-          "#contact .contact-place-image--uppsala",
-          "alt"
-    ],
-    "contact_ki_alt": [
-          "#contact .contact-place-image--karolinska",
-          "alt"
-    ],
-    "contact_ki_href": [
-          "#contact .contact-profile--ki",
-          "href"
-    ]
-  };
   var englishInterfaceCopy = {
     "page_title": "Martyna Zwoińska | Data Steward",
     "meta_description": "Data Steward at Karolinska Institutet with a background in evolutionary biology, experimental research, genomics and data analysis.",
@@ -295,8 +186,6 @@
   };
 
   window.HomeI18n = Object.freeze({
-    localizedElementMap: localizedElementMap,
-    localizedAttributeMap: localizedAttributeMap,
     englishInterfaceCopy: englishInterfaceCopy,
     translatedCopy: translatedCopy
   });

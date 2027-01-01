@@ -1,64 +1,9 @@
 (function (window, document) {
   'use strict';
 
-    // Client-side English, Swedish, and Polish localization.
-    var homeI18n = window.HomeI18n;
-    var localizedElementMap = homeI18n.localizedElementMap;
-    var localizedAttributeMap = homeI18n.localizedAttributeMap;
-    var englishInterfaceCopy = homeI18n.englishInterfaceCopy;
-    var translatedCopy = homeI18n.translatedCopy;
-    var englishPageCopy = {};
-
-    Object.keys(localizedElementMap).forEach(function (key) {
-      var element = document.querySelector(localizedElementMap[key]);
-      if (element) englishPageCopy[key] = element.innerHTML;
-    });
-
-    function languageCopy(language) {
-      return Object.assign({}, englishInterfaceCopy, englishPageCopy, translatedCopy[language] || {});
-    }
-
-    var currentLanguage = window.SitePreferences.getLanguage();
-
-    function applyLanguage(language) {
-      if (['en', 'sv', 'pl'].indexOf(language) < 0) language = 'en';
-      currentLanguage = language;
-      var copy = languageCopy(language);
-
-      Object.keys(localizedElementMap).forEach(function (key) {
-        document.querySelectorAll(localizedElementMap[key]).forEach(function (element) {
-          if (copy[key] !== undefined) element.innerHTML = copy[key];
-        });
-      });
-
-      Object.keys(localizedAttributeMap).forEach(function (key) {
-        var target = localizedAttributeMap[key];
-        var element = document.querySelector(target[0]);
-        if (element && copy[key] !== undefined) element.setAttribute(target[1], copy[key]);
-      });
-
-      document.title = copy.page_title;
-      document.querySelectorAll(
-        'meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]'
-      ).forEach(function (meta) {
-        meta.setAttribute('content', copy.meta_description);
-      });
-      document.querySelectorAll('#homeWormStatus, #homeWheelStatus, #contactCopyStatus').forEach(function (status) {
-        status.textContent = '';
-      });
-      if (contactCopyFallback) {
-        contactCopyFallback.textContent = '';
-        contactCopyFallback.hidden = true;
-      }
-      document.querySelectorAll('.contact-copy').forEach(function (button) {
-        button.classList.remove('is-copied');
-      });
-      syncResearchFigureLabels();
-    }
-
-    window.addEventListener('site:preferenceschange', function (event) {
-      if (event.detail.language !== currentLanguage) applyLanguage(event.detail.language);
-    });
+    // Page copy is present in the localized HTML. Only live feedback needs JS.
+    var copy = Object.assign({}, window.HomeI18n.englishInterfaceCopy,
+      window.HomeI18n.translatedCopy[document.documentElement.lang] || {});
 
     // The clipping path and its gold outline share one curve. The section by the
     // portrait is a circular arc with a tangent cubic on either side.
@@ -238,10 +183,10 @@
 
     contactCopyButtons.forEach(function (button) {
       var resetTimer;
+      var label = button.querySelector('.contact-copy-label');
+      var originalLabel = label && label.textContent;
       button.addEventListener('click', function () {
         var address = contactEmailAddress(button.getAttribute('data-email-kind'));
-        var label = button.querySelector('.contact-copy-label');
-        var copy = languageCopy(currentLanguage);
         if (!address || !label) return;
 
         copyContactEmail(address).then(function (copied) {
@@ -253,7 +198,7 @@
             button.classList.add('is-copied');
             contactCopyStatus.textContent = copy.contact_email_copied + ': ' + address;
             resetTimer = window.setTimeout(function () {
-              label.textContent = languageCopy(currentLanguage)[button.getAttribute('data-copy-label-key')];
+              label.textContent = originalLabel;
               button.classList.remove('is-copied');
             }, 1800);
             return;
@@ -309,10 +254,10 @@
         : 720 + Math.round(Math.random() * 720);
       homeWheelRotation += increment;
       homeWheelImage.style.transform = 'rotate(' + homeWheelRotation + 'deg)';
-      homeWheelStatus.textContent = languageCopy(currentLanguage).wheel_spinning;
+      homeWheelStatus.textContent = copy.wheel_spinning;
       window.clearTimeout(homeWheelTimer);
       homeWheelTimer = window.setTimeout(function () {
-        homeWheelStatus.textContent = languageCopy(currentLanguage).wheel_stopped;
+        homeWheelStatus.textContent = copy.wheel_stopped;
       }, reducedMotion ? 80 : 1100);
     });
 
@@ -335,7 +280,7 @@
           n2Preview.classList.add('is-wriggling');
         }
         homeWormStatusTimer = window.setTimeout(function () {
-          homeWormStatus.textContent = languageCopy(currentLanguage).worms_wriggling;
+          homeWormStatus.textContent = copy.worms_wriggling;
         }, 20);
         homeWormTimer = window.setTimeout(function () {
           n2Preview.classList.remove('is-wriggling');
@@ -432,7 +377,7 @@
     function syncResearchFigureLabels() {
       researchFigureLinks.forEach(function (link) {
         var heading = link.closest('.project').querySelector('h3');
-        link.setAttribute('aria-label', languageCopy(currentLanguage).figure_enlarge + ': ' + heading.textContent);
+        link.setAttribute('aria-label', copy.figure_enlarge + ': ' + heading.textContent);
       });
       if (activeResearchFigure) updateResearchFigure();
       figureTab.title = figureTab.textContent.trim();
@@ -511,5 +456,5 @@
       });
     }
 
-    applyLanguage(currentLanguage);
+    syncResearchFigureLabels();
 })(window, document);

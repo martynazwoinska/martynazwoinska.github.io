@@ -41,6 +41,8 @@
   }
 
   function getLanguage() {
+    // A shared language URL takes precedence over this visitor's previous choice.
+    if (root.hasAttribute('data-language-urls') && hasValue(validLanguages, root.lang)) return root.lang;
     var stored = read(storageKeys.language);
     return hasValue(validLanguages, stored) ? stored : 'en';
   }

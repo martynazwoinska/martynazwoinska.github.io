@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-site-preferences="theme language">
+<html lang="en" data-site-preferences="theme language" data-language-urls>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,17 +22,23 @@
   <meta name="twitter:image" content="https://martynazwoinska.github.io/photo.jpg" />
   <meta name="twitter:image:alt" content="Portrait of Martyna Zwoińska" />
   <link rel="canonical" href="https://martynazwoinska.github.io/" />
+  <link rel="alternate" hreflang="en" href="https://martynazwoinska.github.io/" />
+  <link rel="alternate" hreflang="sv" href="https://martynazwoinska.github.io/sv/" />
+  <link rel="alternate" hreflang="pl" href="https://martynazwoinska.github.io/pl/" />
+  <link rel="alternate" hreflang="x-default" href="https://martynazwoinska.github.io/" />
+  <meta property="og:locale" content="en_GB" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/identity/favicon-mz.png" />
   <link rel="apple-touch-icon" href="assets/identity/favicon-mz.png" />
   <meta name="theme-color" content="#fffbf3" media="(prefers-color-scheme: light)" data-site-theme-color="light" />
   <meta name="theme-color" content="#004047" media="(prefers-color-scheme: dark)" data-site-theme-color="dark" />
   <link rel="stylesheet" href="shared/site-tokens.css?v=20260822-1" />
-  <link rel="stylesheet" href="shared/profile.css?v=20261230-2" />
-  <script src="shared/site-preferences.js?v=20260728-1"></script>
+  <link rel="stylesheet" href="shared/profile.css?v=20270101-1" />
+  <script src="shared/site-preferences.js?v=20270101-1"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
+    "inLanguage": "en",
     "@id": "https://martynazwoinska.github.io/#profile",
     "url": "https://martynazwoinska.github.io/",
     "primaryImageOfPage": "https://martynazwoinska.github.io/photo.jpg",
@@ -947,7 +953,7 @@
     </clipPath>
     </defs>
   </svg>
-  <a class="skip-link" href="#main">Skip to main content</a>
+  <a data-copy="nav_skip" class="skip-link" href="#main">Skip to main content</a>
   <!-- ============ NAV ============ -->
   <header class="nav">
     <div class="wrap nav-inner">
@@ -956,16 +962,16 @@
           <img src="assets/identity/nav-monogram-coral.png" width="2048" height="2048" alt="" draggable="false" />
         </span>
       </a>
-      <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#beyond-research" class="nav-beyond" aria-label="Beyond Research">Beyond Research</a>
+      <nav class="nav-links" data-copy-aria-label="nav_primary" id="primaryNav" aria-label="Primary navigation">
+        <a data-copy="nav_about" href="#about">About</a>
+        <a data-copy="nav_research" href="#research">Research</a>
+        <a href="#beyond-research" class="nav-beyond" data-copy="nav_beyond" data-copy-aria-label="nav_beyond" aria-label="Beyond Research">Beyond Research</a>
         <a href="feed/" lang="en">The Feed</a>
-        <a href="#contact">Contact</a>
+        <a data-copy="nav_contact" href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
-        <span class="language-switcher" role="group" aria-label="Choose language">
-          <button class="lang-btn" type="button" data-language="en" aria-label="English" aria-pressed="true" title="English">
+        <span class="language-switcher" data-copy-aria-label="nav_choose" role="group" aria-label="Choose language">
+          <a class="lang-btn" data-language="en" href="./" hreflang="en" lang="en" aria-label="English" aria-current="true" title="English">
             <svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
               <rect width="60" height="30" fill="#012169"/>
               <path d="M0 0 60 30M60 0 0 30" stroke="#fff" stroke-width="6"/>
@@ -973,22 +979,22 @@
               <path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/>
               <path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/>
             </svg>
-          </button>
-          <button class="lang-btn" type="button" data-language="sv" aria-label="Svenska" aria-pressed="false" title="Svenska">
+          </a>
+          <a class="lang-btn" data-language="sv" href="./sv/" hreflang="sv" lang="sv" aria-label="Svenska" title="Svenska">
             <svg viewBox="0 0 16 10" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
               <rect width="16" height="10" fill="#006aa7"/>
               <path d="M5 0v10M0 5h16" stroke="#fecc02" stroke-width="2"/>
             </svg>
-          </button>
-          <button class="lang-btn" type="button" data-language="pl" aria-label="Polski" aria-pressed="false" title="Polski">
+          </a>
+          <a class="lang-btn" data-language="pl" href="./pl/" hreflang="pl" lang="pl" aria-label="Polski" title="Polski">
             <svg viewBox="0 0 16 10" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
               <rect width="16" height="5" fill="#fff"/>
               <rect y="5" width="16" height="5" fill="#dc143c"/>
             </svg>
-          </button>
+          </a>
         </span>
-        <span class="theme-wrap"><button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></button></span>
-        <button class="nav-menu-btn" id="navMenuToggle" type="button" aria-expanded="false" aria-controls="primaryNav"><span class="nav-menu-icon" aria-hidden="true"></span><span class="nav-menu-label">Menu</span></button>
+        <span class="theme-wrap"><button class="theme-btn" id="themeToggle" type="button" data-copy-aria-label="nav_dark" data-copy-title="nav_dark" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></button></span>
+        <button class="nav-menu-btn" id="navMenuToggle" type="button" aria-expanded="false" aria-controls="primaryNav"><span class="nav-menu-icon" aria-hidden="true"></span><span data-copy="nav_menu" class="nav-menu-label">Menu</span></button>
       </div>
     </div>
   </header>
@@ -1006,8 +1012,8 @@
     <div class="hero-grid">
       <div class="hero-copy">
         <h1 class="hero-name"><span class="hero-name-line">Martyna</span> <span class="hero-name-line">Katarzyna</span> <span class="hero-name-line">Zwoińska</span></h1>
-        <p class="hero-role"><span class="hero-role-title">Data Steward</span>, <span class="hero-role-organization">Karolinska Institutet</span></p>
-        <p class="hero-expertise"><span class="hero-expertise-line">Evolutionary biology, genomics,</span> <span class="hero-expertise-line">data analysis and applied AI</span></p>
+        <p class="hero-role"><span data-copy="hero_role_title" class="hero-role-title">Data Steward</span>, <span data-copy="hero_role_organization" class="hero-role-organization">Karolinska Institutet</span></p>
+        <p data-copy="hero_expertise" class="hero-expertise"><span class="hero-expertise-line">Evolutionary biology, genomics,</span> <span class="hero-expertise-line">data analysis and applied AI</span></p>
       </div>
       <div class="avatar" role="img" aria-label="Martyna K. Zwoińska">
         <span class="avatar-mono" aria-hidden="true">MZ</span>
@@ -1024,8 +1030,8 @@
 
   <!-- ============ ABOUT ============ -->
   <section id="about" class="wrap about">
-    <h2>About</h2>
-    <p>
+    <h2 data-copy="about_title">About</h2>
+    <p data-copy="about_intro">
       I am a Data Steward at Karolinska Institutet with a background in evolutionary biology,
       experimental research, genomics and data analysis. My research experience has given me first-hand
       insight into how scientific data are generated, analysed and shared. I am also interested in the
@@ -1036,28 +1042,28 @@
   <!-- ============ RESEARCH ============ -->
   <section id="research" class="wrap about">
     <svg class="single-loop" aria-hidden="true" focusable="false" viewBox="0 0 120 24"><defs><linearGradient id="gentle-gold" x1="0%" x2="100%"><stop stop-color="currentColor" stop-opacity=".72"/><stop offset=".45" stop-color="currentColor"/><stop offset=".55" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity=".72"/></linearGradient></defs><path id="section-loop" fill="none" stroke="url(#gentle-gold)" stroke-width="1.15" d="M0 16 C27 16 46 20 60 12 C75 3 62 -3 55 9 C49.75 18 76 16 120 16"/></svg>
-    <h2>Research background</h2>
-    <p>
+    <h2 data-copy="research_title">Research background</h2>
+    <p data-copy="research_intro">
       Over the years, I have worked on a wide range of topics in evolutionary biology.
       The areas below reflect the breadth of my research background.
     </p>
-    <ul class="interest-list" aria-label="Research interest areas">
-      <li>Life-history evolution</li>
-      <li>Ageing &amp; senescence</li>
-      <li>Phenotypic plasticity</li>
-      <li>Parental &amp; transgenerational effects</li>
-      <li>Sexual selection &amp; conflict</li>
-      <li>Evolutionary genetics &amp; genomics</li>
+    <ul data-copy-aria-label="interests_label" class="interest-list" aria-label="Research background areas">
+      <li data-copy="interest_1">Life-history evolution</li>
+      <li data-copy="interest_2">Ageing &amp; senescence</li>
+      <li data-copy="interest_3">Phenotypic plasticity</li>
+      <li data-copy="interest_4">Parental &amp; transgenerational effects</li>
+      <li data-copy="interest_5">Sexual selection &amp; conflict</li>
+      <li data-copy="interest_6">Evolutionary genetics &amp; genomics</li>
     </ul>
   </section>
 
   <!-- ============ SELECTED RESEARCH PROJECTS ============ -->
   <section id="project" class="wrap research-subsection">
-    <h2 class="sr-only">Selected research projects</h2>
+    <h2 data-copy="current_title" class="sr-only">Selected research projects</h2>
     <div class="project">
       <div class="project-text">
-        <h3>Adaptive response modes under environmental variability</h3>
-        <p>
+        <h3 data-copy="project_1_title">Adaptive response modes under environmental variability</h3>
+        <p data-copy="project_1_body">
           In an ongoing project I ask how reproductive mode, especially selfing versus outcrossing,
           changes the adaptive responses populations evolve when the environment changes in different
           ways. My ambition is to combine empirical research
@@ -1065,14 +1071,14 @@
         </p>
       </div>
       <figure>
-        <a href="response-modes.png?v=20260710-4" target="_blank" rel="noopener"><img src="response-modes.png?v=20260710-4" width="1230" height="953" loading="lazy" decoding="async" alt="Adaptive response modes across cue reliability and between-generation environmental variability: reversible plasticity, developmental plasticity, bet-hedging, and continuous genetic adaptation" /><span class="figure-enlarge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5M4 4l6 6m10-6-6 6M4 20l6-6m10 6-6-6"/></svg><span class="figure-enlarge-label">Enlarge figure</span></span></a>
-        <figcaption>Adaptive response modes across cue reliability and environmental variability. Modified from Botero et al. (2015), <em>PNAS</em>.</figcaption>
+        <a href="response-modes.png?v=20260710-4" target="_blank" rel="noopener"><img data-copy-alt="project_1_alt" src="response-modes.png?v=20260710-4" width="1230" height="953" loading="lazy" decoding="async" alt="Adaptive response modes across cue reliability and between-generation environmental variability: reversible plasticity, developmental plasticity, bet-hedging, and continuous genetic adaptation" /><span class="figure-enlarge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5M4 4l6 6m10-6-6 6M4 20l6-6m10 6-6-6"/></svg><span data-copy="figure_enlarge" class="figure-enlarge-label">Enlarge figure</span></span></a>
+        <figcaption data-copy="project_1_caption">Adaptive response modes across cue reliability and environmental variability. Modified from Botero et al. (2015), <em>PNAS</em>.</figcaption>
       </figure>
     </div>
     <div class="project">
       <div class="project-text">
-        <h3>Learning and cognition</h3>
-        <p>
+        <h3 data-copy="project_2_title">Learning and cognition</h3>
+        <p data-copy="project_2_body">
           While it may not seem obvious, nematode worms from the genus <em>Caenorhabditis</em> can
           learn and form memories, and they do so with only 300 to 400 neurons. This interest began
           during my PhD under the supervision of Alexei A. Maklakov and became a recurring thread in
@@ -1083,16 +1089,16 @@
       </div>
       <figure>
         <a href="assets/research/caenorhabditis-learning.svg" target="_blank" rel="noopener">
-          <img src="assets/research/caenorhabditis-learning.svg" width="1440" height="1472" loading="lazy" decoding="async"
+          <img data-copy-alt="project_2_alt" src="assets/research/caenorhabditis-learning.svg" width="1440" height="1472" loading="lazy" decoding="async"
               alt="The forms of learning documented in Caenorhabditis nematodes: habituation and sensitization, gustatory, olfactory, thermosensory and maze learning, and imprinting and transgenerational learning" />
-        <span class="figure-enlarge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5M4 4l6 6m10-6-6 6M4 20l6-6m10 6-6-6"/></svg><span class="figure-enlarge-label">Enlarge figure</span></span></a>
-        <figcaption>The many forms of learning documented in <em>Caenorhabditis</em> nematodes.</figcaption>
+        <span class="figure-enlarge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5M4 4l6 6m10-6-6 6M4 20l6-6m10 6-6-6"/></svg><span data-copy="figure_enlarge" class="figure-enlarge-label">Enlarge figure</span></span></a>
+        <figcaption data-copy="project_2_caption">The many forms of learning documented in <em>Caenorhabditis</em> nematodes.</figcaption>
       </figure>
     </div>
     <div class="project">
       <div class="project-text">
-        <h3>Sexually antagonistic selection</h3>
-        <p>
+        <h3 data-copy="project_3_title">Sexually antagonistic selection</h3>
+        <p data-copy="project_3_body">
           Working with Elina Immonen’s group, I investigated the conditions under which sexually
           antagonistic selection could preserve genetic variation and thereby generate balancing
           selection. This work addressed a broader gap in our understanding. We still know relatively
@@ -1102,7 +1108,7 @@
       </div>
       <figure>
         <a href="seed-beetles-palette.png" target="_blank" rel="noopener">
-            <img
+            <img data-copy-alt="project_3_alt"
               src="seed-beetles-palette.png"
               width="1254"
               height="1254"
@@ -1110,22 +1116,22 @@
               decoding="async"
               alt="Directions of experimental selection on male and female body mass in Callosobruchus seed beetles: small males, large males, large females, and sexually antagonistic selection"
             />
-        <span class="figure-enlarge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5M4 4l6 6m10-6-6 6M4 20l6-6m10 6-6-6"/></svg><span class="figure-enlarge-label">Enlarge figure</span></span></a>
-        <figcaption>Directions of experimental selection on male and female body mass in <em>Callosobruchus</em> seed beetles.</figcaption>
+        <span class="figure-enlarge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5M4 4l6 6m10-6-6 6M4 20l6-6m10 6-6-6"/></svg><span data-copy="figure_enlarge" class="figure-enlarge-label">Enlarge figure</span></span></a>
+        <figcaption data-copy="project_3_caption">Directions of experimental selection on male and female body mass in <em>Callosobruchus</em> seed beetles.</figcaption>
       </figure>
     </div>
   </section>
 
   <!-- ============ PUBLICATIONS ============ -->
   <section id="publications" class="wrap research-subsection">
-    <h2>Publications &amp; preprints</h2>
+    <h2 data-copy="publications_title">Publications &amp; preprints</h2>
 
     <div class="pub-list">
       <div class="pub">
       <div class="year">2026</div>
       <div class="body">
         <a class="title" href="https://doi.org/10.64898/2026.04.10.717426" target="_blank" rel="noopener">Transgenerational pathogen defence extends beyond behavioural avoidance</a>
-        <div class="meta"><strong>Zwoińska M. K.</strong>, Widjaja A. N., Akgül A. D., Altan A. S., Aydın D., Çukurbağlı D., Duxbury E. M., Harris I., Maklakov A. A., Renhuldt N. T., Venkataramani A. G., Lind M. I., Chen H.-y. <span class="journal-details"><span class="venue">bioRxiv</span><span class="status">Preprint</span></span></div>
+        <div class="meta"><strong>Zwoińska M. K.</strong>, Widjaja A. N., Akgül A. D., Altan A. S., Aydın D., Çukurbağlı D., Duxbury E. M., Harris I., Maklakov A. A., Renhuldt N. T., Venkataramani A. G., Lind M. I., Chen H.-y. <span class="journal-details"><span class="venue">bioRxiv</span><span data-copy="preprint" class="status">Preprint</span></span></div>
       </div>
     </div>
 
@@ -1133,7 +1139,7 @@
       <div class="year">2026</div>
       <div class="body">
         <a class="title" href="https://www.biorxiv.org/content/10.64898/2026.02.04.703537v1" target="_blank" rel="noopener">From constraint to opportunity: Relaxing sexual antagonism reveals adaptive potential maintained by balancing selection</a>
-        <div class="meta"><strong>Zwoińska M. K.</strong>, Wiberg R. A. W., Trabert M., Kaufmann P., Immonen E. <span class="journal-details"><span class="venue">bioRxiv</span><span class="status">Preprint</span></span></div>
+        <div class="meta"><strong>Zwoińska M. K.</strong>, Wiberg R. A. W., Trabert M., Kaufmann P., Immonen E. <span class="journal-details"><span class="venue">bioRxiv</span><span data-copy="preprint" class="status">Preprint</span></span></div>
       </div>
     </div>
 
@@ -1174,8 +1180,8 @@
     <div class="publication-actions">
     <details class="pub-archive">
       <summary>
-        <span class="pub-toggle__show">Show earlier publications</span>
-        <span class="pub-toggle__hide">Show fewer publications</span>
+        <span data-copy="publications_show_earlier" class="pub-toggle__show">Show earlier publications</span>
+        <span data-copy="publications_show_fewer" class="pub-toggle__hide">Show fewer publications</span>
       </summary>
 
     <div class="pub">
@@ -1197,7 +1203,7 @@
     <div class="pub leave">
       <div class="year">2020–21</div>
       <div class="body">
-        <span class="label">Parental leave (full- and part-time)</span>
+        <span data-copy="parental_leave" class="label">Parental leave (full- and part-time)</span>
       </div>
     </div>
 
@@ -1244,7 +1250,7 @@
     <div class="pub leave">
       <div class="year">2016–17</div>
       <div class="body">
-        <span class="label">Parental leave (full- and part-time)</span>
+        <span data-copy="parental_leave" class="label">Parental leave (full- and part-time)</span>
       </div>
     </div>
 
@@ -1284,10 +1290,10 @@
 
     <div class="links">
       <a class="pill" href="https://scholar.google.com/citations?user=zSDpBNoAAAAJ&hl=en" target="_blank" rel="noopener">
-        <span class="publication-action-label">All publications on Google Scholar</span>
+        <span data-copy="all_publications" class="publication-action-label">All publications on Google Scholar</span>
       </a>
       <a class="pill" href="https://orcid.org/0000-0003-3356-7284" target="_blank" rel="noopener">
-        <span class="publication-action-label">ORCID record</span>
+        <span data-copy="orcid_record" class="publication-action-label">ORCID record</span>
       </a>
     </div>
     </div>
@@ -1295,41 +1301,41 @@
 
   <!-- ============ COLLABORATORS ============ -->
   <section id="collaborators" class="wrap research-subsection">
-    <h2>Collaborators</h2>
+    <h2 data-copy="collaborators_title">Collaborators</h2>
     <ul class="folio-list collaborator-list">
       <li class="folio-entry">
         <div class="cname"><a href="https://www.martinlind.org/" target="_blank" rel="noopener">Martin I. Lind</a></div>
         <div class="cinst">Halmstad University</div>
-        <div class="cdesc">Ageing, plasticity, and transgenerational effects.</div>
+        <div data-copy="collaborator_1" class="cdesc">Ageing, plasticity, and transgenerational effects.</div>
       </li>
       <li class="folio-entry">
         <div class="cname"><a href="https://alexeimaklakov.com/" target="_blank" rel="noopener">Alexei A. Maklakov</a></div>
         <div class="cinst">University of East Anglia</div>
-        <div class="cdesc">Evolutionary biology &amp; biogerontology. Ageing and life-history evolution.</div>
+        <div data-copy="collaborator_2" class="cdesc">Evolutionary biology &amp; biogerontology. Ageing and life-history evolution.</div>
       </li>
       <li class="folio-entry">
         <div class="cname"><a href="https://portal.research.lu.se/en/persons/hwei-yen-chen/" target="_blank" rel="noopener">Hwei-yen Chen</a></div>
         <div class="cinst">Lund University</div>
-        <div class="cdesc">RNA interference, transgenerational effects, and ageing.</div>
+        <div data-copy="collaborator_3" class="cdesc">RNA interference, transgenerational effects, and ageing.</div>
       </li>
       <li class="folio-entry">
         <div class="cname"><a href="https://immonenelina.wordpress.com/" target="_blank" rel="noopener">Elina Immonen</a></div>
         <div class="cinst">Uppsala University</div>
-        <div class="cdesc">Sexual antagonism, balancing selection, and sex-biased gene expression.</div>
+        <div data-copy="collaborator_4" class="cdesc">Sexual antagonism, balancing selection, and sex-biased gene expression.</div>
       </li>
     </ul>
     <div id="students" class="students-subsection">
-      <h3>Students</h3>
+      <h3 data-copy="students_title">Students</h3>
       <ul class="folio-list student-list">
         <li class="folio-entry">
           <div class="cname">Adithya Ganesh Venkataramani</div>
           <div class="cinst">MSc Uppsala University</div>
-          <div class="cdesc">Defended June 2025</div>
+          <div data-copy="student_1" class="cdesc">Defended June 2025</div>
         </li>
         <li class="folio-entry">
           <div class="cname">Gaurav Shobinath</div>
           <div class="cinst">MSc Uppsala University</div>
-          <div class="cdesc">Defended June 2026</div>
+          <div data-copy="student_2" class="cdesc">Defended June 2026</div>
         </li>
       </ul>
     </div>
@@ -1338,13 +1344,13 @@
   <!-- ============ BEYOND RESEARCH ============ -->
   <section id="beyond-research" class="wrap">
     <svg class="single-loop" aria-hidden="true" focusable="false" viewBox="0 0 120 24"><use href="#section-loop" /></svg>
-    <h2>Beyond Research</h2>
+    <h2 data-copy="beyond_title">Beyond Research</h2>
     <a class="feed-panel" id="feedCardLink" href="feed/" aria-labelledby="feed-action feed-title" aria-describedby="feed-summary">
       <div class="feed-panel__copy">
         <h3 id="feed-title" lang="en">The Feed</h3>
-        <p id="feed-summary">What I’ve been up to and what’s caught my attention.</p>
+        <p data-copy="feed_description" id="feed-summary">What I’ve been up to and what’s caught my attention.</p>
       </div>
-      <span class="feed-panel__action" id="feed-action">Open <span aria-hidden="true">→</span></span>
+      <span data-copy="feed_action" class="feed-panel__action" id="feed-action">Open <span aria-hidden="true">→</span></span>
       <span class="feed-panel__art" aria-hidden="true">
         <img src="assets/hero/inheritance-pattern.svg" alt="" width="1254" height="1254" loading="lazy" decoding="async" />
       </span>
@@ -1352,12 +1358,12 @@
     <div class="beyond-grid">
       <article class="beyond-card beyond-card--game">
         <div class="beyond-card__copy">
-          <h3>The Game of Worms</h3>
-          <p>A browser game inspired by nematode biology, with creative input from my children.</p>
+          <h3 data-copy="game_title">The Game of Worms</h3>
+          <p data-copy="game_description">A browser game inspired by nematode biology, with creative input from my children.</p>
         </div>
-        <a class="beyond-card__link" id="gameCardLink" href="game-of-worms/index.html" aria-label="Play The Game of Worms"><span class="sr-only">Play The Game of Worms</span></a>
+        <a data-copy-aria-label="game_card_label" class="beyond-card__link" id="gameCardLink" href="game-of-worms/index.html" aria-label="Play The Game of Worms"><span class="sr-only">Play The Game of Worms</span></a>
         <div class="n2-preview-wrap">
-          <button class="n2-preview-control" id="homeWorms" type="button" aria-label="Make the Bristol N2 worms wriggle" aria-describedby="homeWormStatus">
+          <button data-copy-aria-label="home_worms_label" class="n2-preview-control" id="homeWorms" type="button" aria-label="Make the Bristol N2 worms wriggle" aria-describedby="homeWormStatus">
             <span class="n2-preview" aria-hidden="true">
           <svg viewBox="50 0 320 320" focusable="false">
             <defs>
@@ -1407,34 +1413,34 @@
           </button>
           <span class="sr-only" id="homeWormStatus" aria-live="polite"></span>
         </div>
-        <span class="beyond-action">Play <span aria-hidden="true">→</span></span>
+        <span data-copy="game_action" class="beyond-action">Play <span aria-hidden="true">→</span></span>
       </article>
       <article class="beyond-card beyond-card--cabinet">
         <div class="beyond-card__copy">
-          <h3>The Cabinet of Curiosities</h3>
-          <p>Craft chocolate became another subject I got really into!</p>
+          <h3 data-copy="cabinet_title">The Cabinet of Curiosities</h3>
+          <p data-copy="cabinet_description">Craft chocolate became another subject I got really into!</p>
         </div>
-        <a class="beyond-card__link" id="cabinetCardLink" href="cabinet-of-curiosities/index.html" aria-label="Explore The Cabinet of Curiosities"><span class="sr-only">Explore The Cabinet of Curiosities</span></a>
+        <a data-copy-aria-label="cabinet_card_label" class="beyond-card__link" id="cabinetCardLink" href="cabinet-of-curiosities/index.html" aria-label="Explore The Cabinet of Curiosities"><span class="sr-only">Explore The Cabinet of Curiosities</span></a>
         <div class="flavour-wheel-wrap">
-          <button class="flavour-wheel-control" id="homeWheel" type="button" aria-label="Flavour wheel">
+          <button data-copy-aria-label="home_wheel_label" class="flavour-wheel-control" id="homeWheel" type="button" aria-label="Flavour wheel">
             <span class="flavour-wheel-marker" aria-hidden="true">▼</span>
             <img src="cabinet-of-curiosities/assets/cacao-of-excellence-flavour-wheel.png" loading="lazy" decoding="async" alt="" />
           </button>
-          <a class="flavour-wheel-source" id="homeWheelCredit" href="https://www.cacaoofexcellence.org/fileadmin/Websites/CocoaOfExcellence/CoEx-2023/CoEx_flavour_wheel_A4_EN-19Aug21.pdf" target="_blank" rel="noopener" aria-label="Flavour wheel source, CC BY-NC 4.0">CC BY-NC 4.0</a>
+          <a data-copy-aria-label="home_wheel_source_label" class="flavour-wheel-source" id="homeWheelCredit" href="https://www.cacaoofexcellence.org/fileadmin/Websites/CocoaOfExcellence/CoEx-2023/CoEx_flavour_wheel_A4_EN-19Aug21.pdf" target="_blank" rel="noopener" aria-label="Flavour wheel source, CC BY-NC 4.0">CC BY-NC 4.0</a>
           <span class="sr-only" id="homeWheelStatus" aria-live="polite"></span>
         </div>
-        <span class="beyond-action">Explore <span aria-hidden="true">→</span></span>
+        <span data-copy="cabinet_action" class="beyond-action">Explore <span aria-hidden="true">→</span></span>
       </article>
     </div>
   </section>
 
   <!-- ============ CONTACT ============ -->
   <section id="contact" class="wrap">
-    <h2>Contact</h2>
+    <h2 data-copy="contact_title">Contact</h2>
     <div class="contact-box">
       <figure class="contact-place-pair">
         <button class="contact-place-frame contact-place-frame--uppsala" type="button" aria-labelledby="contactUppsalaName" aria-controls="contactUppsalaLabel" aria-expanded="false">
-          <img
+          <img data-copy-alt="contact_alt"
             class="contact-place-image contact-place-image--uppsala"
             src="uppsala-contact.png"
             width="410"
@@ -1445,7 +1451,7 @@
           />
         </button>
         <button class="contact-place-frame contact-place-frame--karolinska" type="button" aria-labelledby="contactAulaName" aria-controls="contactPhotoCredit" aria-expanded="false">
-          <img
+          <img data-copy-alt="contact_ki_alt"
             class="contact-place-image contact-place-image--karolinska"
             src="assets/contact/source/aula-medica-holger-ellgaard-2019-original.jpg"
             width="4730"
@@ -1458,12 +1464,12 @@
         <figcaption>
           <div class="contact-place-credit contact-place-credit--uppsala" id="contactUppsalaLabel" hidden>
             <div class="contact-credit-content">
-              <span class="contact-place-name" id="contactUppsalaName">Uppsala Cathedral</span>
+              <span data-copy="contact_uppsala_name" class="contact-place-name" id="contactUppsalaName">Uppsala Cathedral</span>
             </div>
           </div>
           <div class="contact-place-credit" id="contactPhotoCredit" hidden>
             <div class="contact-credit-content">
-              <span class="contact-place-name" id="contactAulaName">Aula Medica, Karolinska Institutet</span>
+              <span data-copy="contact_aula_name" class="contact-place-name" id="contactAulaName">Aula Medica, Karolinska Institutet</span>
               <span class="contact-photo-attribution">
                 <a href="https://github.com/martynazwoinska/martynazwoinska.github.io/blob/main/assets/contact/aula-medica-holger-ellgaard-SOURCE.md" target="_blank" rel="noopener">Holger Ellgaard</a>,
                 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">CC BY-SA 4.0</a>
@@ -1472,7 +1478,7 @@
           </div>
         </figcaption>
       </figure>
-      <p class="contact-address">
+      <p data-copy="contact_address" class="contact-address">
         Karolinska Institutet<br />
         University Library (KIB)<br />
         Berzelius väg 7B<br />
@@ -1480,15 +1486,15 @@
       </p>
       <div class="links">
         <div class="contact-institution-links">
-          <a class="pill contact-profile contact-profile--ki" href="https://ki.se/en/people/martyna-zwoinska" target="_blank" rel="noopener">
+          <a data-copy-href="contact_ki_href" class="pill contact-profile contact-profile--ki" href="https://ki.se/en/people/martyna-zwoinska" target="_blank" rel="noopener">
             <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 9 9-5 9 5M5 10h14M7 10v7M11 10v7M15 10v7M19 10v7M4 18h16M3 21h18" /></svg>
-            <span class="contact-ki-profile-label">Karolinska Institutet profile</span>
+            <span data-copy="contact_ki_profile" class="contact-ki-profile-label">Karolinska Institutet profile</span>
           </a>
         </div>
         <div class="contact-social-row">
           <button class="pill contact-copy" type="button" data-email-kind="general" data-copy-label-key="contact_email">
             <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>
-            <span class="contact-copy-label">Email</span>
+            <span data-copy="contact_email" class="contact-copy-label">Email</span>
           </button>
           <noscript>
             <a class="pill" href="mailto:martyna.zwoinska&#64;ki.se">
@@ -1533,11 +1539,11 @@
         <h2 class="research-figure-dialog__title" id="researchFigureTitle"></h2>
         <a id="figureNewTab" class="research-figure-dialog__control" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5M13 4h7v7M20 4 10 14"/></svg>
-          <span class="sr-only">Open figure in a new tab</span>
+          <span data-copy="figure_tab" class="sr-only">Open figure in a new tab</span>
         </a>
         <button type="button" id="researchFigureClose" class="research-figure-dialog__control">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-          <span class="sr-only figure-close-label">Close</span>
+          <span data-copy="figure_close" class="sr-only figure-close-label">Close</span>
         </button>
       </div>
       <figure>
@@ -1549,13 +1555,13 @@
 
   <footer>
     <div class="wrap">
-      © <span id="year"></span> <span id="footerAffiliation">Martyna Katarzyna Zwoińska</span>
+      © <span id="year"></span> <span data-copy="footer_affiliation" id="footerAffiliation">Martyna Katarzyna Zwoińska</span>
     </div>
     <svg class="footer-trace" aria-hidden="true" focusable="false"><path /></svg>
   </footer>
 
-  <script src="shared/profile.js?v=20261230"></script>
-  <script src="home-i18n.js?v=20261230-2"></script>
-  <script src="home-core.js?v=20261230-3"></script>
+  <script src="shared/profile.js?v=20270101-1"></script>
+  <script src="home-i18n.js?v=20270101-1"></script>
+  <script src="home-core.js?v=20270101-1"></script>
 </body>
 </html>

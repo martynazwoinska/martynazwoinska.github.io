@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="sv" data-site-preferences="theme language" data-language-urls>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Feed | Martyna Zwoińska</title>
+  <meta name="description" content="Vad jag har haft för mig och vad som fångat mitt intresse." />
+  <meta property="og:description" content="Vad jag har haft för mig och vad som fångat mitt intresse." />
+  <link rel="canonical" href="https://martynazwoinska.github.io/sv/feed/" />
+  <link rel="alternate" hreflang="en" title="What I’ve been up to and what’s caught my attention." href="https://martynazwoinska.github.io/feed/" />
+  <link rel="alternate" hreflang="sv" title="Vad jag har haft för mig och vad som fångat mitt intresse." href="https://martynazwoinska.github.io/sv/feed/" />
+  <link rel="alternate" hreflang="pl" title="O tym, co u mnie i co mnie ostatnio zaciekawiło." href="https://martynazwoinska.github.io/pl/feed/" />
+  <link rel="alternate" hreflang="x-default" href="https://martynazwoinska.github.io/feed/" />
+  <meta property="og:locale" content="sv_SE" />
+  <meta property="og:url" content="https://martynazwoinska.github.io/sv/feed/" />
+  <meta property="og:site_name" content="Martyna Zwoińska" />
+  <meta property="og:title" content="The Feed | Martyna Zwoińska" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://martynazwoinska.github.io/assets/hero/inheritance-pattern.png" />
+  <meta property="og:image:width" content="1254" />
+  <meta property="og:image:height" content="1254" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/identity/favicon-mz.png" />
+  <link rel="apple-touch-icon" href="/assets/identity/favicon-mz.png" />
+  <meta name="theme-color" content="#fffbf3" media="(prefers-color-scheme: light)" data-site-theme-color="light" />
+  <meta name="theme-color" content="#004047" media="(prefers-color-scheme: dark)" data-site-theme-color="dark" />
+  <link rel="stylesheet" href="../../shared/site-tokens.css?v=20260822-1" />
+  <link rel="stylesheet" href="../../shared/profile.css?v=20270101-1" />
+  <script src="../../shared/site-preferences.js?v=20270101-1"></script>
+  <style>
+    body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+    main { flex: 1; padding-bottom: clamp(44px, 6vw, 84px); }
+    .feed-heading { position: relative; isolation: isolate; }
+    .feed-heading .wrap { display: grid; align-content: center; min-height: clamp(190px, 19vw, 252px); padding-block: 22px; }
+    h1 { font-size: clamp(3.35rem, 7vw, 6.2rem); margin: 0 0 12px; line-height: 1; letter-spacing: -.035em; }
+    .byline { display: inline-flex; align-items: center; min-height: 44px; width: fit-content; font-size: clamp(1rem, 1.65vw, 1.29rem); }
+    @media (max-width: 620px) {
+      .feed-heading { --band: clamp(83px, 25vw, 132px); }
+      .feed-heading .wrap { min-height: auto; padding-block: calc(var(--band) + 22px) 0; }
+      h1 { font-size: clamp(3.6rem, 15vw, 5rem); margin-bottom: 5px; }
+      .byline { font-size: 1.125rem; }
+    }
+
+    article.wrap { margin-top: clamp(22px, 2.4vw, 36px); scroll-margin-top: 104px; overflow-wrap: anywhere; }
+    article.wrap + article.wrap { border-top: 1px solid var(--site-border); padding-top: clamp(26px, 3.2vw, 48px); }
+    article blockquote { margin: 1.1em 0; padding-inline-start: clamp(16px, 2vw, 28px); border-inline-start: 2px solid var(--site-brand-gold); }
+    article blockquote p { margin: 0; }
+    .post-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 26px; margin-bottom: 20px; }
+    article h2 { font-family: var(--site-font-serif); font-weight: 400; -webkit-text-stroke: 0; }
+    h2 { margin: 0; font-size: clamp(1.95rem, 3.5vw, 2.8rem); letter-spacing: -.025em; text-wrap: balance; }
+    time { color: var(--site-text-soft); font-size: .94rem; }
+    article a { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+    article h2 a { color: inherit; text-decoration: none; }
+    article h2 a:hover { text-decoration: underline; }
+    article a:hover { color: var(--site-brand-berry); }
+    p { margin: 0 0 .85em; text-wrap: pretty; }
+    @media (min-width: 760px) {
+      .aside { display: inline-block; max-width: 100%; }
+    }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 26px 0 10px; background: var(--site-text); }
+    video:fullscreen { background: #000; }
+    @media (max-width: 500px) {
+      video:not(:fullscreen)::cue { font-size: 12px; }
+    }
+    video:focus-visible { outline: 2px solid var(--site-focus); outline-offset: 3px; }
+    @media (max-width: 620px) {
+      article.wrap { margin-top: 24px; }
+      .post-heading { display: block; margin-bottom: 14px; }
+      time { display: block; margin-top: 6px; }
+      video { margin-top: 20px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+    <defs><filter id="light-mz" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+      <feColorMatrix result="ink" in="SourceGraphic" type="matrix" values="0.0247379 -1.5010602 0.0000000 0.0000000 1.3767367 -0.7494994 -0.0035929 0.0000000 0.0000000 0.9852155 -0.7798916 0.1262811 0.0000000 0.0000000 0.9212471 0.0000000 0.0000000 0.0000000 1.0000000 0.0000000"/>
+      <feFlood flood-color="#004047" result="base"/>
+      <feBlend in="SourceGraphic" in2="base" mode="difference"/>
+      <feColorMatrix result="shape" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  32 0 0 0 -.15"/>
+      <feComposite in="ink" in2="shape" operator="in"/>
+    </filter></defs>
+  </svg>
+  <a data-copy="nav_skip" class="skip-link" href="#main">Hoppa till huvudinnehållet</a>
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="nav-monogram" href="../" aria-label="Martyna Katarzyna Zwoińska">
+        <span class="nav-monogram__mark" aria-hidden="true">
+          <img src="/assets/identity/nav-monogram-coral.png" width="2048" height="2048" alt="" draggable="false" />
+        </span>
+      </a>
+      <nav class="nav-links" data-copy-aria-label="nav_primary" id="primaryNav" aria-label="Huvudnavigering">
+        <a data-copy="nav_about" href="../#about">Om mig</a>
+        <a data-copy="nav_research" href="../#research">Forskning</a>
+        <a href="../#beyond-research" class="nav-beyond" data-copy="nav_beyond" data-copy-aria-label="nav_beyond" aria-label="Utanför forskningen">Utanför forskningen</a>
+        <a href="#top" aria-current="page" lang="en">The Feed</a>
+        <a data-copy="nav_contact" href="../#contact">Kontakt</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="language-switcher" data-copy-aria-label="nav_choose" role="group" aria-label="Välj språk">
+          <a class="lang-btn" data-language="en" href="../../feed/" hreflang="en" lang="en" aria-label="English" title="English">
+            <svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <rect width="60" height="30" fill="#012169"/>
+              <path d="M0 0 60 30M60 0 0 30" stroke="#fff" stroke-width="6"/>
+              <path d="M0 0 60 30M60 0 0 30" stroke="#c8102e" stroke-width="3.5"/>
+              <path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/>
+              <path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/>
+            </svg>
+          </a>
+          <a class="lang-btn" data-language="sv" href="../../sv/feed/" hreflang="sv" lang="sv" aria-current="true" aria-label="Svenska" title="Svenska">
+            <svg viewBox="0 0 16 10" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <rect width="16" height="10" fill="#006aa7"/>
+              <path d="M5 0v10M0 5h16" stroke="#fecc02" stroke-width="2"/>
+            </svg>
+          </a>
+          <a class="lang-btn" data-language="pl" href="../../pl/feed/" hreflang="pl" lang="pl" aria-label="Polski" title="Polski">
+            <svg viewBox="0 0 16 10" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <rect width="16" height="5" fill="#fff"/>
+              <rect y="5" width="16" height="5" fill="#dc143c"/>
+            </svg>
+          </a>
+        </span>
+        <span class="theme-wrap"><button class="theme-btn" id="themeToggle" type="button" data-copy-aria-label="nav_dark" data-copy-title="nav_dark" aria-label="Växla till mörkt tema" aria-pressed="false" title="Växla till mörkt tema"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></button></span>
+        <button class="nav-menu-btn" id="navMenuToggle" type="button" aria-expanded="false" aria-controls="primaryNav"><span class="nav-menu-icon" aria-hidden="true"></span><span data-copy="nav_menu" class="nav-menu-label">Meny</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="feed-heading">
+      <div class="wrap">
+        <h1 lang="en">The Feed</h1>
+        <a class="byline" href="../" rel="author">Martyna Katarzyna Zwoińska</a>
+      </div>
+      <span class="feed-print" aria-hidden="true">
+        <img src="/assets/hero/inheritance-pattern.svg" alt="" width="1254" height="1254" />
+        <svg viewBox="0 0 1 1" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <clipPath id="feed-wide" clipPathUnits="objectBoundingBox">
+              <path id="feed-arc" vector-effect="non-scaling-stroke" d="M0 0 C.155 .74 .478 1.15 1.01 .816 V-.01 H0 Z"/>
+            </clipPath>
+            <clipPath id="feed-narrow" clipPathUnits="objectBoundingBox">
+              <path id="feed-wave" vector-effect="non-scaling-stroke" d="M-.01 .845 C.42 1.15 .74 .596 1.01 .94 V-.01 H-.01 Z"/>
+            </clipPath>
+          </defs>
+          <use class="wide-edge" href="#feed-arc"/>
+          <use class="narrow-edge" href="#feed-wave"/>
+        </svg>
+      </span>
+    </header>
+
+    <article class="wrap" id="a-vibe-coded-website" aria-labelledby="vibe-title">
+      <header class="post-heading">
+        <h2 id="vibe-title">
+          <a href="#a-vibe-coded-website">
+            <template data-feed-copy="en"><span class="local" lang="en">Warning: a vibe-coded website</span></template>
+            <span class="local" lang="sv">Varning för vibekodad webbplats!</span>
+            <template data-feed-copy="pl"><span class="local" lang="pl">Uwaga, tu był vibe coding!</span></template>
+          </a>
+        </h2>
+        <time datetime="2027-01-01">
+          <template data-feed-copy="en"><span class="local" lang="en">1 January 2027</span></template>
+          <span class="local" lang="sv">1 januari 2027</span>
+          <template data-feed-copy="pl"><span class="local" lang="pl">1 stycznia 2027</span></template>
+        </time>
+      </header>
+      <template data-feed-copy="en"><div class="local" lang="en">
+        <p>Yes, this is a fully vibe-coded website. The term <a href="https://simonwillison.net/2025/Feb/6/andrej-karpathy/"><em>vibe coding</em></a> was coined in February 2025 by <a href="https://karpathy.ai/">Andrej Karpathy</a>, one of the founding members of OpenAI, who has since <a href="https://techcrunch.com/2026/05/19/openai-co-founder-andrej-karpathy-joins-anthropics-pre-training-team/">joined Anthropic</a>. In my particular case, the coding agents wrote all the <a href="https://github.com/martynazwoinska/martynazwoinska.github.io">code behind this website</a>, mostly in JavaScript, followed by CSS and HTML. By the time I started working on the website in the summer of 2026, the agents had already got very good at coding, which made the whole experience almost frictionless.</p>
+        <p>ChatGPT also came up with the <a href="/assets/hero/inheritance-pattern.svg">pattern</a> you see in the header, here in The Feed and in the footer. It called it <em lang="pl">Dziedziczenie krzywizn w barwnym rytmie</em> (roughly, <em>Inherited Curves in a Rhythm of Colour</em>). The backstory? Every once in a while, I come across a prompt on the internet (often on Reddit) and decide to try it out. This time I asked ChatGPT to use everything it knew about me to create an abstract pattern that would represent my personality. Well, apparently ChatGPT thought Bézier curves were a good fit. Nice. Its explanation ended with this:</p>
+        <blockquote><p>The most personal feature, though, is that <strong>the pattern follows a recognisable logic while repeatedly finding reasons to deviate from it.</strong> That is very much how I experience working with you.</p></blockquote>
+        <p>Lucky for ChatGPT, I actually liked the pattern. Check out a short walkthrough video too!</p>
+      </div></template>
+      <div class="local" lang="sv">
+        <p>Ja, hela den här webbplatsen är vibekodad. Det var <a href="https://karpathy.ai/">Andrej Karpathy</a>, en av dem som var med och grundade OpenAI, som myntade begreppet <a href="https://simonwillison.net/2025/Feb/6/andrej-karpathy/"><em>vibe coding</em></a> i februari 2025. Sedan dess har han <a href="https://techcrunch.com/2026/05/19/openai-co-founder-andrej-karpathy-joins-anthropics-pre-training-team/">börjat på Anthropic</a>. I mitt fall skrev kodagenterna all <a href="https://github.com/martynazwoinska/martynazwoinska.github.io">kod bakom webbplatsen</a>, mest JavaScript, följt av CSS och HTML. När jag började arbeta med webbplatsen sommaren 2026 hade agenterna redan blivit så bra på att koda att det hela gick nästan friktionsfritt.</p>
+        <p>Det var också ChatGPT som tog fram <a href="/assets/hero/inheritance-pattern.svg">mönstret</a> som du ser i sidhuvudet, här i The Feed och i sidfoten. Det fick namnet <em lang="pl">Dziedziczenie krzywizn w barwnym rytmie</em> (ungefär <em>Nedärvda kurvor i en rytm av färg</em>). Hur gick det till? Då och då snubblar jag över en prompt på nätet (ofta på Reddit) och bestämmer mig för att testa den. Den här gången bad jag ChatGPT att utgå från allt det visste om mig och skapa ett abstrakt mönster som speglade min personlighet. Tydligen tyckte ChatGPT att Bézierkurvor passade bra. Fint. Så här avslutade det sin förklaring:</p>
+        <blockquote><p>Det mest personliga är ändå att <strong>mönstret följer en logik som går att känna igen, samtidigt som det hela tiden hittar anledningar att avvika från den.</strong> Det är ungefär så jag upplever vårt samarbete.</p></blockquote>
+        <p>Tur för ChatGPT att jag faktiskt gillade mönstret. Följ gärna med på en kort rundtur på webbplatsen i filmen nedan!</p>
+      </div>
+      <template data-feed-copy="pl"><div class="local" lang="pl">
+        <p>Tak, ta strona w całości powstała dzięki vibe codingowi. Określenie <a href="https://simonwillison.net/2025/Feb/6/andrej-karpathy/"><em>vibe coding</em></a> ukuł w lutym 2025 roku <a href="https://karpathy.ai/">Andrej Karpathy</a>, jeden ze współzałożycieli OpenAI, który od tamtej pory <a href="https://techcrunch.com/2026/05/19/openai-co-founder-andrej-karpathy-joins-anthropics-pre-training-team/">dołączył do zespołu Anthropic</a>. W moim przypadku agenci AI napisali cały <a href="https://github.com/martynazwoinska/martynazwoinska.github.io">kod tej strony</a>. Najwięcej jest w nim JavaScriptu, potem CSS i HTML. Kiedy latem 2026 roku zaczęłam pracować nad stroną, agenci radzili już sobie z programowaniem na tyle dobrze, że wszystko poszło niemal bez zgrzytów.</p>
+        <p>ChatGPT wymyślił też <a href="/assets/hero/inheritance-pattern.svg">wzór</a>, który widzicie w nagłówku, tutaj w The Feed i w stopce. Nazwał go <em lang="pl">Dziedziczenie krzywizn w barwnym rytmie</em>. A skąd w ogóle ten pomysł? Od czasu do czasu trafiam w internecie (często na Reddicie) na jakiś prompt i postanawiam go wypróbować. Tym razem poprosiłam ChatGPT, żeby na podstawie wszystkiego, co o mnie wie, stworzył abstrakcyjny wzór, który odzwierciedlałby moją osobowość. Najwyraźniej ChatGPT uznał, że pasują do mnie krzywe Béziera. Ładnie. Tak zakończył swoje wyjaśnienie:</p>
+        <blockquote><p>Najbardziej osobiste jest jednak to, że <strong>wzór rządzi się pewną rozpoznawalną logiką, a przy tym raz po raz znajduje powody, żeby od niej odstąpić.</strong> Mniej więcej tak mi się z Tobą pracuje.</p></blockquote>
+        <p>Całe szczęście dla ChatGPT, że wzór naprawdę mi się spodobał. Obejrzyjcie też krótki film z prezentacją strony!</p>
+      </div></template>
+      <video controls playsinline preload="metadata" width="1920" height="1080"
+             lang="en" aria-labelledby="vibe-title" poster="/feed/from-code-to-chocolate.webp" src="/feed/from-code-to-chocolate.mp4?v=16ddc886d7fb">
+        <track kind="subtitles" srclang="en" label="English" src="/feed/from-code-to-chocolate.en.vtt?v=29083a8c8921" />
+        <track kind="subtitles" srclang="sv" label="Svenska" src="/feed/from-code-to-chocolate.sv.vtt?v=000ad8133a92" />
+        <track kind="subtitles" srclang="pl" label="Polski" src="/feed/from-code-to-chocolate.pl.vtt?v=cc8e2e2875a8" />
+        <a href="/feed/from-code-to-chocolate.mp4?v=16ddc886d7fb">From code to chocolate (MP4)</a>
+      </video>
+    </article>
+
+    <article class="wrap" id="the-brightest-crayon" aria-labelledby="crayon-title">
+      <header class="post-heading">
+        <h2 id="crayon-title">
+          <a href="#the-brightest-crayon">
+            <template data-feed-copy="en"><span class="local" lang="en">The brightest crayon</span></template>
+            <span class="local" lang="sv">Den vassaste kritan i lådan</span>
+            <template data-feed-copy="pl"><span class="local" lang="pl">Najbystrzejsza kredka</span></template>
+          </a>
+        </h2>
+        <time datetime="2026-12-30">
+          <template data-feed-copy="en"><span class="local" lang="en">30 December 2026</span></template>
+          <span class="local" lang="sv">30 december 2026</span>
+          <template data-feed-copy="pl"><span class="local" lang="pl">30 grudnia 2026</span></template>
+        </time>
+      </header>
+      <template data-feed-copy="en"><div class="local" lang="en">
+        <p>I have been curious for a while about how the so-called "base model" behaves. While large language models are, at their core, sophisticated next-token predictors, there is a lot more to them. And that includes, among other things, several post-training steps intended to help the model actually respond to prompts in a way that makes sense to a human and to reduce the risk of it behaving dangerously.</p>
+        <p>So my curiosity was piqued when I saw that the OpenEuroLLM consortium had released its open-source model, <a href="https://openeurollm.eu/blog/prelude-announcement">Prelude 9B</a>, along with the model weights, training parameters and other technical details that are rarely shared in full. I found it on <a href="https://huggingface.co/openeurollm/prelude-base">Hugging Face</a> together with its fine-tuned versions. The version on the right in the video had undergone <a href="https://huggingface.co/openeurollm/prelude-9b-sft-v3">supervised fine-tuning</a> followed by <a href="https://huggingface.co/openeurollm/prelude-9b-sft-v3-rl">reinforcement learning with verifiable rewards</a>. And it shows.</p>
+        <p>My GPT assistant and I created this short video but I was the one testing and choosing the prompts for this demonstration. <span class="aside">A human in the loop, as they say.</span> The jokes in this video are, however, on my assistant.</p>
+      </div></template>
+      <div class="local" lang="sv">
+        <p>Jag har ett tag varit nyfiken på hur en så kallad basmodell beter sig. Även om stora språkmodeller i grunden är avancerade system för att förutsäga nästa token, är det mycket mer än så som ligger bakom. Bland annat eftertränas modellerna i flera steg för att de faktiskt ska svara på promptar på ett sätt som är begripligt för en människa och för att minska risken för att de beter sig på ett farligt sätt.</p>
+        <p>Jag blev därför extra nyfiken när jag såg att konsortiet OpenEuroLLM hade släppt sin modell <a href="https://openeurollm.eu/blog/prelude-announcement">Prelude 9B</a> med öppen källkod. Samtidigt publicerade konsortiet modellens vikter, träningsparametrarna och andra tekniska detaljer som sällan redovisas i sin helhet. På <a href="https://huggingface.co/openeurollm/prelude-base">Hugging Face</a> hittade jag både basmodellen och flera finjusterade versioner av den. Den version som visas till höger i videon hade först genomgått <a href="https://huggingface.co/openeurollm/prelude-9b-sft-v3">övervakad finjustering</a> och därefter <a href="https://huggingface.co/openeurollm/prelude-9b-sft-v3-rl">förstärkningsinlärning med verifierbara belöningar</a>. Och det märks.</p>
+        <p>Min GPT-assistent och jag gjorde den här korta videon tillsammans, men det var jag som testade och valde ut promptarna till demonstrationen. <span class="aside">En människa i loopen, som man brukar säga.</span> Skämten i videon får däremot min assistent stå för.</p>
+      </div>
+      <template data-feed-copy="pl"><div class="local" lang="pl">
+        <p>Od jakiegoś czasu byłam ciekawa, jak zachowuje się tak zwany model bazowy. Choć duże modele językowe to w gruncie rzeczy zaawansowane systemy do przewidywania kolejnego tokenu, kryje się za tym znacznie więcej. Taki model przechodzi między innymi kilka etapów dodatkowego treningu, który ma sprawić, by jego odpowiedzi na prompty rzeczywiście miały sens dla człowieka, a zarazem zmniejszyć ryzyko niebezpiecznych zachowań.</p>
+        <p>Moją ciekawość wzbudziła więc informacja, że konsorcjum OpenEuroLLM udostępniło swój otwartoźródłowy model <a href="https://openeurollm.eu/blog/prelude-announcement">Prelude 9B</a> wraz z jego wagami, parametrami treningu i innymi szczegółami technicznymi, które rzadko ujawnia się w całości. Na platformie <a href="https://huggingface.co/openeurollm/prelude-base">Hugging Face</a> znalazłam zarówno model bazowy, jak i kilka jego dostrojonych wersji. W przypadku wersji widocznej w filmie po prawej stronie zastosowano najpierw <a href="https://huggingface.co/openeurollm/prelude-9b-sft-v3">dostrajanie nadzorowane</a>, a następnie <a href="https://huggingface.co/openeurollm/prelude-9b-sft-v3-rl">uczenie ze wzmocnieniem z wykorzystaniem weryfikowalnych nagród</a>. I to widać.</p>
+        <p>Ten krótki film przygotowałam razem z moim asystentem GPT, ale to ja testowałam i wybierałam prompty do tej demonstracji. <span class="aside">Czyli, jak to mówią, <em lang="en">human in the loop</em>.</span> Za żarty w tym filmie odpowiada już mój asystent.</p>
+      </div></template>
+      <video controls playsinline preload="metadata" width="2560" height="1440"
+             lang="en" aria-labelledby="crayon-title" poster="/feed/the-brightest-crayon.webp" src="/feed/the-brightest-crayon.mp4?v=69d41fd69840">
+        <track kind="subtitles" srclang="en" label="English" src="/feed/the-brightest-crayon.en.vtt?v=8bd096615af2" />
+        <track kind="subtitles" srclang="sv" label="Svenska" src="/feed/the-brightest-crayon.sv.vtt?v=36068a39ef78" />
+        <track kind="subtitles" srclang="pl" label="Polski" src="/feed/the-brightest-crayon.pl.vtt?v=c62bf597479c" />
+        <a href="/feed/the-brightest-crayon.mp4?v=69d41fd69840">The brightest crayon (MP4)</a>
+      </video>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © <span id="year"></span> <span id="footerAffiliation">Martyna Katarzyna Zwoińska</span>
+    </div>
+  </footer>
+
+  <script src="../../shared/profile.js?v=20270101-1"></script>
+  <script src="../../feed/subtitles.js?v=b3c1c5ce4d83"></script>
+</body>
+</html>
