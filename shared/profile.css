@@ -111,6 +111,7 @@ header.nav {
   position: sticky; top: 0; z-index: 20;
   background: var(--site-nav-bg);
   border-bottom: 1px solid var(--site-nav-border);
+  border-bottom-color: color-mix(in srgb, var(--site-brand-gold) 58%, var(--site-nav-bg));
 }
 .nav-inner {
   display: flex; align-items: center; gap: 24px;

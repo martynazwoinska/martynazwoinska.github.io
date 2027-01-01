@@ -64,6 +64,19 @@ class Localize(HTMLParser):
                 self.pending = None
 
 
+def pin_first(source):
+    """Move the pinned post ahead of new posts in the static reading order."""
+    pattern = re.compile(r'<article\b[^>]*>.*?</article>', re.S)
+    articles = list(pattern.finditer(source))
+    pinned = [m for m in articles if ' data-pinned' in m[0].split('>', 1)[0]]
+    if len(pinned) != 1 or 'id="a-vibe-coded-website"' not in pinned[0][0].split('>', 1)[0]:
+        raise ValueError('Keep the website walkthrough pinned in The Feed.')
+    if pinned[0] == articles[0]:
+        return source
+    ordered = iter([pinned[0]] + [m for m in articles if m != pinned[0]])
+    return pattern.sub(lambda _: next(ordered)[0], source)
+
+
 def render(page, lang, copy):
     source = (ROOT / page / 'index.html').read_text(encoding='utf-8')
     html = Localize(source, copy).result.replace('<html lang="en"', f'<html lang="{lang}"', 1)
@@ -113,6 +126,15 @@ def main():
     pages = dictionary('home-i18n.js', 'translatedCopy')
     labels = dictionary('shared/profile.js', 'labels')
     stale = []
+    feed = ROOT / 'feed/index.html'
+    original = feed.read_text(encoding='utf-8')
+    ordered = pin_first(original)
+    if ordered != original:
+        if args.check:
+            stale.append(str(feed.relative_to(ROOT)))
+        else:
+            feed.write_bytes(ordered.encode('utf-8'))
+            print('Updated', feed.relative_to(ROOT))
     for lang in LOCALES:
         copy = dict(pages[lang], **{'nav_' + k: v for k, v in labels[lang].items()})
         for page in ('', 'feed/'):
