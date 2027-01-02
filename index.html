@@ -706,6 +706,14 @@
     /* themes with no figure keep text readable */
     .project:not(:has(figure)) { display: block; }
     .project:not(:has(figure)) .project-text { max-width: none; }
+    @media (width > 840px) {
+      .project { align-items: center; row-gap: 0; }
+      .project:nth-of-type(even):has(figure) { grid-template-columns: clamp(310px, 28vw, 340px) minmax(0, 1fr); }
+      .project:nth-of-type(even) figure { grid-column: 1; }
+      .project:has(figure) .project-text { grid-row: 1; }
+      .project figure { display: grid; grid-row: 1 / 3; grid-template-rows: subgrid; align-self: stretch; }
+      .project figure > a { align-self: center; }
+    }
     @media (max-width: 840px) {
       .project { grid-template-columns: minmax(0, 1fr); gap: 16px; }
       .project figure { margin: 0 auto; }
@@ -1060,10 +1068,10 @@
       <div class="project-text">
         <h3 data-copy="project_1_title">Adaptive response modes under environmental variability</h3>
         <p data-copy="project_1_body">
-          In an ongoing project I ask how reproductive mode, especially selfing versus outcrossing,
-          changes the adaptive responses populations evolve when the environment changes in different
-          ways. My ambition is to combine empirical research
-          with individual-based population-genetic simulations.
+          In one of my current projects, I study how mating systems influence the way populations
+          adapt to changing environments. I compare self-fertilisation and outcrossing, paying
+          particular attention to how predictable the environmental changes are. I mainly use
+          individual-based population genetic simulations.
         </p>
       </div>
       <figure>
@@ -1557,7 +1565,7 @@
   </footer>
 
   <script src="shared/profile.js?v=20270101-3"></script>
-  <script src="home-i18n.js?v=20270102-1"></script>
+  <script src="home-i18n.js?v=20270102-2"></script>
   <script src="home-core.js?v=20270101-1"></script>
 </body>
 </html>
