@@ -14,6 +14,7 @@ LANGUAGES = {'en': '', 'sv': 'sv/', 'pl': 'pl/'}
 FILMS = {
     'a-vibe-coded-website': {
         'duration': 175,
+        'use_feed_preview': True,
         'en': 'AI agents wrote every line of code on my website. Here’s how I got the worms to wriggle and what chocolate has to do with it.',
         'pl': 'Cały kod mojej strony napisali agenci AI. Pokazuję, jak wprawiłam w ruch nicienie i co ma z tym wspólnego czekolada.',
         'sv': 'AI-agenter skrev all kod till min webbplats. Här visar jag hur jag fick maskarna att slingra sig och vad choklad har med saken att göra.',
@@ -99,6 +100,18 @@ def film_page(feed, slug, lang):
     assets = '../' if lang == 'en' else '../../../feed/'
     footer = footer.replace('src="subtitles.js?', 'src="../subtitles.js?')
 
+    # The tour poster shows a portrait. Share the Feed monogram while keeping
+    # the original poster for the player, VideoObject and video sitemap.
+    if film.get('use_feed_preview'):
+        share_tags = extract(feed, r'(<meta property="og:image" [^>]+>.*?<meta name="twitter:image" [^>]+>)')
+    else:
+        share_tags = f'''<meta property="og:image" content="{poster}" />
+  <meta property="og:image:type" content="image/webp" />
+  <meta property="og:image:width" content="{width}" />
+  <meta property="og:image:height" content="{height}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="{poster}" />'''
+
     html = f'''{opening}  <title>{escape(title)} – Martyna Zwoińska</title>
   <meta name="description" content="{escape(film[lang])}" />
   <link rel="canonical" href="{url}" />
@@ -110,12 +123,7 @@ def film_page(feed, slug, lang):
   <meta property="og:url" content="{url}" />
   <meta property="og:title" content="{escape(title)}" />
   <meta property="og:description" content="{escape(film[lang])}" />
-  <meta property="og:image" content="{poster}" />
-  <meta property="og:image:type" content="image/webp" />
-  <meta property="og:image:width" content="{width}" />
-  <meta property="og:image:height" content="{height}" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="{poster}" />
+  {share_tags}
   <script type="application/ld+json" id="film-data">
 {structured}
   </script>
